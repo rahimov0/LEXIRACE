@@ -1,0 +1,234 @@
+/* LexiRace – Kelimeler sekmesi (tam ekran kart akışı + ambiyans), Konular ve Yolculuk ekranları.
+   index.html'deki global değişkenleri (app, db, ACC, I, speak, sheet, save, esc, nav, bindNav, gateView, stop, menu, settings, review, $ ...) kullanır. */
+(function () {
+  const LVS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const POS = { n: "isim", v: "fiil", adj: "sıfat", adv: "zarf", pron: "zamir", prep: "edat", det: "belirteç", conj: "bağlaç", num: "sayı", modal: "kip fiili", aux: "yardımcı fiil", int: "ünlem", part: "parçacık" };
+  const FRQ = ["Çok yaygın", "Yaygın", "Nadir", "Çok nadir"];
+  const CATTR = { "Actions & Activities": "Eylemler", "Animals": "Hayvanlar", "Architecture": "Mimari", "Art": "Sanat", "Astronomy": "Astronomi", "Biology": "Biyoloji", "Body & Physical Actions": "Beden hareketleri", "Business": "İş dünyası", "Change": "Değişim", "Chemistry": "Kimya", "Communication & Language": "İletişim ve dil", "Competition & Conflict": "Rekabet ve çatışma", "Creating & Making": "Yapma ve üretme", "Descriptive Adjectives": "Tanımlayıcı sıfatlar", "Earth Science": "Yer bilimi", "Eating & Consumption": "Yeme içme", "Economics & Finance": "Ekonomi ve finans", "Emotions & Feelings": "Duygular", "Events": "Olaylar", "Food & Drink": "Yiyecek ve içecek", "General": "Genel", "Grammar & Function Words": "Dil bilgisi sözcükleri", "Groups & Organizations": "Grup ve kuruluşlar", "History": "Tarih", "Human Body": "İnsan vücudu", "Interjections": "Ünlemler", "Law": "Hukuk", "Linguistics": "Dil bilimi", "Literature": "Edebiyat", "Manner & Degree": "Biçim ve derece", "Mathematics": "Matematik", "Medicine & Health": "Tıp ve sağlık", "Military": "Askerlik", "Mind & Knowledge": "Zihin ve bilgi", "Money & Possessions": "Para ve mülkiyet", "Motives & Goals": "Amaç ve güdü", "Movement": "Hareket", "Music": "Müzik", "Natural Phenomena": "Doğa olayları", "Nature & Environment": "Doğa ve çevre", "Nature & Natural Objects": "Doğal nesneler", "Numbers": "Sayılar", "Objects & Artifacts": "Nesneler", "People & Roles": "İnsanlar ve roller", "Perception & Senses": "Duyular", "Philosophy": "Felsefe", "Physical Contact": "Fiziksel temas", "Physics": "Fizik", "Places & Locations": "Yerler", "Plants": "Bitkiler", "Politics": "Siyaset", "Processes": "Süreçler", "Psychology": "Psikoloji", "Qualities & Attributes": "Nitelikler", "Quantities & Measurement": "Nicelik ve ölçü", "Relations": "İlişkiler", "Religion": "Din", "Shapes": "Şekiller", "Social Life": "Sosyal yaşam", "Sociology": "Sosyoloji", "Sports": "Spor", "States & Conditions": "Durumlar", "States & Existence": "Varlık ve durum", "Substances & Materials": "Madde ve malzeme", "Technology & Computing": "Teknoloji", "Thinking & Knowledge": "Düşünce", "Time": "Zaman", "Weather": "Hava durumu" };
+  const THEMES = [
+    ["Duygular ve zihin", "#c9746a", ["Emotions & Feelings", "Psychology", "Mind & Knowledge", "Thinking & Knowledge", "Motives & Goals", "Perception & Senses"]],
+    ["Vücut ve sağlık", "#b8697f", ["Human Body", "Medicine & Health", "Biology", "Body & Physical Actions", "Physical Contact"]],
+    ["Doğa ve hava", "#4f9a7a", ["Nature & Environment", "Nature & Natural Objects", "Natural Phenomena", "Weather", "Earth Science", "Plants", "Animals"]],
+    ["Yiyecek ve içecek", "#c98f4a", ["Food & Drink", "Eating & Consumption"]],
+    ["İş ve para", "#6c8cc4", ["Business", "Economics & Finance", "Money & Possessions"]],
+    ["Toplum", "#8a78c4", ["People & Roles", "Social Life", "Groups & Organizations", "Relations", "Sociology", "Politics", "Law", "History", "Military", "Competition & Conflict"]],
+    ["Bilim ve teknoloji", "#4b9db5", ["Physics", "Chemistry", "Mathematics", "Astronomy", "Technology & Computing", "Numbers", "Shapes", "Quantities & Measurement"]],
+    ["Sanat ve kültür", "#c06fa0", ["Art", "Music", "Literature", "Architecture", "Religion", "Philosophy", "Linguistics"]],
+    ["Yerler, zaman, olaylar", "#d0a24a", ["Places & Locations", "Time", "Events", "Movement"]],
+    ["Eylemler ve süreçler", "#5f9c5f", ["Actions & Activities", "Creating & Making", "Change", "Processes", "Communication & Language", "Sports"]],
+    ["Sıfatlar ve durumlar", "#7f8fa0", ["Descriptive Adjectives", "Qualities & Attributes", "States & Conditions", "States & Existence", "Manner & Degree"]],
+    ["Nesneler ve maddeler", "#a58468", ["Objects & Artifacts", "Substances & Materials"]],
+    ["Dil bilgisi", "#8f8f8f", ["Grammar & Function Words", "Interjections", "General"]],
+  ];
+  const IC = {
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
+    share: '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/>',
+    heart: '<path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4Z"/>',
+    mark: '<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
+    spk: '<path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+    wave: '<path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+    chev: '<path d="M6 9l6 6 6-6"/>', back: '<path d="M15 5l-7 7 7 7"/>', check: '<path d="M5 12l5 5L20 7"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14"/><path d="M15 6v14"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>', cap: '<path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',
+  };
+  const ic = (n, s = 22, f) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+  window.WIC = ic;
+
+  /* ---- stil ---- */
+  const css = `
+@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+#wv{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:460px;height:100dvh;z-index:5;overflow:hidden;color:#fff;background:#14110f}
+#wv .ambcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:blur(.6px) saturate(1.04)}
+#wv .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.34),rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,rgba(0,0,0,.4))}
+#wv .wtop{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;pointer-events:none}
+#wv .wtop>*{pointer-events:auto}
+.glassb{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px;border-radius:21px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,28,.34);color:#fff;font:600 13.5px Inter,sans-serif;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+.glassb.sq{width:42px;padding:0;justify-content:center}
+.wfeed{position:absolute;inset:0;z-index:2;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.wfeed::-webkit-scrollbar{display:none}
+.wc{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px 84px}
+.wc .ww{font:600 clamp(48px,15vw,68px)/1 Cormorant,Outfit,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em;text-shadow:0 2px 22px rgba(0,0,0,.45);word-break:break-word}
+.wipa{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 15px;border-radius:19px;border:1px solid rgba(255,255,255,.2);background:rgba(20,24,28,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:500 16px Inter,sans-serif;cursor:pointer}
+.wmean{margin:22px 0 0;font:500 19px/1.4 Inter,sans-serif;text-shadow:0 1px 14px rgba(0,0,0,.55)}.wmean i{font-style:normal;opacity:.78;margin-right:6px;font-weight:500}
+.we{margin:16px 6px 0;font:400 15px/1.45 Inter,sans-serif;opacity:.9;text-shadow:0 1px 12px rgba(0,0,0,.6);cursor:pointer}.we em{display:block;font-style:normal;opacity:.7;font-size:13.5px;margin-top:5px;max-height:0;overflow:hidden;transition:max-height .3s}.we.o em{max-height:60px}
+.wact{display:flex;gap:16px;margin-top:30px}.wact button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,24,28,.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center;cursor:pointer}.wact button.on{color:#ff8a8a}.wact button.mk.on{color:#ffd37a}
+.whint{position:absolute;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:3;text-align:center;font:500 12px Inter,sans-serif;color:rgba(255,255,255,.7);pointer-events:none;animation:hint 2.2s ease-in-out infinite}@keyframes hint{50%{transform:translateY(-5px);opacity:.4}}
+.wload{position:absolute;inset:0;z-index:2;display:grid;place-items:center;font:500 14px Inter,sans-serif;color:rgba(255,255,255,.8)}
+.nav.glass{background:rgba(18,22,26,.38);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:0;z-index:12}.nav.glass button{color:rgba(255,255,255,.72)}.nav.glass .on{color:#fff}
+.ambrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px;cursor:pointer;text-align:left;font:600 14.5px Inter,sans-serif}.ambrow.on{border-color:var(--acc)}.ambrow .sw2{width:46px;height:46px;border-radius:12px;flex:none}.ambrow small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);margin-top:2px}.ambrow .ck{margin-left:auto;color:var(--acc)}
+.ambvol{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.ambvol input{flex:1;accent-color:var(--acc)}
+.wchips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.wchip{padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--grey);font:600 12.5px Inter,sans-serif;color:var(--ink)}.wchip.a{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.wdh{font:600 40px/1.05 Cormorant,Georgia,serif;margin:2px 0 4px;text-align:center}.dp{display:flex;justify-content:center;margin:6px 0 10px}.dm{text-align:center;font:500 16.5px/1.4 Inter,sans-serif}.dsec{margin:18px 0 6px;font:600 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}.dex{font:400 15px/1.45 Inter,sans-serif;margin:0 0 8px}.dex em{display:block;font-style:normal;color:var(--mut);font-size:13.5px}
+.dsp{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--grey);color:var(--acc);cursor:pointer}
+.tpg h1{font:600 34px/1.05 Cormorant,Georgia,serif;margin:6px 2px 14px}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tt{position:relative;overflow:hidden;min-height:96px;border-radius:18px;border:1px solid var(--line);padding:13px 12px;text-align:left;color:#fff;font:700 15px/1.2 Outfit,Inter,sans-serif;cursor:pointer;background:linear-gradient(145deg,var(--tc),color-mix(in srgb,var(--tc) 45%,#0b0b0b))}.tt small{display:block;margin-top:5px;font:500 11.5px Inter,sans-serif;opacity:.82}.tt .wtg{position:absolute;right:-8px;bottom:-12px;opacity:.22}
+.tt.wide{grid-column:1/-1;min-height:74px;display:flex;align-items:center;gap:12px}.tt.wide .wtg{position:static;opacity:.9}
+.jpg{text-align:center;padding-top:10px}.jpg h1{font:600 34px/1.05 Cormorant,Georgia,serif;margin:6px 0 8px}
+.wnav{height:0}
+`;
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  /* ---- veri ---- */
+  const CACHE = {}, FILE = lv => `data/w/${lv}.json`;
+  async function loadLv(lv) {
+    if (CACHE[lv]) return CACHE[lv];
+    const r = await fetch(FILE(lv)); if (!r.ok) throw new Error("data " + lv);
+    const a = await r.json(); a.forEach(x => x.push(lv)); return (CACHE[lv] = a);
+  }
+  // satır: [id,word,pos,tr,ex,ext,ipa,cat,fr,vf,syn,ant,fam,tags,lv]
+  const R = { id: 0, w: 1, pos: 2, tr: 3, ex: 4, ext: 5, ipa: 6, cat: 7, fr: 8, vf: 9, syn: 10, ant: 11, fam: 12, tags: 13, lv: 14 };
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+  const wv = () => (db.wv = db.wv || { fav: {}, seen: 0, day: {} });
+
+  const WV = { lv: null, all: false, cat: null, title: "", fav: false, pool: [], n: 0, cur: null, el: null };
+
+  async function buildPool() {
+    let rows = [];
+    if (WV.fav) {
+      const F = wv().fav, ids = Object.keys(F), lvs = [...new Set(ids.map(k => F[k]))];
+      const set = new Set(ids); for (const lv of lvs) { try { (await loadLv(lv)).forEach(r => { if (set.has(r[0])) rows.push(r) }) } catch (e) { } }
+      return shuf(rows);
+    }
+    if (WV.cat) {
+      const set = new Set(WV.cat); const all = await Promise.all(LVS.map(l => loadLv(l).catch(() => [])));
+      all.forEach(a => a.forEach(r => { if (set.has(r[7]) && (WV.all || r[9] || r[8] <= 1)) rows.push(r) }));
+      const lo = rows.filter(r => r[14] < "C1"), hi = rows.filter(r => r[14] >= "C1"); return shuf(lo).concat(shuf(hi));
+    }
+    const lvs = WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
+    for (const l of lvs) { const a = await loadLv(l); rows = rows.concat(WV.all ? a : a.filter(r => r[9])) }
+    return shuf(rows);
+  }
+
+  /* ---- Kelimeler ekranı ---- */
+  const cardHtml = (r, i) => {
+    const F = wv().fav, inDeck = db.deck.some(x => x.word === r[1]);
+    return `<section class="wc" data-i="${i}"><h1 class="ww">${esc(r[1])}</h1>
+<button class="wipa" data-a="spk" aria-label="Dinle">${esc(r[6] || "")} ${ic("spk", 18)}</button>
+<p class="wmean"><i>(${POS[r[2]] || r[2]})</i>${esc(r[3])}</p>
+<p class="we" data-a="ex">${esc(r[4])}<em>${esc(r[5])}</em></p>
+<div class="wact"><button data-a="info" aria-label="Ayrıntı">${ic("info", 26)}</button><button data-a="share" aria-label="Paylaş">${ic("share", 24)}</button><button data-a="fav" class="${F[r[0]] ? "on" : ""}" aria-label="Favori">${ic("heart", 25, F[r[0]])}</button><button data-a="mk" class="mk ${inDeck ? "on" : ""}" aria-label="Kartlara ekle">${ic("mark", 24, inDeck)}</button></div></section>`;
+  };
+
+  function pillText() {
+    if (WV.fav) return "Favoriler";
+    if (WV.cat) return WV.title;
+    return (WV.lv === "MIX" ? "Karışık" : WV.lv) + (WV.all ? " · Tümü" : "");
+  }
+
+  async function wordsHome(opts) {
+    if (!ACC) return gateView(); stop();
+    if (opts) { Object.assign(WV, { cat: null, title: "", fav: false }, opts) }
+    else if (!WV.lv) { Object.assign(WV, { cat: null, fav: false }) }
+    if (!WV.lv) WV.lv = db.settings && db.settings.lv ? db.settings.lv : "A1";
+    app.innerHTML = `<div id="wv" style="background:linear-gradient(180deg,${Amb.SCENES.find(s => s.id === Amb.scene).prev[0]},${Amb.SCENES.find(s => s.id === Amb.scene).prev[1]})">
+<div class="scrim"></div><div class="wtop"><button class="glassb" id="wlv">${(WV.cat || WV.fav) ? ic("back", 18) : ""}<span>${esc(pillText())}</span>${(WV.cat || WV.fav) ? "" : ic("chev", 16)}</button><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></div>
+<div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`;
+    WV.el = $("#wv"); Amb.mount(WV.el);
+    $("#wamb").onclick = ambSheet; $("#wlv").onclick = () => { if (WV.cat || WV.fav) { WV.cat = null; WV.fav = false; topicsHome() } else levelSheet() };
+    bindNav();
+    let pool = [];
+    try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
+    if (!$("#wv") || WV.el !== $("#wv")) return;
+    WV.pool = pool; WV.n = 0;
+    const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.fav ? "Henüz favori kelime yok.<br>Kartlardaki ♥ ile ekleyebilirsin." : "Bu filtrede kelime yok."; return } ld.remove();
+    const feed = document.createElement("div"); feed.className = "wfeed"; feed.id = "wfeed"; WV.el.insertBefore(feed, $(".wtop"));
+    more(feed, 8);
+    const hint = document.createElement("div"); hint.className = "whint"; hint.id = "whint"; hint.textContent = "yukarı kaydır"; WV.el.appendChild(hint);
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; const i = +e.target.dataset.i; WV.cur = i;
+      if (i >= WV.n - 4) more(feed, 8);
+      if (i > 0) { const h = $("#whint"); if (h) h.remove() }
+      const d = istDate(), W = wv(); if (!e.target._s) { e.target._s = 1; W.seen = (W.seen || 0) + 1; W.day[d] = (W.day[d] || 0) + 1; if (i > 0 && i % 10 === 0) save() }
+    }), { root: feed, threshold: .6 });
+    WV.io = io; feed.querySelectorAll(".wc").forEach(c => io.observe(c));
+    feed.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const sec = b.closest(".wc"), r = WV.pool[+sec.dataset.i]; act(b.dataset.a, r, b, sec) };
+  }
+  function more(feed, k) {
+    let h = ""; const s = WV.n; for (let i = s; i < Math.min(WV.pool.length, s + k); i++)h += cardHtml(WV.pool[i], i);
+    if (!h) return; feed.insertAdjacentHTML("beforeend", h); WV.n = Math.min(WV.pool.length, s + k);
+    if (WV.io) feed.querySelectorAll(".wc").forEach(c => { if (!c._o) { c._o = 1; WV.io.observe(c) } });
+  }
+  function act(a, r, b, sec) {
+    if (a === "spk") { try { speak(r[1], false) } catch (e) { } }
+    else if (a === "ex") { sec.querySelector(".we").classList.toggle("o"); try { speak(r[4], false) } catch (e) { } }
+    else if (a === "info") infoSheet(r);
+    else if (a === "share") share(r);
+    else if (a === "fav") { const F = wv().fav, on = !F[r[0]]; on ? F[r[0]] = r[14] : delete F[r[0]]; save(); b.classList.toggle("on", on); b.innerHTML = ic("heart", 25, on) }
+    else if (a === "mk") { const i = db.deck.findIndex(x => x.word === r[1]); if (i >= 0) db.deck.splice(i, 1); else db.deck.push({ id: r[0], word: r[1], level: r[14], def: r[3], clue: "", letter: r[1][0].toUpperCase() }); save(); const on = i < 0; b.classList.toggle("on", on); b.innerHTML = ic("mark", 24, on) }
+  }
+  async function share(r) {
+    const t = `${r[1]} ${r[6] || ""}\n(${POS[r[2]] || r[2]}) ${r[3]}\n“${r[4]}”\n\nLexiRace · https://lexirace.rahimov.tr`;
+    try { if (navigator.share) { await navigator.share({ text: t }); return } } catch (e) { if (e && e.name === "AbortError") return }
+    try { await navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } catch (e) { }
+  }
+  function toastMsg(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:9px 16px;border-radius:18px;font:600 13px Inter,sans-serif;z-index:99"; document.body.appendChild(d); setTimeout(() => d.remove(), 1600) }
+
+  function infoSheet(r) {
+    const chips = a => a && a.length ? `<div class="wchips">${a.map(x => `<span class="wchip">${esc(x)}</span>`).join("")}</div>` : "";
+    const lvTxt = r[14] + (r[9] ? " · yayımlı CEFR listesinde" : " · tahmini seviye");
+    sheet("Ayrıntı", `<div class="wdh">${esc(r[1])}</div><div class="dp"><button class="wipa" id="dsp" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(r[6] || "")} ${ic("spk", 18)}</button></div>
+<div class="dm"><span class="note">(${POS[r[2]] || r[2]})</span> ${esc(r[3])}</div>
+<div class="dsec">Örnek</div><p class="dex">${esc(r[4])}<em>${esc(r[5])}</em></p>
+${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}${r[11].length ? `<div class="dsec">Zıt anlamlılar</div>${chips(r[11])}` : ""}${r[12].length ? `<div class="dsec">Kelime ailesi</div>${chips(r[12])}` : ""}
+<div class="dsec">Bilgi</div><div class="wchips"><span class="wchip a">${lvTxt}</span><span class="wchip">${CATTR[r[7]] || r[7]}</span><span class="wchip">${FRQ[r[8]]}</span></div>`, () => { $("#dsp").onclick = () => { try { speak(r[1], false) } catch (e) { } } });
+  }
+
+  function levelSheet() {
+    sheet("Seviye", `<div class="wchips" id="lvc" style="gap:8px">${["MIX", ...LVS].map(l => `<button class="wchip ${WV.lv === l ? "a" : ""}" data-l="${l}" style="font-size:14px;padding:9px 15px">${l === "MIX" ? "Karışık A1–B2" : l}</button>`).join("")}</div>
+<div class="ambrow ${WV.all ? "on" : ""}" id="lvall" style="margin-top:10px"><span><b>Nadir ve tahmini kelimeleri de göster</b><small>Yayımlı CEFR listesinde olmayan ileri düzey kelimeler (özellikle C1–C2)</small></span><span class="ck">${WV.all ? ic("check", 20) : ""}</span></div>
+<p class="note" style="margin:6px 2px 0">Varsayılan: yalnızca yayımlı CEFR listelerinde yer alan kelimeler.</p>`, close => {
+      $("#lvc").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; WV.lv = b.dataset.l; WV.cat = null; WV.fav = false; close(); wordsHome() };
+      $("#lvall").onclick = () => { WV.all = !WV.all; close(); wordsHome() };
+    });
+  }
+
+  function ambSheet() {
+    const row = s => `<button class="ambrow ${Amb.scene === s.id ? "on" : ""}" data-s="${s.id}"><span class="sw2" style="background:linear-gradient(160deg,${s.prev[0]},${s.prev[1]})"></span><span>${s.name}<small>${s.sound ? "Hafif doğa sesiyle" : "Sessiz arka plan"}</small></span><span class="ck">${Amb.scene === s.id ? ic("check", 20) : ""}</span></button>`;
+    sheet("Ambiyans", `${Amb.SCENES.map(row).join("")}
+<div class="ambrow ${Amb.snd ? "on" : ""}" id="asn" style="margin-top:12px"><span><b>Ortam sesi</b><small>Yağmur, ateş çıtırtısı, dalga… kısık seviyede</small></span><span class="ck">${Amb.snd ? ic("check", 20) : ""}</span></div>
+<div class="ambvol"><span class="note">Ses</span><input type="range" id="avl" min="0" max="100" value="${Math.round(Amb.vol * 100)}"></div>`, close => {
+      document.querySelectorAll(".ambrow[data-s]").forEach(b => b.onclick = () => { Amb.setScene(b.dataset.s); if (Amb.snd) Amb.setSound(true); close(); ambSheet() });
+      $("#asn").onclick = () => { Amb.setSound(!Amb.snd); close(); ambSheet() };
+      $("#avl").oninput = e => Amb.setVol(e.target.value / 100);
+    });
+  }
+
+  /* ---- Konular ---- */
+  function topicsHome() {
+    if (!ACC) return gateView(); stop(); Amb.unmount();
+    const fav = Object.keys(wv().fav).length, dk = db.deck.length;
+    app.innerHTML = `<div class="in tpg"><h1>Konuları keşfet</h1><div class="tgrid">
+<button class="tt wide" data-t="fav" style="--tc:#c9566a"><span class="wtg" style="color:#fff">${ic("heart", 30, true)}</span><span>Favoriler<small>${fav} kelime</small></span></button>
+<button class="tt wide" data-t="deck" style="--tc:#53a883"><span class="wtg" style="color:#fff">${ic("mark", 30, true)}</span><span>Kartlarım<small>${dk} kelime · tekrar et</small></span></button>
+${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${esc(t[0])}<small>${t[2].length} alt konu</small></button>`).join("")}
+</div></div>${nav("t")}`;
+    bindNav();
+    app.querySelector(".tgrid").onclick = e => {
+      const b = e.target.closest("[data-t]"); if (!b) return; const k = b.dataset.t;
+      if (k === "fav") { if (!fav) return toastMsg("Önce kartlardaki ♥ ile favori ekle"); wordsHome({ fav: true, cat: null }) }
+      else if (k === "deck") review(true);
+      else { const t = THEMES[+k]; themeSheet(t) }
+    };
+  }
+  function themeSheet(t) {
+    sheet(t[0], `<p class="note" style="margin:0 0 10px">Tüm seviyelerden bu konudaki kelimeler. Kolaylar önce gelir.</p><div class="wchips">${t[2].map(c => `<button class="wchip" data-c="${esc(c)}" style="font-size:13.5px;padding:8px 13px">${CATTR[c] || c}</button>`).join("")}</div>
+<button class="btn cta" id="tall">Hepsini aç</button>`, close => {
+      $("#tall").onclick = () => { close(); wordsHome({ cat: t[2], title: t[0], fav: false }) };
+      document.querySelectorAll(".wchip[data-c]").forEach(b => b.onclick = () => { close(); wordsHome({ cat: [b.dataset.c], title: CATTR[b.dataset.c] || b.dataset.c, fav: false }) });
+    });
+  }
+
+  /* ---- Yolculuk (yer tutucu) ---- */
+  function journeyHome() {
+    if (!ACC) return gateView(); stop(); Amb.unmount();
+    app.innerHTML = `<div class="in jpg"><h1>Yolculuk</h1><p class="note" style="margin:0 auto 18px;max-width:300px">Bölüm bölüm ilerleyen kelime yolculuğu çok yakında. Şimdilik Pratik sekmesinden oyunlara girebilirsin.</p>
+<div class="card" style="text-align:left"><b>Bölüm 1 · Herkesin bilmesi gereken kelimeler</b><p class="note" style="margin:6px 0 0">Tanımdan kelimeyi bul, eşleştir, dinle ve yaz. Yakında.</p></div>
+<button class="btn" id="jp" style="margin-top:10px">Pratik'e git</button></div>${nav("j")}`;
+    bindNav(); $("#jp").onclick = menu;
+  }
+
+  // sekme dışına çıkınca ambiyansı kapat
+  new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount() }).observe(document.getElementById("app"), { childList: true });
+
+  window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+})();
