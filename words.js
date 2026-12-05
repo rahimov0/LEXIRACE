@@ -6,19 +6,12 @@
   const FRQ = ["Çok yaygın", "Yaygın", "Nadir", "Çok nadir"];
   const CATTR = { "Actions & Activities": "Eylemler", "Animals": "Hayvanlar", "Architecture": "Mimari", "Art": "Sanat", "Astronomy": "Astronomi", "Biology": "Biyoloji", "Body & Physical Actions": "Beden hareketleri", "Business": "İş dünyası", "Change": "Değişim", "Chemistry": "Kimya", "Communication & Language": "İletişim ve dil", "Competition & Conflict": "Rekabet ve çatışma", "Creating & Making": "Yapma ve üretme", "Descriptive Adjectives": "Tanımlayıcı sıfatlar", "Earth Science": "Yer bilimi", "Eating & Consumption": "Yeme içme", "Economics & Finance": "Ekonomi ve finans", "Emotions & Feelings": "Duygular", "Events": "Olaylar", "Food & Drink": "Yiyecek ve içecek", "General": "Genel", "Grammar & Function Words": "Dil bilgisi sözcükleri", "Groups & Organizations": "Grup ve kuruluşlar", "History": "Tarih", "Human Body": "İnsan vücudu", "Interjections": "Ünlemler", "Law": "Hukuk", "Linguistics": "Dil bilimi", "Literature": "Edebiyat", "Manner & Degree": "Biçim ve derece", "Mathematics": "Matematik", "Medicine & Health": "Tıp ve sağlık", "Military": "Askerlik", "Mind & Knowledge": "Zihin ve bilgi", "Money & Possessions": "Para ve mülkiyet", "Motives & Goals": "Amaç ve güdü", "Movement": "Hareket", "Music": "Müzik", "Natural Phenomena": "Doğa olayları", "Nature & Environment": "Doğa ve çevre", "Nature & Natural Objects": "Doğal nesneler", "Numbers": "Sayılar", "Objects & Artifacts": "Nesneler", "People & Roles": "İnsanlar ve roller", "Perception & Senses": "Duyular", "Philosophy": "Felsefe", "Physical Contact": "Fiziksel temas", "Physics": "Fizik", "Places & Locations": "Yerler", "Plants": "Bitkiler", "Politics": "Siyaset", "Processes": "Süreçler", "Psychology": "Psikoloji", "Qualities & Attributes": "Nitelikler", "Quantities & Measurement": "Nicelik ve ölçü", "Relations": "İlişkiler", "Religion": "Din", "Shapes": "Şekiller", "Social Life": "Sosyal yaşam", "Sociology": "Sosyoloji", "Sports": "Spor", "States & Conditions": "Durumlar", "States & Existence": "Varlık ve durum", "Substances & Materials": "Madde ve malzeme", "Technology & Computing": "Teknoloji", "Thinking & Knowledge": "Düşünce", "Time": "Zaman", "Weather": "Hava durumu" };
   const THEMES = [
-    ["Duygular ve zihin", "#c9746a", ["Emotions & Feelings", "Psychology", "Mind & Knowledge", "Thinking & Knowledge", "Motives & Goals", "Perception & Senses"]],
-    ["Vücut ve sağlık", "#b8697f", ["Human Body", "Medicine & Health", "Biology", "Body & Physical Actions", "Physical Contact"]],
-    ["Doğa ve hava", "#4f9a7a", ["Nature & Environment", "Nature & Natural Objects", "Natural Phenomena", "Weather", "Earth Science", "Plants", "Animals"]],
-    ["Yiyecek ve içecek", "#c98f4a", ["Food & Drink", "Eating & Consumption"]],
-    ["İş ve para", "#6c8cc4", ["Business", "Economics & Finance", "Money & Possessions"]],
-    ["Toplum", "#8a78c4", ["People & Roles", "Social Life", "Groups & Organizations", "Relations", "Sociology", "Politics", "Law", "History", "Military", "Competition & Conflict"]],
-    ["Bilim ve teknoloji", "#4b9db5", ["Physics", "Chemistry", "Mathematics", "Astronomy", "Technology & Computing", "Numbers", "Shapes", "Quantities & Measurement"]],
-    ["Sanat ve kültür", "#c06fa0", ["Art", "Music", "Literature", "Architecture", "Religion", "Philosophy", "Linguistics"]],
-    ["Yerler, zaman, olaylar", "#d0a24a", ["Places & Locations", "Time", "Events", "Movement"]],
-    ["Eylemler ve süreçler", "#5f9c5f", ["Actions & Activities", "Creating & Making", "Change", "Processes", "Communication & Language", "Sports"]],
-    ["Sıfatlar ve durumlar", "#7f8fa0", ["Descriptive Adjectives", "Qualities & Attributes", "States & Conditions", "States & Existence", "Manner & Degree"]],
-    ["Nesneler ve maddeler", "#a58468", ["Objects & Artifacts", "Substances & Materials"]],
-    ["Dil bilgisi", "#8f8f8f", ["Grammar & Function Words", "Interjections", "General"]],
+    ["Aile ve insanlar", "#c9746a", "aile"], ["Vücut ve sağlık", "#b8697f", "vucut"], ["Yiyecek ve içecek", "#c98f4a", "yemek"], ["Ev ve eşyalar", "#a58468", "ev"],
+    ["Giyim ve moda", "#c06fa0", "giyim"], ["Okul ve eğitim", "#6c8cc4", "okul"], ["İş ve meslekler", "#7f8fa0", "is"], ["Seyahat ve ulaşım", "#4b9db5", "ulasim"],
+    ["Doğa ve hava", "#4f9a7a", "doga", ["Plants", "Nature & Natural Objects"]], ["Hayvanlar", "#5f9c5f", "hayvan", ["Animals"]], ["Alışveriş ve para", "#d0a24a", "alisveris"], ["Teknoloji", "#4f7fb0", "teknoloji"],
+    ["Spor ve hobiler", "#c8744a", "spor"], ["Duygular", "#c9566a", "duygu"], ["Toplum ve hukuk", "#8a78c4", "toplum"], ["Zaman ve sayılar", "#8f8f8f", "zaman"],
+    ["Bilim", "#4b9db5", "", ["Physics", "Chemistry", "Mathematics", "Astronomy", "Biology", "Earth Science"]], ["Sanat ve kültür", "#b05f9a", "", ["Art", "Music", "Literature", "Architecture", "Religion", "Philosophy", "Linguistics"]],
+    ["Eylemler", "#5f9c5f", "", ["Actions & Activities", "Movement"]], ["Sıfatlar", "#7f8fa0", "", ["Descriptive Adjectives", "Qualities & Attributes"]],
   ];
   const IC = {
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
@@ -52,7 +45,7 @@
 .wipa{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 15px;border-radius:19px;border:1px solid rgba(255,255,255,.2);background:rgba(20,24,28,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:500 16px Inter,sans-serif;cursor:pointer}
 .wmean{margin:22px 0 0;font:500 19px/1.4 Inter,sans-serif;text-shadow:0 1px 14px rgba(0,0,0,.55)}.wmean i{font-style:normal;opacity:.78;margin-right:6px;font-weight:500}
 .we{margin:16px 6px 0;font:400 15px/1.45 Inter,sans-serif;opacity:.9;text-shadow:0 1px 12px rgba(0,0,0,.6);cursor:pointer}.we em{display:block;font-style:normal;opacity:.7;font-size:13.5px;margin-top:5px;max-height:0;overflow:hidden;transition:max-height .3s}.we.o em{max-height:60px}
-.wact{display:flex;gap:16px;margin-top:30px}.wact button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,24,28,.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center;cursor:pointer}.wact button.on{color:#ff8a8a}.wact button.mk.on{color:#ffd37a}
+.wact{display:flex;gap:16px;margin-top:30px}.wact button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,24,28,.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center;cursor:pointer}.wact button.kn.on{color:#8be0a8;border-color:rgba(139,224,168,.6);background:rgba(40,90,60,.45)}.wact button.mk.on{color:#ffd37a}
 .whint{position:absolute;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:3;text-align:center;font:500 12px Inter,sans-serif;color:rgba(255,255,255,.7);pointer-events:none;animation:hint 2.2s ease-in-out infinite}@keyframes hint{50%{transform:translateY(-5px);opacity:.4}}
 .wload{position:absolute;inset:0;z-index:2;display:grid;place-items:center;font:500 14px Inter,sans-serif;color:rgba(255,255,255,.8)}
 .nav.glass{background:rgba(18,22,26,.38);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:0;z-index:12}.nav.glass button{color:rgba(255,255,255,.72)}.nav.glass .on{color:#fff}
@@ -78,59 +71,64 @@
   // satır: [id,word,pos,tr,ex,ext,ipa,cat,fr,vf,syn,ant,fam,tags,lv]
   const R = { id: 0, w: 1, pos: 2, tr: 3, ex: 4, ext: 5, ipa: 6, cat: 7, fr: 8, vf: 9, syn: 10, ant: 11, fam: 12, tags: 13, lv: 14 };
   const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
-  const wv = () => (db.wv = db.wv || { fav: {}, seen: 0, day: {} });
+  const wv = () => { const w = (db.wv = db.wv || { known: {}, seen: 0, day: {} }); w.known = w.known || {}; w.day = w.day || {}; return w };
 
-  const WV = { lv: null, all: false, cat: null, title: "", fav: false, pool: [], n: 0, cur: null, el: null };
+  const WV = { lv: null, all: false, cat: null, topic: null, title: "", known: false, pool: [], n: 0, cur: null, el: null };
+  let TOP = null; const loadTopics = async () => TOP || (TOP = await (await fetch("data/w/topics.json")).json());
+  const spk1 = t => { window.SPRATE = .78; try { speak(t, false) } catch (e) { } setTimeout(() => { window.SPRATE = 0 }, 4000) };
 
   async function buildPool() {
-    let rows = [];
-    if (WV.fav) {
-      const F = wv().fav, ids = Object.keys(F), lvs = [...new Set(ids.map(k => F[k]))];
-      const set = new Set(ids); for (const lv of lvs) { try { (await loadLv(lv)).forEach(r => { if (set.has(r[0])) rows.push(r) }) } catch (e) { } }
+    let rows = []; const K = wv().known;
+    if (WV.known) {
+      const ids = Object.keys(K), lvs = [...new Set(ids.map(k => K[k]))], set = new Set(ids);
+      for (const lv of lvs) { try { (await loadLv(lv)).forEach(r => { if (set.has(r[0])) rows.push(r) }) } catch (e) { } }
       return shuf(rows);
     }
-    if (WV.cat) {
-      const set = new Set(WV.cat); const all = await Promise.all(LVS.map(l => loadLv(l).catch(() => [])));
-      all.forEach(a => a.forEach(r => { if (set.has(r[7]) && (WV.all || r[9] || r[8] <= 1)) rows.push(r) }));
-      const lo = rows.filter(r => r[14] < "C1"), hi = rows.filter(r => r[14] >= "C1"); return shuf(lo).concat(shuf(hi));
+    if (WV.cat || WV.topic) {
+      const T = WV.topic ? await loadTopics() : {}, ids = new Set(T[WV.topic] || []), cats = new Set(WV.cat || []);
+      const all = await Promise.all(LVS.map(l => loadLv(l).catch(() => [])));
+      all.forEach(a => a.forEach(r => { if (!K[r[0]] && (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1)))) rows.push(r) }));
+      const lo = rows.filter(r => r[9] || r[8] <= 1), hi = rows.filter(r => !(r[9] || r[8] <= 1)); return shuf(lo).concat(shuf(hi));
     }
     const lvs = WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
-    for (const l of lvs) { const a = await loadLv(l); rows = rows.concat(WV.all ? a : a.filter(r => r[9])) }
+    for (const l of lvs) { const a = await loadLv(l); rows = rows.concat((WV.all ? a : a.filter(r => r[9])).filter(r => !K[r[0]])) }
     return shuf(rows);
   }
 
   /* ---- Kelimeler ekranı ---- */
+  const sense1 = t => { let s = String(t).replace(/^\(1\)\s*/, "").split(/\s*\(2\)/)[0].trim(); if (s.length > 120) { const c = s.lastIndexOf(";", 120); s = s.slice(0, c > 20 ? c : 120) } return s };
   const cardHtml = (r, i) => {
-    const F = wv().fav, inDeck = db.deck.some(x => x.word === r[1]);
+    const K = wv().known, inDeck = db.deck.some(x => x.word === r[1]);
     return `<section class="wc" data-i="${i}"><h1 class="ww">${esc(r[1])}</h1>
 <button class="wipa" data-a="spk" aria-label="Dinle">${esc(r[6] || "")} ${ic("spk", 18)}</button>
-<p class="wmean"><i>(${POS[r[2]] || r[2]})</i>${esc(r[3])}</p>
+<p class="wmean"><i>(${POS[r[2]] || r[2]})</i>${esc(sense1(r[3]))}</p>
 <p class="we" data-a="ex">${esc(r[4])}<em>${esc(r[5])}</em></p>
-<div class="wact"><button data-a="info" aria-label="Ayrıntı">${ic("info", 26)}</button><button data-a="share" aria-label="Paylaş">${ic("share", 24)}</button><button data-a="fav" class="${F[r[0]] ? "on" : ""}" aria-label="Favori">${ic("heart", 25, F[r[0]])}</button><button data-a="mk" class="mk ${inDeck ? "on" : ""}" aria-label="Kartlara ekle">${ic("mark", 24, inDeck)}</button></div></section>`;
+<div class="wact"><button data-a="info" aria-label="Ayrıntı">${ic("info", 26)}</button><button data-a="share" aria-label="Paylaş">${ic("share", 24)}</button><button data-a="known" class="kn ${K[r[0]] ? "on" : ""}" aria-label="Biliyorum">${ic("check", 26)}</button><button data-a="mk" class="mk ${inDeck ? "on" : ""}" aria-label="Kartlara ekle">${ic("mark", 24, inDeck)}</button></div></section>`;
   };
 
   function pillText() {
-    if (WV.fav) return "Favoriler";
-    if (WV.cat) return WV.title;
+    if (WV.known) return "Bildiklerim";
+    if (WV.cat || WV.topic) return WV.title;
     return (WV.lv === "MIX" ? "Karışık" : WV.lv) + (WV.all ? " · Tümü" : "");
   }
 
   async function wordsHome(opts) {
     if (!ACC) return gateView(); stop();
-    if (opts) { Object.assign(WV, { cat: null, title: "", fav: false }, opts) }
-    else if (!WV.lv) { Object.assign(WV, { cat: null, fav: false }) }
+    if (!opts && !wv().placed) return placement();
+    if (opts) { Object.assign(WV, { cat: null, topic: null, title: "", known: false }, opts) }
+    else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false }) }
     if (!WV.lv) WV.lv = db.settings && db.settings.lv ? db.settings.lv : "A1";
     app.innerHTML = `<div id="wv" style="background:linear-gradient(180deg,${Amb.SCENES.find(s => s.id === Amb.scene).prev[0]},${Amb.SCENES.find(s => s.id === Amb.scene).prev[1]})">
-<div class="scrim"></div><div class="wtop"><button class="glassb" id="wlv">${(WV.cat || WV.fav) ? ic("back", 18) : ""}<span>${esc(pillText())}</span>${(WV.cat || WV.fav) ? "" : ic("chev", 16)}</button><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></div>
+<div class="scrim"></div><div class="wtop"><button class="glassb" id="wlv">${(WV.cat || WV.topic || WV.known) ? ic("back", 18) : ""}<span>${esc(pillText())}</span>${(WV.cat || WV.topic || WV.known) ? "" : ic("chev", 16)}</button><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></div>
 <div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`;
     WV.el = $("#wv"); Amb.mount(WV.el);
-    $("#wamb").onclick = ambSheet; $("#wlv").onclick = () => { if (WV.cat || WV.fav) { WV.cat = null; WV.fav = false; topicsHome() } else levelSheet() };
+    $("#wamb").onclick = ambSheet; $("#wlv").onclick = () => { if (WV.cat || WV.topic || WV.known) { WV.cat = null; WV.topic = null; WV.known = false; topicsHome() } else levelSheet() };
     bindNav();
     let pool = [];
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
     if (!$("#wv") || WV.el !== $("#wv")) return;
     WV.pool = pool; WV.n = 0;
-    const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.fav ? "Henüz favori kelime yok.<br>Kartlardaki ♥ ile ekleyebilirsin." : "Bu filtrede kelime yok."; return } ld.remove();
+    const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.known ? "Henüz “Biliyorum” dediğin kelime yok." : "Bu filtrede kelime yok (ya da hepsini biliyorsun)."; return } ld.remove();
     const feed = document.createElement("div"); feed.className = "wfeed"; feed.id = "wfeed"; WV.el.insertBefore(feed, $(".wtop"));
     more(feed, 8);
     const hint = document.createElement("div"); hint.className = "whint"; hint.id = "whint"; hint.textContent = "yukarı kaydır"; WV.el.appendChild(hint);
@@ -149,11 +147,11 @@
     if (WV.io) feed.querySelectorAll(".wc").forEach(c => { if (!c._o) { c._o = 1; WV.io.observe(c) } });
   }
   function act(a, r, b, sec) {
-    if (a === "spk") { try { speak(r[1], false) } catch (e) { } }
+    if (a === "spk") { spk1(r[1]) }
     else if (a === "ex") { sec.querySelector(".we").classList.toggle("o"); try { speak(r[4], false) } catch (e) { } }
     else if (a === "info") infoSheet(r);
     else if (a === "share") share(r);
-    else if (a === "fav") { const F = wv().fav, on = !F[r[0]]; on ? F[r[0]] = r[14] : delete F[r[0]]; save(); b.classList.toggle("on", on); b.innerHTML = ic("heart", 25, on) }
+    else if (a === "known") { const K = wv().known, on = !K[r[0]]; on ? K[r[0]] = r[14] : delete K[r[0]]; save(); b.classList.toggle("on", on); toastMsg(on ? "Biliyorum ✓ · bir daha çıkmaz" : "Geri alındı"); if (on && !WV.known) { const nx = sec.nextElementSibling; if (nx) setTimeout(() => nx.scrollIntoView({ behavior: "smooth" }), 450) } }
     else if (a === "mk") { const i = db.deck.findIndex(x => x.word === r[1]); if (i >= 0) db.deck.splice(i, 1); else db.deck.push({ id: r[0], word: r[1], level: r[14], def: r[3], clue: "", letter: r[1][0].toUpperCase() }); save(); const on = i < 0; b.classList.toggle("on", on); b.innerHTML = ic("mark", 24, on) }
   }
   async function share(r) {
@@ -170,15 +168,16 @@
 <div class="dm"><span class="note">(${POS[r[2]] || r[2]})</span> ${esc(r[3])}</div>
 <div class="dsec">Örnek</div><p class="dex">${esc(r[4])}<em>${esc(r[5])}</em></p>
 ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}${r[11].length ? `<div class="dsec">Zıt anlamlılar</div>${chips(r[11])}` : ""}${r[12].length ? `<div class="dsec">Kelime ailesi</div>${chips(r[12])}` : ""}
-<div class="dsec">Bilgi</div><div class="wchips"><span class="wchip a">${lvTxt}</span><span class="wchip">${CATTR[r[7]] || r[7]}</span><span class="wchip">${FRQ[r[8]]}</span></div>`, () => { $("#dsp").onclick = () => { try { speak(r[1], false) } catch (e) { } } });
+<div class="dsec">Bilgi</div><div class="wchips"><span class="wchip a">${lvTxt}</span><span class="wchip">${CATTR[r[7]] || r[7]}</span><span class="wchip">${FRQ[r[8]]}</span></div>`, () => { $("#dsp").onclick = () => spk1(r[1]) });
   }
 
   function levelSheet() {
     sheet("Seviye", `<div class="wchips" id="lvc" style="gap:8px">${["MIX", ...LVS].map(l => `<button class="wchip ${WV.lv === l ? "a" : ""}" data-l="${l}" style="font-size:14px;padding:9px 15px">${l === "MIX" ? "Karışık A1–B2" : l}</button>`).join("")}</div>
 <div class="ambrow ${WV.all ? "on" : ""}" id="lvall" style="margin-top:10px"><span><b>Nadir ve tahmini kelimeleri de göster</b><small>Yayımlı CEFR listesinde olmayan ileri düzey kelimeler (özellikle C1–C2)</small></span><span class="ck">${WV.all ? ic("check", 20) : ""}</span></div>
-<p class="note" style="margin:6px 2px 0">Varsayılan: yalnızca yayımlı CEFR listelerinde yer alan kelimeler.</p>`, close => {
-      $("#lvc").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; WV.lv = b.dataset.l; WV.cat = null; WV.fav = false; close(); wordsHome() };
+<p class="note" style="margin:6px 2px 0">Varsayılan: yalnızca yayımlı CEFR listelerinde yer alan kelimeler.</p><button class="btn alt" id="lvt" style="margin-top:12px">Seviye tespit testini yap</button>`, close => {
+      $("#lvc").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; WV.lv = b.dataset.l; WV.cat = null; WV.topic = null; WV.known = false; close(); wordsHome() };
       $("#lvall").onclick = () => { WV.all = !WV.all; close(); wordsHome() };
+      $("#lvt").onclick = () => { close(); placement() };
     });
   }
 
@@ -194,28 +193,61 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
   }
 
   /* ---- Konular ---- */
-  function topicsHome() {
+  async function topicsHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
-    const fav = Object.keys(wv().fav).length, dk = db.deck.length;
+    let T = {}; try { T = await loadTopics() } catch (e) { }
+    const kn = Object.keys(wv().known).length, dk = db.deck.length;
     app.innerHTML = `<div class="in tpg"><h1>Konuları keşfet</h1><div class="tgrid">
-<button class="tt wide" data-t="fav" style="--tc:#c9566a"><span class="wtg" style="color:#fff">${ic("heart", 30, true)}</span><span>Favoriler<small>${fav} kelime</small></span></button>
-<button class="tt wide" data-t="deck" style="--tc:#53a883"><span class="wtg" style="color:#fff">${ic("mark", 30, true)}</span><span>Kartlarım<small>${dk} kelime · tekrar et</small></span></button>
-${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${esc(t[0])}<small>${t[2].length} alt konu</small></button>`).join("")}
+<button class="tt wide" data-t="known" style="--tc:#3f9c6a"><span class="wtg" style="color:#fff">${ic("check", 30)}</span><span>Bildiklerim<small>${kn} kelime</small></span></button>
+<button class="tt wide" data-t="deck" style="--tc:#5f7fb0"><span class="wtg" style="color:#fff">${ic("mark", 30, true)}</span><span>Kartlarım<small>${dk} kelime · tekrar et</small></span></button>
+${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${esc(t[0])}${t[2] && T[t[2]] ? `<small>${T[t[2]].length}+ kelime</small>` : ""}</button>`).join("")}
 </div></div>${nav("t")}`;
     bindNav();
     app.querySelector(".tgrid").onclick = e => {
       const b = e.target.closest("[data-t]"); if (!b) return; const k = b.dataset.t;
-      if (k === "fav") { if (!fav) return toastMsg("Önce kartlardaki ♥ ile favori ekle"); wordsHome({ fav: true, cat: null }) }
+      if (k === "known") { if (!kn) return toastMsg("Kartlarda ✓ ile “Biliyorum” de, burada görünsün"); wordsHome({ known: true }) }
       else if (k === "deck") review(true);
-      else { const t = THEMES[+k]; themeSheet(t) }
+      else { const t = THEMES[+k]; wordsHome({ topic: t[2] || null, cat: t[3] || null, title: t[0] }) }
     };
   }
-  function themeSheet(t) {
-    sheet(t[0], `<p class="note" style="margin:0 0 10px">Tüm seviyelerden bu konudaki kelimeler. Kolaylar önce gelir.</p><div class="wchips">${t[2].map(c => `<button class="wchip" data-c="${esc(c)}" style="font-size:13.5px;padding:8px 13px">${CATTR[c] || c}</button>`).join("")}</div>
-<button class="btn cta" id="tall">Hepsini aç</button>`, close => {
-      $("#tall").onclick = () => { close(); wordsHome({ cat: t[2], title: t[0], fav: false }) };
-      document.querySelectorAll(".wchip[data-c]").forEach(b => b.onclick = () => { close(); wordsHome({ cat: [b.dataset.c], title: CATTR[b.dataset.c] || b.dataset.c, fav: false }) });
+
+  /* ---- Seviye tespit testi: 15 soru, uyarlanır ---- */
+  const short = t => { let s = String(t).replace(/^\(1\)\s*/, "").split(/\s*\(2\)|;/)[0].trim(); if (s.length > 44) { const c = s.lastIndexOf(",", 44); s = s.slice(0, c > 10 ? c : 44) } return s.replace(/[.\s]+$/, "") };
+  const PT = { i: 0, L: 2, hist: [], ok: 0, used: new Set() }, PTN = 15;
+  function placement() {
+    if (!ACC) return gateView(); stop(); Amb.unmount();
+    app.innerHTML = `<div class="in ptp" style="padding-top:40px;text-align:center"><h1 style="font:600 36px/1.1 Cormorant,Georgia,serif;margin:0 0 10px">Seviyeni belirleyelim</h1>
+<p class="note" style="max-width:320px;margin:0 auto 22px">${PTN} kısa soru. İngilizce kelimenin Türkçe karşılığını seç. Bilmiyorsan tahmin etme, “Bilmiyorum” de. Sorular senin cevaplarına göre kolaylaşır ya da zorlaşır, kelimeler doğru seviyeden başlar.</p>
+<button class="btn cta" id="pts">Teste başla</button><button class="btn alt" id="ptk" style="margin-top:10px">Şimdilik atla</button></div>`;
+    $("#pts").onclick = () => { Object.assign(PT, { i: 0, L: 2, hist: [], ok: 0, used: new Set() }); ptQ() };
+    $("#ptk").onclick = () => { wv().placed = "skip"; save(); wordsHome() };
+  }
+  async function ptQ() {
+    if (PT.i >= PTN) return ptEnd();
+    const lv = LVS[PT.L]; let a; try { a = await loadLv(lv) } catch (e) { wv().placed = "skip"; return wordsHome() }
+    const ok = a.filter(r => r[9] && r[8] <= 1 && !r[1].includes(" ") && !PT.used.has(r[1]) && short(r[3]).length <= 40);
+    const r = ok[Math.floor(Math.random() * ok.length)] || a[0]; PT.used.add(r[1]);
+    const first = x => short(x[3]).toLowerCase().split(/[ ,]/)[0], key = first(r);
+    let pool = a.filter(x => x[9] && x[2] === r[2] && x[1] !== r[1] && first(x) !== key && short(x[3]).length <= 40); if (pool.length < 3) pool = a.filter(x => x[1] !== r[1] && first(x) !== key && short(x[3]).length <= 40);
+    const opts = shuf(shuf(pool).slice(0, 3).map(x => ({ t: short(x[3]), c: 0 })).concat([{ t: short(r[3]), c: 1 }]));
+    app.innerHTML = `<div class="in ptp" style="padding-top:26px"><div style="height:6px;border-radius:3px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${PT.i / PTN * 100}%;background:var(--acc);transition:width .3s"></div></div>
+<p class="note" style="text-align:center;margin:10px 0 24px">Soru ${PT.i + 1} / ${PTN}</p>
+<div style="text-align:center"><div class="wdh" style="font-size:52px">${esc(r[1])}</div><div class="dp"><button class="wipa" id="ptsp" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(r[6] || "")} ${ic("spk", 18)}</button></div></div>
+<div style="margin-top:22px">${opts.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;text-align:center;font-size:15.5px;padding:15px 10px">${esc(o.t)}</button>`).join("")}<button class="ambrow" data-o="-1" style="justify-content:center;color:var(--mut);padding:13px 10px">Bilmiyorum</button></div></div>`;
+    $("#ptsp").onclick = () => spk1(r[1]);
+    let done = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+      if (done) return; done = true; const i = +b.dataset.o, good = i >= 0 && opts[i].c === 1; PT.hist.push(PT.L); if (good) PT.ok++;
+      app.querySelectorAll("[data-o]").forEach(x => { const j = +x.dataset.o; if (j >= 0 && opts[j].c) x.style.borderColor = "#5ba680"; });
+      if (!good && i >= 0) b.style.borderColor = "#cf6a58";
+      PT.L = good ? Math.min(5, PT.L + 1) : Math.max(0, PT.L - 1); PT.i++; setTimeout(ptQ, good ? 450 : 900);
     });
+  }
+  function ptEnd() {
+    const h = PT.hist.slice(5), mean = h.reduce((a, b) => a + b, 0) / h.length; let L = Math.floor(mean + .15); if (PT.ok < 3) L = 0; L = Math.max(0, Math.min(5, L));
+    const lv = LVS[L]; app.innerHTML = `<div class="in ptp" style="padding-top:60px;text-align:center"><p class="note">Tahmini seviyen</p><div class="wdh" style="font-size:84px;color:var(--acc);margin:6px 0">${lv}</div>
+<p class="note" style="max-width:300px;margin:0 auto 6px">${PTN} sorudan ${PT.ok} tanesini bildin. Kelimeler bu seviyeden başlayacak. İstediğin zaman üstteki seviye butonundan değiştirebilir ya da testi yeniden yapabilirsin.</p>
+<button class="btn cta" id="ptg" style="margin-top:20px">Kelimelere başla</button></div>`;
+    $("#ptg").onclick = () => { try { LVS.slice(0, L + 1).forEach(l => { db.unlocked[l] = db.unlocked[l] || Date.now() }); db.settings.lv = lv } catch (e) { } wv().placed = lv; WV.lv = lv; WV.all = false; save(); wordsHome() };
   }
 
   /* ---- Yolculuk (yer tutucu) ---- */

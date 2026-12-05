@@ -318,10 +318,10 @@ let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices().filter(v=>
 const FEM=/aria|jenny|samantha|karen|serena|libby|sonia|moira|kate|susan|zira|hazel|female|google us english|allison|ava|joanna|emma|olivia|natasha|claire|tessa|fiona|victoria|amy|salli|kendra/i,MALE=/david|mark|guy|ryan|daniel|alex|fred|george|james|thomas|oliver|arthur|brian|eric|roger|steffan/i;
 function bestVoice(){loadV();if(db.settings.voice){const v=VOICES.find(x=>x.voiceURI===db.settings.voice);if(v)return v}
  const want=db.settings.accent==="UK"?"en-GB":"en-US";
- const sc=v=>(v.lang.replace("_","-")===want?100:20)+(/natural|online|neural/i.test(v.name)?30:0)+(FEM.test(v.name)?25:0)-(MALE.test(v.name)&&!/female/i.test(v.name)?60:0);
+ const sc=v=>(v.lang.replace("_","-")===want?100:20)+(/natural|online|neural/i.test(v.name)?30:0)+(/enhanced|premium/i.test(v.name)?40:0)+(FEM.test(v.name)?25:0)-(MALE.test(v.name)&&!/female/i.test(v.name)?60:0);
  return[...VOICES].sort((a,b)=>sc(b)-sc(a))[0]}
 let UT=null,spk=0,lastSp=0;
-function speakNow(t,again,id,done){if(id!==spk){done&&done();return}const ss=speechSynthesis,u=UT=new SpeechSynthesisUtterance(t),v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=db.settings.accent==="UK"?"en-GB":"en-US";u.rate=.9;u.volume=1;let ok=false,fin=false;
+function speakNow(t,again,id,done){if(id!==spk){done&&done();return}const ss=speechSynthesis,u=UT=new SpeechSynthesisUtterance(t),v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=db.settings.accent==="UK"?"en-GB":"en-US";u.rate=window.SPRATE||.9;u.volume=1;let ok=false,fin=false;
  const end=()=>{if(fin)return;fin=true;lastSp=Date.now();if(UT===u)UT=null;done&&done()};u.onstart=()=>{ok=true;lastSp=Date.now()};u.onend=end;
  u.onerror=e=>{if(again&&e.error!=="canceled"&&e.error!=="interrupted"){fin=true;setTimeout(()=>speak(t,false,true,done),150)}else end()};
  try{ss.resume()}catch(e){}ss.speak(u);setTimeout(()=>{if(id===spk&&!ok&&again&&!ss.speaking&&!fin){fin=true;speak(t,false,true,done)}},1000);setTimeout(end,Math.min(7000,1800+t.length*200))}
