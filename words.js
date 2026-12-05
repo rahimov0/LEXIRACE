@@ -32,7 +32,7 @@
   const css = `
 @font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-#wv{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:460px;height:100dvh;z-index:5;overflow:hidden;color:#fff;background:#14110f}
+#wv{position:fixed;left:50%;top:var(--ad-top,0px);transform:translateX(-50%);width:100%;max-width:460px;height:calc(100dvh - var(--ad-top,0px));z-index:5;overflow:hidden;color:#fff;background:#14110f}
 #wv .ambcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:blur(.6px) saturate(1.04)}
 #wv .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.34),rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,rgba(0,0,0,.4))}
 #wv .wtop{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;pointer-events:none}
