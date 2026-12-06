@@ -83,7 +83,20 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .dch{display:flex;gap:8px}.dch button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:var(--ink);cursor:pointer;font:600 14px Inter,sans-serif}.dch button b{font:700 16px Outfit,Inter,sans-serif}.dch button small{font-size:11px;opacity:.65}
 .dch button.on{border-color:var(--acc);background:rgba(212,154,78,.16);color:#fff}
 .t-duel{--ta:#d49a4e;--tx:#1b1206}.t-duel .btn:not(.alt){background:var(--acc);color:var(--accd)}.t-duel .dnote{margin:10px 2px 14px;font-size:12.5px;color:var(--mut);line-height:1.5}.t-duel #dq{margin:6px 0 4px;padding:16px;font-size:16px}.t-duel .joinc input{border-radius:14px}
-.hdr .tag,.ahero .tag{display:none}.hdr .lk,.ahero .alk{height:190px!important;width:auto!important;max-width:100%}.np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
+.hdr .tag,.ahero .tag{display:none}.hdr .lk,.ahero .alk{height:190px!important;width:auto!important;max-width:100%}.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.agrid.two{grid-template-columns:1fr 1fr}.tsec{font:600 24px Cormorant,Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;margin:24px 2px 10px!important;color:#f3ede5}
+.at{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:8px 10px 11px;border-radius:22px;border:1.5px solid rgba(255,255,255,.1);background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#f3ede5;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);min-width:0}.at:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.ata{display:block;width:100%}.ata svg{display:block;width:100%;height:auto}.at b{font:700 13.5px/1.2 Outfit,Inter,sans-serif;margin-top:2px}.at small{font:500 11px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.phero{border-radius:26px;padding:16px;border:1.5px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(212,154,78,.2),rgba(255,255,255,.03) 70%);box-shadow:0 4px 0 rgba(0,0,0,.35)}.pht{display:flex;justify-content:space-between;align-items:center;gap:8px}.phh{font:600 34px/1.05 Cormorant,Georgia,serif;margin:4px 0}.pha{width:118px;flex:none;margin:-8px -4px -10px 0}.pha svg{width:100%;display:block}
+.plv{margin:12px 0 10px}.plv button{padding:9px 2px}.plv small{font-size:9.5px!important}.pmini{display:flex;justify-content:space-between;font:500 12px Inter,sans-serif;color:var(--mut);margin:6px 2px 10px}.pmini b{color:#f3ede5;font:700 15px Outfit,Inter,sans-serif;margin-right:3px}
+.phero .btn{margin-top:6px}.at.big{padding:10px 12px 13px}.at.big b{font-size:15px}
+.jsl{display:flex;justify-content:center;gap:7px;margin:4px 0 18px;flex-wrap:wrap}.js{width:40px;height:50px;border-radius:12px;border:2px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#f3ede5;font:700 24px Outfit,Inter,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;text-transform:lowercase}
+.js.fx{border:2px solid var(--acc);background:rgba(212,154,78,.18);color:var(--acc);text-transform:none}.js.on{border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1)}.js.ok{border-color:#5ba680!important;background:rgba(91,166,128,.2)!important}.js.bad{border-color:#cf6a58!important;background:rgba(207,106,88,.18)!important;animation:shk .35s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.jbk{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:6px 0 10px}.jk{width:48px;height:54px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#f3ede5;font:700 25px Outfit,Inter,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.4);text-transform:lowercase}.jk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}.jk:disabled{opacity:.18;box-shadow:none}
+.sset .pcard{display:none}.pfx{display:flex;align-items:center;gap:14px;padding:14px 16px!important;text-align:left}.pfx .avb{margin:0;flex:none;transform:scale(.7);width:64px;margin-left:-6px}.pfx h3{margin:0}.pfx .note{margin:2px 0 0}.pstreak{padding:18px 16px 14px}.psh{display:flex;justify-content:space-between;align-items:center}.psn{font:700 60px/1 Outfit,Inter,sans-serif;color:var(--acc)}.psl{font:500 13px Inter;color:var(--mut);margin-top:2px}.psa{width:96px;height:96px}.psa svg{width:100%;height:100%}
+.wkr{display:flex;justify-content:space-between;margin-top:12px}.wkd{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px Inter;color:var(--mut)}.wkd i{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}.wkd.on i{background:var(--acc);border:none;box-shadow:0 3px 0 #9a6526}.wkd.cur span{color:var(--acc)}
+.ptest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:left;color:inherit}.pta{width:64px;height:64px}.pta svg{width:100%;height:100%}.ptx{flex:1;display:flex;flex-direction:column;gap:2px}.ptx b{font:600 17px Inter}.ptx span{font:400 13px Inter;color:var(--mut)}
+.pgear{position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .np h2{font:600 11px Inter,sans-serif;letter-spacing:1.8px;margin:22px 4px 8px}.np .btn:not(.alt){border-radius:14px}.np .btn.alt{border-radius:14px}
 .np .gcard.hero{background:linear-gradient(160deg,rgba(212,154,78,.16),rgba(255,255,255,.03))}.np .gcard h3,.np .gcard b{font-family:Cormorant,Georgia,serif;font-weight:600}
@@ -227,23 +240,29 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
   }
 
   /* ---- Konular ---- */
+  const TART = ["aile", "vucut", "yemek", "ev", "giyim", "okul", "is", "ulasim", "doga", "hayvan", "alisveris", "teknoloji", "spor", "duygu", "toplum", "zaman", "bilim", "sanat", "eylemler", "sifat"];
+  const TGRP = [["Günlük hayat", [0, 1, 2, 3, 4, 10, 15]], ["Okul, iş ve dünya", [5, 6, 7, 11, 14, 16]], ["Doğa ve eğlence", [8, 9, 12, 17, 13]], ["Dil", [18, 19]]];
+  const LVD = { A1: "Başlangıç", A2: "Temel", B1: "Orta", B2: "Üst orta", C1: "İleri", C2: "Usta" };
+  const atile = (d, name, sub, art, extra) => `<button class="at" ${d} ${extra || ""}><span class="ata">${window.art(art, { burst: 1 })}</span><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ""}</button>`;
   async function topicsHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
-    app.innerHTML = `<div class="in tpg"><h1>Konuları keşfet</h1><div class="tgrid">
-<button class="tt wide" data-t="known" style="--tc:#3f9c6a"><span class="wtg" style="color:#fff">${ic("check", 30)}</span><span>Bildiklerim<small>${kn} kelime</small></span></button>
-<button class="tt wide" data-t="deck" style="--tc:#5f7fb0"><span class="wtg" style="color:#fff">${ic("mark", 30, true)}</span><span>Kartlarım<small>${dk} kelime · tekrar et</small></span></button>
-${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${esc(t[0])}${t[2] && T[t[2]] ? `<small>${T[t[2]].length}+ kelime</small>` : ""}</button>`).join("")}
-</div></div>${nav("t")}`;
+    app.innerHTML = `<div class="in tpg np"><h1 class="nph">Konuları keşfet</h1><p class="npsub">Bir konu seç, o konunun kelimeleri aksın</p>
+<div class="agrid two">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime · tekrar", "kart")}</div>
+${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i])).join("")}</div>`).join("")}
+<h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LVS.map(l => atile(`data-l="${l}"`, l, LVD[l], "lv")).join("")}</div></div>${nav("t")}`;
     bindNav();
-    app.querySelector(".tgrid").onclick = e => {
-      const b = e.target.closest("[data-t]"); if (!b) return; const k = b.dataset.t;
-      if (k === "known") { if (!kn) return toastMsg("Kartlarda ✓ ile “Biliyorum” de, burada görünsün"); wordsHome({ known: true }) }
+    app.querySelector(".tpg").onclick = e => {
+      const b = e.target.closest("[data-t],[data-l]"); if (!b) return;
+      if (b.dataset.l) return wordsHome({ lv: b.dataset.l, title: "" });
+      const k = b.dataset.t;
+      if (k === "known") { if (!kn) return toastMsg("Kartlarda “Biliyorum” de, burada görünsün"); wordsHome({ known: true }) }
       else if (k === "deck") review(true);
       else { const t = THEMES[+k]; wordsHome({ topic: t[2] || null, cat: t[3] || null, title: t[0] }) }
     };
   }
+
 
   /* ---- Seviye tespit testi: 15 soru, uyarlanır ---- */
   const short = t => { let s = String(t).replace(/^\(1\)\s*/, "").split(/\s*\(2\)|;/)[0].trim(); if (s.length > 44) { const c = s.lastIndexOf(",", 44); s = s.slice(0, c > 10 ? c : 44) } return s.replace(/[.\s]+$/, "") };
@@ -324,6 +343,15 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
   }
 
   /* ---- Profil: kelime ilerlemesi ---- */
+  window.wvProfile = () => {
+    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, st = wvStreak(), wk = weekDays(), today = istDate(), DN = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
+    const days = wk.map((d, i) => { const on = dAct(d), cur = d === today; return `<div class="wkd${on ? " on" : ""}${cur ? " cur" : ""}"><span>${DN[i]}</span><i>${on ? '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</i></div>` }).join("");
+    const tile = (k, a, n, s, big) => `<button class="at" data-pt="${k}"><div class="ata">${art(a)}</div><b>${n}</b><small>${s}</small></button>`;
+    const pl = typeof W.placed === "string" && W.placed.length === 2 ? W.placed : null;
+    return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${art("seri")}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Gün sayılması için 5 kelime gör veya bir yolculuk bölümü bitir</p></div>
+    <div class="agrid two">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
+    <button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
+  };
   window.wvKpis = () => {
     const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
     return `<div class="card"><div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b> · ${pl} oyun oynadın</p>` : ""}<button class="btn alt" id="rpt" style="margin-top:10px">Seviye testini yeniden yap</button></div>`;
@@ -410,6 +438,27 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     });
   }
 
+
+  /* ---- Pratik: bildiğin seviyeden hızlı oyunlar ---- */
+  async function practice(kind) {
+    stop(); Amb.unmount(); app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Hazırlanıyor…</p></div>`;
+    const lv = LVS[Math.max(0, Math.min(5, jBase()))], lv0 = LVS[Math.max(0, LVS.indexOf(lv) - 1)];
+    let rows; try { rows = (await loadLv(lv)).concat(lv0 !== lv ? await loadLv(lv0) : []) } catch (e) { app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p><button class="btn alt" id="jb">Geri</button></div>`; $("#jb").onclick = menu; return }
+    const base = rows.filter(r => r[9] && r[8] <= 1 && /^[a-z]{3,14}$/i.test(r[1]) && short(r[3]).length <= 40), all = base;
+    let q = [], name = "";
+    if (kind === "guess") { name = "Kelimeyi bul"; q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })) }
+    else if (kind === "gap") {
+      name = "Boşluğu doldur";
+      const ok = base.filter(r => r[4] && new RegExp("\\b" + r[1] + "\\w{0,3}\\b", "i").test(r[4]));
+      q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]])) }));
+    } else {
+      name = "Eş anlamlılar";
+      const ok = base.filter(r => Array.isArray(r[10]) && r[10].some(x => /^[a-z]{3,14}$/i.test(x)));
+      q = shuf(ok).slice(0, 10).map(w => { const a = w[10].find(x => /^[a-z]{3,14}$/i.test(x)), bad = shuf(all.filter(x => x[1] !== w[1] && x[1] !== a && !(x[10] || []).includes(w[1]))).slice(0, 3).map(x => x[1]); return { t: "syn", w, a, o: shuf(bad.concat([a])) } });
+    }
+    J = { lv, n: 0, li: 0, k: 0, chs: [], q, i: 0, hearts: 99, total: q.length, ws: [], type: kind, pr: true, kind, name, miss: 0 }; jQ();
+  }
+
   /* ---- adım oyunları ---- */
   let J = null;
   const eng = (all, w, k) => shuf(shuf(all.filter(x => x[1] !== w[1] && x[2] === w[2]).concat(all.filter(x => x[1] !== w[1])).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 30)).slice(0, k).map(x => x[1]));
@@ -423,7 +472,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     J = { lv, n, li, k, chs, q, i: 0, hearts: 3, total: q.length, ws, type };
     if (type === "learn") return jLearn(); jQ();
   }
-  const jHead = (D, prog) => `<div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${prog * 100}%;background:var(--acc);transition:width .3s"></div></div>${D.type === "learn" ? "" : `<span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(Math.max(0, D.hearts))}</span>`}</div>`;
+  const jHead = (D, prog) => `<div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${prog * 100}%;background:var(--acc);transition:width .3s"></div></div>${D.type === "learn" || D.pr ? "" : `<span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(Math.max(0, D.hearts))}</span>`}</div>`;
   function jLearn() {
     const D = J; app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, 0)}<h1 class="jh1" style="text-align:center;margin:14px 0 4px">Yeni kelimeler</h1><p class="note" style="text-align:center;margin:0 0 14px">Dokunup dinle, sonra devam et.</p>
 <div id="jl">${D.ws.map((w, i) => `<div class="card jlw" data-i="${i}" style="display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer"><div style="flex:1;min-width:0"><div class="wdh" style="font-size:28px;margin:0">${esc(w[1])} <span class="note" style="font:500 12px Inter">(${POS[w[2]] || w[2]})</span></div><div style="font-size:15px;margin:2px 0">${esc(short(w[3]))}</div><div class="note" style="font-style:italic">${esc(w[4] || "")}</div></div><span style="color:var(--acc)">${ic("spk", 22)}</span></div>`).join("")}</div>
@@ -433,30 +482,42 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   function jQ() {
     const D = J; if (!D) return; if (D.i >= D.q.length) return jEnd(true); if (D.hearts <= 0) return jEnd(false);
     const q = D.q[D.i]; if (q.t === "match") return jMatch(q);
-    const w = q.w, ttl = { guess: "Kelimeyi bul", listen: "Dinle ve seç", type: "Kelimeyi yaz" }[q.t];
+    const w = q.w, ans = q.a || w[1], ttl = { guess: "Kelimeyi bul", listen: "Dinle ve seç", type: "Kelimeyi yaz", gap: "Boşluğu doldur", syn: "Eş anlamlısını bul" }[q.t];
     const meaning = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:500 19px/1.4 Inter,sans-serif">${esc(sense1(w[3]))}<div class="note" style="margin-top:8px">(${POS[w[2]] || w[2]})</div></div>`;
+    const opts = () => q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
     let body = "";
-    if (q.t === "guess") body = meaning + q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
-    else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
-    else body = meaning + `<input type="text" id="jin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w[1][0]}${"_ ".repeat(w[1].length - 1)}" style="text-align:center;font-size:20px;letter-spacing:2px"><button class="btn cta" id="jck">Kontrol et</button>`;
+    if (q.t === "guess") body = meaning + opts();
+    else if (q.t === "gap") body = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:600 23px/1.35 Cormorant,Georgia,serif">${esc(q.s)}<div class="note" style="margin-top:10px;font:500 13px Inter">${esc(short(w[3]))}</div></div>` + opts();
+    else if (q.t === "syn") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div><div class="note" style="margin-top:6px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div></div>` + opts();
+    else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + opts();
+    else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => i === 0 || !/[a-z]/i.test(c) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
     app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
-    $("#jx").onclick = () => { J = null; journeyHome() };
+    $("#jx").onclick = () => { J = null; D.pr ? menu() : journeyHome() };
     const done = ok => {
       const fb = $("#jfb"); if (!fb) return; if (ok) { D.i++; setTimeout(jQ, 550); return }
-      D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null }); D.total++; D.i++;
-      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(w[1])}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
+      D.miss = (D.miss || 0) + 1; if (!D.pr) { D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null, a: q.a, s: q.s }); D.total++ } D.i++;
+      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(ans)}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
       $("#jfs").onclick = () => spk1(w[1]); $("#jnx2").onclick = jQ; spk1(w[1]);
     };
     if (q.t === "type") {
-      const inp = $("#jin"); setTimeout(() => inp.focus(), 100); let fin = false;
-      const chk = () => { if (fin) return; const v = inp.value.trim().toLowerCase(); if (!v) return; fin = true; inp.disabled = true; $("#jck").disabled = true; const ok = v === w[1].toLowerCase(); inp.style.borderColor = ok ? "#5ba680" : "#cf6a58"; if (ok) spk1(w[1]); done(ok) };
-      $("#jck").onclick = chk; inp.onkeydown = e => { if (e.key === "Enter") chk() };
+      const chars = [...w[1]], need = []; chars.forEach((c, i) => { if (i > 0 && /[a-z]/i.test(c)) need.push(c.toLowerCase()) });
+      const AB = "abcdefghijklmnopqrstuvwxyz".split("").filter(c => !need.includes(c)), bank = shuf(need.concat(shuf(AB).slice(0, Math.min(3, Math.max(2, 10 - need.length))))).map((c, i) => ({ c, used: false, id: i }));
+      const slots = [...app.querySelectorAll("#jsl .js")].filter(x => x.dataset.s), fill = new Array(slots.length).fill(null); let fin = false;
+      const draw = () => { slots.forEach((el, i) => { const b = fill[i] == null ? null : bank[fill[i]]; el.textContent = b ? b.c : ""; el.classList.toggle("on", !!b) }); $("#jbk").innerHTML = bank.map((b, j) => `<button class="jk" data-b="${j}" ${b.used ? "disabled" : ""}>${b.c}</button>`).join("") };
+      const check = () => {
+        if (fill.some(x => x == null)) return; fin = true; const got = chars[0].toLowerCase() + fill.map(i => bank[i].c).join(""), ok = got === w[1].toLowerCase().replace(/[^a-z]/g, m => m);
+        const exp = chars.filter((c, i) => i === 0 || /[a-z]/i.test(c)).join("").toLowerCase(); const good = got === exp;
+        slots.forEach(el => el.classList.add(good ? "ok" : "bad")); app.querySelectorAll("#jbk .jk").forEach(x => x.disabled = true); if (good) spk1(w[1]); setTimeout(() => done(good), good ? 250 : 500);
+      };
+      $("#jbk").onclick = e => { const b = e.target.closest("[data-b]"); if (!b || fin) return; const j = +b.dataset.b, k = fill.indexOf(null); if (k < 0 || bank[j].used) return; fill[k] = j; bank[j].used = true; hap("tap"); draw(); check() };
+      $("#jsl").onclick = e => { const b = e.target.closest("[data-s]"); if (!b || fin) return; const k = slots.indexOf(b); if (fill[k] == null) return; bank[fill[k]].used = false; fill[k] = null; draw() };
+      draw();
     } else {
       if (q.t === "listen") { const sp = () => spk1(w[1]); $("#jsp").onclick = sp; setTimeout(sp, 350) }
       let fin = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
-        if (fin) return; fin = true; const ok = q.o[+b.dataset.o] === w[1]; b.style.borderColor = ok ? "#5ba680" : "#cf6a58";
-        if (!ok) app.querySelectorAll("[data-o]").forEach(x => { if (q.o[+x.dataset.o] === w[1]) x.style.borderColor = "#5ba680" });
-        if (ok && q.t === "guess") spk1(w[1]); done(ok);
+        if (fin) return; fin = true; const ok = q.o[+b.dataset.o] === ans; b.style.borderColor = ok ? "#5ba680" : "#cf6a58";
+        if (!ok) app.querySelectorAll("[data-o]").forEach(x => { if (q.o[+x.dataset.o] === ans) x.style.borderColor = "#5ba680" });
+        if (ok && q.t !== "listen") spk1(w[1]); done(ok);
       });
     }
   }
@@ -474,7 +535,8 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     });
   }
   function jEnd(win) {
-    const D = J; J = null; if (!D) return; const id = D.lv + "-" + D.n, M = jd(); let st = 0, chapter = false;
+    const D = J; J = null; if (!D) return;
+    if (D.pr) { const ok = Math.max(0, D.total - (D.miss || 0)); app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center"><div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(ok / D.total > .85 ? 3 : ok / D.total > .6 ? 2 : 1)}</div><div class="wdh" style="font-size:40px;margin:6px 0">${ok} / ${D.total}</div><p class="note">${D.name} tamam</p><button class="btn cta" id="jn" style="margin-top:28px">Tekrar oyna</button><button class="btn alt" id="jb" style="margin-top:10px">Pratik menüsü</button></div>`; { const W = wv(), d = istDate(); W.day[d] = (W.day[d] || 0) + D.total; save() } $("#jn").onclick = () => practice(D.kind); $("#jb").onclick = () => menu(); return } const id = D.lv + "-" + D.n, M = jd(); let st = 0, chapter = false;
     if (win) {
       M.steps[id] = Math.max(M.steps[id] || 0, D.k + 1); M.err[id] = (M.err[id] || 0) + (D.type === "learn" ? 0 : 3 - D.hearts);
       if (D.k === STEPS.length - 1) {
@@ -492,7 +554,7 @@ ${chapter || !win ? `<div style="text-align:left;margin:18px 0">${D.ws.map(w => 
   }
 
   // sekme dışına çıkınca ambiyansı kapat
-  new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount(); try { Amb.mute(!ACC || !!document.getElementById("stage") || !(document.querySelector(".nav") || document.querySelector(".jq"))) } catch (e) { } }).observe(document.getElementById("app"), { childList: true });
+  new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount(); try { Amb.duck(document.getElementById("wv") ? 1 : .2); Amb.mute(!ACC || !!document.getElementById("stage") || !(document.querySelector(".nav") || document.querySelector(".jq"))) } catch (e) { } }).observe(document.getElementById("app"), { childList: true });
 
 
   /* ---- A–Z oyunu için yeni kelimeleri havuza ekle (arka planda) ---- */
@@ -511,5 +573,5 @@ ${chapter || !win ? `<div style="text-align:left;margin:18px 0">${D.ws.map(w => 
     } catch (e) { }
   }
   setTimeout(extendPool, 2500);
-  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();

@@ -271,7 +271,7 @@
     if (Snd.on && !Snd.muted && Amb.scene) {
       if (ctx.state === "suspended") ctx.resume().catch(() => { });
       if (Snd.grpId !== Amb.scene) { killGroup(Snd.grp); Snd.grp = buildGroup(SC[Amb.scene]); Snd.grpId = Amb.scene }
-      Snd.master.gain.setTargetAtTime(Snd.vol * .55, ctx.currentTime, .6);
+      Snd.master.gain.setTargetAtTime(Snd.vol * .55 * (Snd.duck == null ? 1 : Snd.duck), ctx.currentTime, .6);
     } else {
       Snd.master.gain.setTargetAtTime(0, ctx.currentTime, .4);
       const gp = Snd.grp; Snd.grp = null; Snd.grpId = null; if (gp) setTimeout(() => killGroup(gp), 1200);
@@ -305,21 +305,30 @@
   };
   /* Ses uygulama genelinde sürer (sekme değişince kesilmez); oyun ekranlarında susar. iOS arka plandan dönünce bağlamı yeniden başlatır. */
   Amb.mute = m => { m = !!m; if (Snd.muted === m) return; Snd.muted = m; if (Snd.ctx) applySound() };
+  Amb.duck = f => { Snd.duck = f; if (Snd.ctx) applySound() };
+  Amb.rebuild = () => {
+    const old = Snd.ctx; Snd.ctx = null; Snd.master = null; Snd.grp = null; Snd.grpId = null; try { old && old.close() } catch (e) { }
+    if (!ensureCtx()) return; Snd.ctx.onstatechange = () => { if (!document.hidden && Snd.on && Snd.ctx && Snd.ctx.state !== "running") try { Snd.ctx.resume() } catch (e) { } };
+    applySound(); try { Snd.ctx.resume() } catch (e) { }
+  };
   Amb.wake = () => {
     if (!Amb.snd || Snd.muted) return;
-    if (!Snd.ctx || Snd.ctx.state === "closed") { Snd.ctx = null; Snd.grp = null; Snd.grpId = null; if (!ensureCtx()) return }
+    if (!Snd.ctx || Snd.ctx.state === "closed") { Snd.on = true; return Amb.rebuild() }
     Snd.on = true; const c = Snd.ctx;
-    const go = () => { Snd.grpId = Snd.grpId; applySound() };
-    if (c.state !== "running") { try { const r = c.resume(); r && r.then ? r.then(go, go) : go() } catch (e) { go() } } else go();
+    if (c.state === "running") return applySound();
+    try { c.resume() } catch (e) { }
+    setTimeout(() => { if (Snd.ctx === c && c.state !== "running") Amb.rebuild(); else applySound() }, 350);
   };
   document.addEventListener("pointerdown", () => Amb.wake(), { passive: true, capture: true });
   document.addEventListener("touchend", () => Amb.wake(), { passive: true, capture: true });
+  const back = () => { if (Snd.ctx && Snd.on && Amb.snd) { Amb.rebuild(); setTimeout(() => { if (Snd.ctx && Snd.ctx.state !== "running") try { Snd.ctx.resume() } catch (e) { } }, 500) } };
   document.addEventListener("visibilitychange", () => {
     if (!Snd.ctx) return;
-    if (document.hidden) { try { Snd.master.gain.setTargetAtTime(0, Snd.ctx.currentTime, .1) } catch (e) { } }
-    else { Snd.grpId = null; Amb.wake(); setTimeout(() => Amb.wake(), 400) }
+    if (document.hidden) { try { Snd.master.gain.setTargetAtTime(0, Snd.ctx.currentTime, .1) } catch (e) { } } else back();
   });
-  addEventListener("pageshow", () => { Snd.grpId = null; Amb.wake() });
+  addEventListener("pageshow", back); addEventListener("focus", () => { if (Snd.ctx && Snd.ctx.state !== "running") back() });
+  document.addEventListener("resume", back);
+  setInterval(() => { if (!document.hidden && Snd.on && !Snd.muted && Amb.snd && Snd.ctx && Snd.ctx.state !== "running") { try { Snd.ctx.resume() } catch (e) { } } }, 2500);
   Amb.load(); Snd.on = false; Snd.muted = false;
   Amb._dbg = Snd; window.Amb = Amb;
 })();

@@ -9,5 +9,5 @@ sed -i.bak "s/__APPV__/${VER}/" www/index.html && rm -f www/index.html.bak
 cp ../data/vocabulary_en-tr.json www/data/
 mkdir -p www/fonts && cp ../fonts/*.woff2 www/fonts/
 mkdir -p www/data/w && cp ../data/w/*.json www/data/w/
-cp ../ambient.js ../words.js www/
+cp ../ambient.js ../words.js ../art.js www/
 echo "www hazır: $(du -sh www | cut -f1)"
