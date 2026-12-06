@@ -268,7 +268,7 @@
   function killGroup(grp) { if (!grp || !Snd.ctx) return; const ctx = Snd.ctx; grp.g.gain.setTargetAtTime(0, ctx.currentTime, .5); setTimeout(() => { grp.nodes.forEach(n => { try { n.stop && n.stop() } catch (e) { } }); try { grp.g.disconnect() } catch (e) { } }, 2200) }
   function applySound() {
     if (!Snd.ctx) return; const ctx = Snd.ctx;
-    if (Snd.on && Amb.scene) {
+    if (Snd.on && !Snd.muted && Amb.scene) {
       if (ctx.state === "suspended") ctx.resume().catch(() => { });
       if (Snd.grpId !== Amb.scene) { killGroup(Snd.grp); Snd.grp = buildGroup(SC[Amb.scene]); Snd.grpId = Amb.scene }
       Snd.master.gain.setTargetAtTime(Snd.vol * .55, ctx.currentTime, .6);
@@ -294,7 +294,6 @@
     unmount() {
       this.stop(); if (this._rs) removeEventListener("resize", this._rs); if (this._vis) document.removeEventListener("visibilitychange", this._vis);
       if (this.el && this._gest) this.el.removeEventListener("pointerdown", this._gest); if (this.cv) this.cv.remove(); this.cv = null; this.el = null;
-      const was = Snd.on; Snd.on = false; applySound(); Snd.on = was;
     },
     resize() { const cv = this.cv; if (!cv || !this.el) return; const s = .7, w = Math.max(160, Math.round(innerWidth * s)), h = Math.max(240, Math.round(innerHeight * s)); cv.width = w; cv.height = h; this.W = w; this.H = h; SC[this.scene].init(w, h) },
     setScene(id) { if (!SC[id]) return; this.scene = id; this.save(); if (this.cv) { SC[id].init(this.W, this.H) } applySound() },
@@ -304,6 +303,23 @@
     start() { if (this.running || !this.cv) return; this.running = true; this.last = performance.now(); const loop = n => { if (!this.running) return; this.raf = requestAnimationFrame(loop); const dt = Math.min(.1, (n - this.last) / 1000); if (n - this.last < 30) return; this.last = n; this.t += dt; const c = this.cv.getContext("2d"); try { SC[this.scene].draw(c, this.W, this.H, this.t, dt) } catch (e) { } }; this.raf = requestAnimationFrame(loop) },
     stop() { this.running = false; cancelAnimationFrame(this.raf) },
   };
-  Amb.load(); Snd.on = false;
+  /* Ses uygulama genelinde sürer (sekme değişince kesilmez); oyun ekranlarında susar. iOS arka plandan dönünce bağlamı yeniden başlatır. */
+  Amb.mute = m => { m = !!m; if (Snd.muted === m) return; Snd.muted = m; if (Snd.ctx) applySound() };
+  Amb.wake = () => {
+    if (!Amb.snd || Snd.muted) return;
+    if (!Snd.ctx || Snd.ctx.state === "closed") { Snd.ctx = null; Snd.grp = null; Snd.grpId = null; if (!ensureCtx()) return }
+    Snd.on = true; const c = Snd.ctx;
+    const go = () => { Snd.grpId = Snd.grpId; applySound() };
+    if (c.state !== "running") { try { const r = c.resume(); r && r.then ? r.then(go, go) : go() } catch (e) { go() } } else go();
+  };
+  document.addEventListener("pointerdown", () => Amb.wake(), { passive: true, capture: true });
+  document.addEventListener("touchend", () => Amb.wake(), { passive: true, capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!Snd.ctx) return;
+    if (document.hidden) { try { Snd.master.gain.setTargetAtTime(0, Snd.ctx.currentTime, .1) } catch (e) { } }
+    else { Snd.grpId = null; Amb.wake(); setTimeout(() => Amb.wake(), 400) }
+  });
+  addEventListener("pageshow", () => { Snd.grpId = null; Amb.wake() });
+  Amb.load(); Snd.on = false; Snd.muted = false;
   Amb._dbg = Snd; window.Amb = Amb;
 })();

@@ -54,6 +54,11 @@
 .wchips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.wchip{padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--grey);font:600 12.5px Inter,sans-serif;color:var(--ink)}.wchip.a{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
 .wdh{font:600 40px/1.05 Cormorant,Georgia,serif;margin:2px 0 4px;text-align:center}.dp{display:flex;justify-content:center;margin:6px 0 10px}.dm{text-align:center;font:500 16.5px/1.4 Inter,sans-serif}.dsec{margin:18px 0 6px;font:600 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}.dex{font:400 15px/1.45 Inter,sans-serif;margin:0 0 8px}.dex em{display:block;font-style:normal;color:var(--mut);font-size:13.5px}
 .dsp{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--grey);color:var(--acc);cursor:pointer}
+.np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
+.np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.np h2{font:600 11px Inter,sans-serif;letter-spacing:1.8px;margin:22px 4px 8px}.np .btn:not(.alt){border-radius:14px}.np .btn.alt{border-radius:14px}
+.np .gcard.hero{background:linear-gradient(160deg,rgba(212,154,78,.16),rgba(255,255,255,.03))}.np .gcard h3,.np .gcard b{font-family:Cormorant,Georgia,serif;font-weight:600}
+.np .pcard h3{font:600 26px Cormorant,Georgia,serif}
 .tpg h1{font:600 34px/1.05 Cormorant,Georgia,serif;margin:6px 2px 14px}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tt{position:relative;overflow:hidden;min-height:96px;border-radius:18px;border:1px solid var(--line);padding:13px 12px;text-align:left;color:#fff;font:700 15px/1.2 Outfit,Inter,sans-serif;cursor:pointer;background:linear-gradient(145deg,var(--tc),color-mix(in srgb,var(--tc) 45%,#0b0b0b))}.tt small{display:block;margin-top:5px;font:500 11.5px Inter,sans-serif;opacity:.82}.tt .wtg{position:absolute;right:-8px;bottom:-12px;opacity:.22}
 .tt.wide{grid-column:1/-1;min-height:74px;display:flex;align-items:center;gap:12px}.tt.wide .wtg{position:static;opacity:.9}
 .jpg{text-align:center;padding-top:10px}.jpg h1{font:600 34px/1.05 Cormorant,Georgia,serif;margin:6px 0 8px}
@@ -290,10 +295,9 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
   }
 
   /* ---- Profil: kelime ilerlemesi ---- */
-  window.wvProfile = () => {
-    const root = app.querySelector(".in"); if (!root || root.querySelector("#wvp")) return; const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0;
-    const c = document.createElement("div"); c.id = "wvp"; c.className = "card"; c.innerHTML = `<div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>toplam görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b></p>` : ""}`;
-    const h = root.children[0]; h ? h.after(c) : root.prepend(c);
+  window.wvKpis = () => {
+    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
+    return `<div class="card"><div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b> · ${pl} oyun oynadın</p>` : ""}<button class="btn alt" id="rpt" style="margin-top:10px">Seviye testini yeniden yap</button></div>`;
   };
 
   /* ---- Yolculuk: bölüm bölüm kelime dersleri ---- */
@@ -372,7 +376,7 @@ ${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</
   }
 
   // sekme dışına çıkınca ambiyansı kapat
-  new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount() }).observe(document.getElementById("app"), { childList: true });
+  new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount(); try { Amb.mute(!ACC || !!document.getElementById("stage") || !(document.querySelector(".nav") || document.querySelector(".jq"))) } catch (e) { } }).observe(document.getElementById("app"), { childList: true });
 
 
   /* ---- A–Z oyunu için yeni kelimeleri havuza ekle (arka planda) ---- */
@@ -391,5 +395,5 @@ ${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</
     } catch (e) { }
   }
   setTimeout(extendPool, 2500);
-  window._wvdbg = () => ({ J, WV }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
