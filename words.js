@@ -20,7 +20,7 @@
     mark: '<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
     spk: '<path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
     wave: '<path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
-    chev: '<path d="M6 9l6 6 6-6"/>', back: '<path d="M15 5l-7 7 7 7"/>', check: '<path d="M5 12l5 5L20 7"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', chev: '<path d="M6 9l6 6 6-6"/>', back: '<path d="M15 5l-7 7 7 7"/>', check: '<path d="M5 12l5 5L20 7"/>',
     map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14"/><path d="M15 6v14"/>',
     grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>', cap: '<path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',
@@ -119,10 +119,10 @@
     else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false }) }
     if (!WV.lv) WV.lv = db.settings && db.settings.lv ? db.settings.lv : "A1";
     app.innerHTML = `<div id="wv" style="background:linear-gradient(180deg,${Amb.SCENES.find(s => s.id === Amb.scene).prev[0]},${Amb.SCENES.find(s => s.id === Amb.scene).prev[1]})">
-<div class="scrim"></div><div class="wtop"><button class="glassb" id="wlv">${(WV.cat || WV.topic || WV.known) ? ic("back", 18) : ""}<span>${esc(pillText())}</span>${(WV.cat || WV.topic || WV.known) ? "" : ic("chev", 16)}</button><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></div>
+<div class="scrim"></div><div class="wtop"><button class="glassb" id="wlv">${(WV.cat || WV.topic || WV.known) ? ic("back", 18) : ""}<span>${esc(pillText())}</span>${(WV.cat || WV.topic || WV.known) ? "" : ic("chev", 16)}</button><span style="display:flex;gap:8px"><button class="glassb sq" id="wsr" aria-label="Ara">${ic("search", 20)}</button><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></span></div>
 <div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`;
     WV.el = $("#wv"); Amb.mount(WV.el);
-    $("#wamb").onclick = ambSheet; $("#wlv").onclick = () => { if (WV.cat || WV.topic || WV.known) { WV.cat = null; WV.topic = null; WV.known = false; topicsHome() } else levelSheet() };
+    $("#wamb").onclick = ambSheet; $("#wsr").onclick = searchView; $("#wlv").onclick = () => { if (WV.cat || WV.topic || WV.known) { WV.cat = null; WV.topic = null; WV.known = false; topicsHome() } else levelSheet() };
     bindNav();
     let pool = [];
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
@@ -136,7 +136,7 @@
       if (!e.isIntersecting) return; const i = +e.target.dataset.i; WV.cur = i;
       if (i >= WV.n - 4) more(feed, 8);
       if (i > 0) { const h = $("#whint"); if (h) h.remove() }
-      const d = istDate(), W = wv(); if (!e.target._s) { e.target._s = 1; W.seen = (W.seen || 0) + 1; W.day[d] = (W.day[d] || 0) + 1; if (i > 0 && i % 10 === 0) save() }
+      const d = istDate(), W = wv(); if (!e.target._s) { e.target._s = 1; W.seen = (W.seen || 0) + 1; W.day[d] = (W.day[d] || 0) + 1; if (i > 0 && i % 10 === 0) save(); if (W.day[d] === 5) { save(); setTimeout(streakPop, 600) } }
     }), { root: feed, threshold: .6 });
     WV.io = io; feed.querySelectorAll(".wc").forEach(c => io.observe(c));
     feed.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const sec = b.closest(".wc"), r = WV.pool[+sec.dataset.i]; act(b.dataset.a, r, b, sec) };
@@ -250,6 +250,45 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
     $("#ptg").onclick = () => { try { LVS.slice(0, L + 1).forEach(l => { db.unlocked[l] = db.unlocked[l] || Date.now() }); db.settings.lv = lv } catch (e) { } wv().placed = lv; WV.lv = lv; WV.all = false; save(); wordsHome() };
   }
 
+  /* ---- Arama ---- */
+  let ALLR = null;
+  async function searchView() {
+    if (!ACC) return gateView(); stop(); Amb.unmount();
+    app.innerHTML = `<div class="in srp"><div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><button class="ibtn" id="sbk" aria-label="Geri">${ic("back", 18)}</button><input type="text" id="sq" placeholder="Kelime ara (İngilizce ya da Türkçe)" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0"></div><div id="sres"><p class="note" style="text-align:center;margin-top:30px">Sözlük yükleniyor…</p></div></div>${nav("w")}`;
+    bindNav(); $("#sbk").onclick = () => wordsHome();
+    try { if (!ALLR) ALLR = (await Promise.all(LVS.map(l => loadLv(l)))).flat() } catch (e) { $("#sres").innerHTML = '<p class="note" style="text-align:center">Yüklenemedi.</p>'; return }
+    const inp = $("#sq"); if (!inp) return; $("#sres").innerHTML = `<p class="note" style="text-align:center;margin-top:30px">${ALLR.length.toLocaleString("tr")} kelimede ara.</p>`; inp.focus();
+    let T; inp.oninput = () => { clearTimeout(T); T = setTimeout(() => doSearch(inp.value), 120) };
+  }
+  function doSearch(v) {
+    const q = v.trim().toLocaleLowerCase("tr"), el = $("#sres"); if (!el) return; if (q.length < 2) { el.innerHTML = '<p class="note" style="text-align:center;margin-top:30px">En az 2 harf yaz.</p>'; return }
+    const e = [], st = [], ct = [], tr = [];
+    for (const r of ALLR) { const w = r[1].toLowerCase(); if (w === q) e.push(r); else if (w.startsWith(q)) st.push(r); else if (w.includes(q)) ct.push(r); else if (r[3].toLocaleLowerCase("tr").includes(q)) tr.push(r); if (e.length + st.length > 120) break }
+    const rows = e.concat(st.sort((a, b) => a[8] - b[8] || a[1].length - b[1].length), ct, tr).slice(0, 50);
+    el.innerHTML = rows.length ? rows.map((r, i) => `<button class="ambrow" data-r="${i}"><span style="min-width:0"><b>${esc(r[1])}</b> <span class="note">(${POS[r[2]] || r[2]})</span><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(short(r[3]))}</small></span><span class="note" style="margin-left:auto">${r[14]}</span></button>`).join("") : '<p class="note" style="text-align:center;margin-top:30px">Sonuç yok.</p>';
+    el.onclick = ev => { const b = ev.target.closest("[data-r]"); if (b) infoSheet(rows[+b.dataset.r]) };
+  }
+
+  /* ---- Seri (gün gün kelime çalışma serisi) ---- */
+  const dAct = d => (wv().day[d] || 0) >= 5 || dDone(d);
+  function wvStreak() { let d = istDate(); if (!dAct(d)) d = dprev(d); let n = 0; while (n < 4000 && dAct(d)) { n++; d = dprev(d) } return n }
+  function weekDays() { const t = new Date(istDate() + "T12:00:00Z"), wd = (t.getUTCDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => { const x = new Date(t); x.setUTCDate(t.getUTCDate() - wd + i); return x.toISOString().slice(0, 10) }) }
+  function streakPop() {
+    if (document.getElementById("ov") || !document.getElementById("wv")) return; const n = wvStreak(), today = istDate(), L = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
+    const o = document.createElement("div"); o.className = "ov"; o.id = "ov";
+    o.innerHTML = `<div class="card" style="text-align:center;max-width:340px"><div style="color:var(--acc)">${I("flame", 64)}</div><div class="wdh" style="font-size:56px;margin:0">${n}</div><h3 style="margin:2px 0 14px">${n > 1 ? n + " günlük seri!" : "Seri başladı!"}</h3>
+<div style="display:flex;justify-content:space-between;gap:4px;margin-bottom:12px">${weekDays().map((d, i) => `<div style="flex:1"><div class="note" style="font-size:11px;${d === today ? "color:var(--ink);font-weight:700" : ""}">${L[i]}</div><div style="margin:5px auto 0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:${dAct(d) ? "var(--acc)" : "var(--grey)"};color:${dAct(d) ? "var(--accd)" : "transparent"};${d === today ? "outline:2px solid var(--acc);outline-offset:2px" : ""}">${ic("check", 18)}</div></div>`).join("")}</div>
+<p class="note" style="margin:0 0 14px">Her gün en az 5 kelime gör ya da günlük mücadeleyi oyna, serin devam etsin.</p><button class="btn cta" id="stk" style="margin-top:0">Yarın da buradayım</button></div>`;
+    document.body.appendChild(o); $("#stk").onclick = () => o.remove();
+  }
+
+  /* ---- Profil: kelime ilerlemesi ---- */
+  window.wvProfile = () => {
+    const root = app.querySelector(".in"); if (!root || root.querySelector("#wvp")) return; const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0;
+    const c = document.createElement("div"); c.id = "wvp"; c.className = "card"; c.innerHTML = `<div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>toplam görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b></p>` : ""}`;
+    const h = root.children[0]; h ? h.after(c) : root.prepend(c);
+  };
+
   /* ---- Yolculuk (yer tutucu) ---- */
   function journeyHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
@@ -262,5 +301,5 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
   // sekme dışına çıkınca ambiyansı kapat
   new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount() }).observe(document.getElementById("app"), { childList: true });
 
-  window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window.streakPop = streakPop; window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
