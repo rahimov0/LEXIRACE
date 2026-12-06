@@ -289,17 +289,83 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
     const h = root.children[0]; h ? h.after(c) : root.prepend(c);
   };
 
-  /* ---- Yolculuk (yer tutucu) ---- */
-  function journeyHome() {
+  /* ---- Yolculuk: bölüm bölüm kelime dersleri ---- */
+  const CHW = 8, jCache = {}; let JL = null;
+  const jd = () => { const w = wv(); w.j = w.j || { done: {} }; return w.j };
+  const hsh = id => id.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  async function jChapters(lv) {
+    if (jCache[lv]) return jCache[lv];
+    const a = (await loadLv(lv)).filter(r => r[9] && r[8] <= 1 && !r[1].includes(" ") && short(r[3]).length <= 40 && r[3].length < 140);
+    a.sort((x, y) => x[8] - y[8] || hsh(x[0]) - hsh(y[0])); const out = []; for (let i = 0; i + CHW <= a.length; i += CHW) out.push(a.slice(i, i + CHW)); return (jCache[lv] = out);
+  }
+  const jBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return Math.max(0, LVS.indexOf(l)) };
+  const jOpen = (li, n) => { const D = jd().done; return n === 0 ? li <= jBase() + 1 : !!D[LVS[li] + "-" + (n - 1)] };
+  async function journeyHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
-    app.innerHTML = `<div class="in jpg"><h1>Yolculuk</h1><p class="note" style="margin:0 auto 18px;max-width:300px">Bölüm bölüm ilerleyen kelime yolculuğu çok yakında. Şimdilik Pratik sekmesinden oyunlara girebilirsin.</p>
-<div class="card" style="text-align:left"><b>Bölüm 1 · Herkesin bilmesi gereken kelimeler</b><p class="note" style="margin:6px 0 0">Tanımdan kelimeyi bul, eşleştir, dinle ve yaz. Yakında.</p></div>
-<button class="btn" id="jp" style="margin-top:10px">Pratik'e git</button></div>${nav("j")}`;
-    bindNav(); $("#jp").onclick = menu;
+    const base = jBase(); if (JL == null) JL = base; const D = jd().done, lv = LVS[JL];
+    app.innerHTML = `<div class="in jpg"><h1>Yolculuk</h1><p class="note">Yükleniyor…</p></div>${nav("j")}`; bindNav();
+    let chs; try { chs = await jChapters(lv) } catch (e) { app.querySelector(".jpg").innerHTML = '<h1>Yolculuk</h1><p class="note">Yüklenemedi.</p>'; return }
+    if (!app.querySelector(".jpg")) return;
+    let cur = chs.findIndex((_, n) => jOpen(JL, n) && !D[lv + "-" + n]); const doneN = chs.filter((_, n) => D[lv + "-" + n]).length;
+    const hero = cur >= 0 ? `<div class="card" style="text-align:left;border-color:var(--acc)"><div class="note" style="letter-spacing:1.5px;font-weight:600">${lv} · BÖLÜM ${cur + 1}</div><h3 style="margin:4px 0 4px">Kelime dersi</h3><p class="note" style="margin:0 0 12px">${CHW} yeni kelime: tanımdan bul, dinle, yaz. 3 can.</p><button class="btn cta" id="jgo" style="margin:0">${I("play", 17)}Oyna</button></div>` : `<div class="card"><b>${lv} bölümlerinin hepsini bitirdin 🎉</b></div>`;
+    app.querySelector(".jpg").innerHTML = `<h1>Yolculuk</h1>
+<div class="wchips" id="jlv" style="justify-content:center;gap:8px;margin:2px 0 14px">${LVS.map((l, i) => `<button class="wchip ${i === JL ? "a" : ""}" data-l="${i}" style="font-size:13.5px;padding:8px 14px">${l}${i > base + 1 ? " 🔒" : ""}</button>`).join("")}</div>
+${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</b> / ${chs.length} bölüm tamamlandı</p>
+<div id="jgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${chs.map((_, n) => { const st = D[lv + "-" + n], op = jOpen(JL, n); return `<button class="ambrow" data-n="${n}" ${op ? "" : "disabled"} style="justify-content:center;margin:0;padding:11px 0;flex-direction:column;gap:2px;${st ? "border-color:#5ba680" : op && n === cur ? "border-color:var(--acc)" : ""};${op ? "" : "opacity:.4"}"><b>${n + 1}</b><span style="font-size:10px;color:${st ? "#5ba680" : "var(--mut)"}">${st ? "★".repeat(st) + "☆".repeat(3 - st) : op ? "" : "🔒"}</span></button>` }).join("")}</div></div>${nav("j")}`;
+    bindNav(); $("#jlv").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; JL = +b.dataset.l; journeyHome() };
+    const go = n => jLesson(JL, n, chs); const g = $("#jgo"); if (g) g.onclick = () => go(cur);
+    $("#jgrid").onclick = e => { const b = e.target.closest("[data-n]"); if (b && !b.disabled) go(+b.dataset.n) };
+  }
+
+  let J = null;
+  function jLesson(li, n, chs) {
+    stop(); Amb.unmount(); const lv = LVS[li], ws = chs[n], all = chs.flat();
+    const eng = (w, k) => shuf(shuf(all.filter(x => x[1] !== w[1] && x[2] === w[2]).concat(all.filter(x => x[1] !== w[1])).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 30)).slice(0, k).map(x => x[1]));
+    const mk = (t, w) => ({ t, w, o: t === "type" ? null : shuf(eng(w, t === "guess" ? 2 : 3).concat([w[1]])) });
+    const r2 = shuf(ws.slice()), q = shuf(ws.map(w => mk("guess", w))).concat(shuf(r2.slice(0, 4).map(w => mk("listen", w)).concat(r2.slice(4).map(w => mk("type", w)))));
+    J = { lv, n, li, chs, q, i: 0, hearts: 3, total: q.length, ws }; jQ();
+  }
+  function jQ() {
+    const D = J; if (!D) return; if (D.i >= D.q.length) return jEnd(true); if (D.hearts <= 0) return jEnd(false);
+    const q = D.q[D.i], w = q.w, ttl = { guess: "Kelimeyi bul", listen: "Dinle ve seç", type: "Kelimeyi yaz" }[q.t];
+    const meaning = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:500 19px/1.4 Inter,sans-serif">${esc(sense1(w[3]))}<div class="note" style="margin-top:8px">(${POS[w[2]] || w[2]})</div></div>`;
+    let body = "";
+    if (q.t === "guess") body = meaning + q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
+    else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
+    else body = meaning + `<input type="text" id="jin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w[1][0]}${"_ ".repeat(w[1].length - 1)}" style="text-align:center;font-size:20px;letter-spacing:2px"><button class="btn cta" id="jck">Kontrol et</button>`;
+    app.innerHTML = `<div class="in jq" style="padding-top:12px"><div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${D.i / D.total * 100}%;background:var(--acc);transition:width .3s"></div></div><span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(D.hearts)}</span></div>
+<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
+    $("#jx").onclick = () => { J = null; journeyHome() };
+    const done = ok => {
+      const fb = $("#jfb"); if (!fb) return; if (ok) { D.i++; setTimeout(jQ, 550); return }
+      D.hearts--; D.q.push({ t: q.t === "type" ? "type" : q.t, w, o: q.o ? shuf(q.o.slice()) : null, t2: 1 }); D.total++; D.i++;
+      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(w[1])}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx" style="margin-top:6px">Devam</button></div>`;
+      $("#jfs").onclick = () => spk1(w[1]); $("#jnx").onclick = jQ; spk1(w[1]);
+    };
+    if (q.t === "type") {
+      const inp = $("#jin"); setTimeout(() => inp.focus(), 100); let fin = false;
+      const chk = () => { if (fin) return; const v = inp.value.trim().toLowerCase(); if (!v) return; fin = true; inp.disabled = true; $("#jck").disabled = true; const ok = v === w[1].toLowerCase(); inp.style.borderColor = ok ? "#5ba680" : "#cf6a58"; if (ok) spk1(w[1]); done(ok) };
+      $("#jck").onclick = chk; inp.onkeydown = e => { if (e.key === "Enter") chk() };
+    } else {
+      if (q.t === "listen") { const sp = () => spk1(w[1]); $("#jsp").onclick = sp; setTimeout(sp, 350) }
+      let fin = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+        if (fin) return; fin = true; const ok = q.o[+b.dataset.o] === w[1]; b.style.borderColor = ok ? "#5ba680" : "#cf6a58";
+        if (!ok) app.querySelectorAll("[data-o]").forEach(x => { if (q.o[+x.dataset.o] === w[1]) x.style.borderColor = "#5ba680" });
+        if (ok && q.t === "guess") spk1(w[1]); done(ok);
+      });
+    }
+  }
+  function jEnd(win) {
+    const D = J; J = null; if (!D) return; let st = 0;
+    if (win) { st = Math.max(1, D.hearts); const id = D.lv + "-" + D.n, M = jd().done; M[id] = Math.max(M[id] || 0, st); const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW; save(); if (was < 5 && W.day[d] >= 5) setTimeout(() => { try { streakPop() } catch (e) { } }, 700) }
+    app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center">${win ? `<div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><div class="wdh" style="font-size:40px;margin:6px 0">Bölüm tamam!</div><p class="note">${D.lv} · Bölüm ${D.n + 1}</p>` : `<div class="wdh" style="font-size:38px;margin:30px 0 6px">Canların bitti</div><p class="note">Sorun değil, tekrar dene. Doğrusunu okuyup yeniden başlayabilirsin.</p>`}
+<div style="text-align:left;margin:18px 0">${D.ws.map(w => `<div class="lbr" style="margin-bottom:6px"><div class="ln"><b>${esc(w[1])}</b><small>${esc(short(w[3]))}</small></div></div>`).join("")}</div>
+<button class="btn cta" id="jn">${win ? "Devam" : "Tekrar dene"}</button><button class="btn alt" id="jb" style="margin-top:10px">Bölümlere dön</button></div>`;
+    $("#jb").onclick = journeyHome; $("#jn").onclick = () => win ? journeyHome() : jLesson(D.li, D.n, D.chs);
   }
 
   // sekme dışına çıkınca ambiyansı kapat
   new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount() }).observe(document.getElementById("app"), { childList: true });
 
-  window.streakPop = streakPop; window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
