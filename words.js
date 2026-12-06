@@ -54,6 +54,30 @@
 .wchips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.wchip{padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--grey);font:600 12.5px Inter,sans-serif;color:var(--ink)}.wchip.a{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
 .wdh{font:600 40px/1.05 Cormorant,Georgia,serif;margin:2px 0 4px;text-align:center}.dp{display:flex;justify-content:center;margin:6px 0 10px}.dm{text-align:center;font:500 16.5px/1.4 Inter,sans-serif}.dsec{margin:18px 0 6px;font:600 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}.dex{font:400 15px/1.45 Inter,sans-serif;margin:0 0 8px}.dex em{display:block;font-style:normal;color:var(--mut);font-size:13.5px}
 .dsp{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--grey);color:var(--acc);cursor:pointer}
+.jv{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 250px;background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%);-webkit-overflow-scrolling:touch}
+.jtop{display:flex;justify-content:space-between;align-items:center;padding:0 16px}.jprog{font:600 12.5px Inter,sans-serif;color:var(--mut)}
+.jhead{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 10px 0;text-align:center}.jhead>div{flex:1;min-width:0}
+.jar{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;display:flex;align-items:center;justify-content:center}.jar:disabled{opacity:.25}
+.jeb{font:600 12px Inter,sans-serif;letter-spacing:3px;color:rgba(255,255,255,.55)}.jh1{font:600 26px/1.12 Cormorant,Georgia,serif;margin:6px 0 4px;color:#f3ede5}.jsam{font:500 12.5px Inter,sans-serif;color:var(--mut)}
+.jmap{margin:2px auto 0;max-width:340px;padding:0 6px}.jsvg{width:100%;height:auto;display:block;overflow:visible}.jt{cursor:pointer}.jt:active{opacity:.85}
+.jring{animation:jr 5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes jr{to{transform:rotate(360deg)}}.jav{animation:jb 2.4s ease-in-out infinite}@keyframes jb{50%{transform:translateY(-5px)}}
+.jcard{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:11;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 16px 18px;border-radius:26px;background:rgba(48,43,38,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.jct{font:600 24px/1.15 Cormorant,Georgia,serif;margin:4px 0 2px}.jcd{font:500 13px Inter,sans-serif;color:var(--mut)}.jplay{flex:none;padding:13px 24px;border-radius:20px;border:0;background:var(--acc);color:var(--accd);font:700 16px Outfit,Inter,sans-serif;box-shadow:0 4px 0 #8c5a1f}.jplay:disabled{background:#4a433b;color:#8b8379;box-shadow:none}.jplay:active{transform:translateY(2px);box-shadow:0 2px 0 #8c5a1f}
+/* ---- genel görünüm: tüm ekranlar aynı dilde ---- */
+.in .card,.ov .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px}
+.sheet{background:rgba(30,26,22,.94)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.1);border-bottom:0;border-radius:28px 28px 0 0!important}
+.sheet .shh b{font:700 18px Inter,sans-serif}
+.seg,.segc{background:rgba(255,255,255,.04)!important;border-radius:18px!important;padding:4px!important;border:1px solid rgba(255,255,255,.07)}
+.seg .btn,.segc .btn,.segc button,.seg button{border-radius:14px!important}
+.btn:not(.alt):not(.gb){border-radius:16px;box-shadow:0 3px 0 rgba(140,90,31,.9)}.btn:not(.alt):not(.gb):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(140,90,31,.9)}
+.btn.alt{border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pill{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ibtn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important}
+#stage .def{font:600 25px/1.22 Cormorant,Georgia,serif;letter-spacing:.1px}#stage .big{font-family:Cormorant,Georgia,serif;font-weight:600}
+#stage .abc span{font-family:Inter,sans-serif}
+.intro .card .mi.lg{display:none}.intro .card{padding:28px 20px;text-align:center}.intro h2{font:600 34px/1.1 Cormorant,Georgia,serif;margin:0 0 10px}
+.in h1:not(.nph):not(.jh1):not(.wdh){font-family:Cormorant,Georgia,serif;font-weight:600}
+body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,#1b1815}
 .np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .np h2{font:600 11px Inter,sans-serif;letter-spacing:1.8px;margin:22px 4px 8px}.np .btn:not(.alt){border-radius:14px}.np .btn.alt{border-radius:14px}
@@ -300,9 +324,16 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
     return `<div class="card"><div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b> · ${pl} oyun oynadın</p>` : ""}<button class="btn alt" id="rpt" style="margin-top:10px">Seviye testini yeniden yap</button></div>`;
   };
 
-  /* ---- Yolculuk: bölüm bölüm kelime dersleri ---- */
-  const CHW = 8, jCache = {}; let JL = null;
-  const jd = () => { const w = wv(); w.j = w.j || { done: {} }; return w.j };
+  /* ---- Yolculuk: bölüm bölüm, adım adım (izometrik yol) ---- */
+  const CHW = 8, jCache = {}, JCm = {}; let JL = null;
+  const LVN = { A1: "Herkesin bilmesi gereken kelimeler", A2: "Günlük hayatın kelimeleri", B1: "Akıcılığa giden yol", B2: "Daha net anlatmak için", C1: "İnce anlamlar, güçlü ifadeler", C2: "Ustalık" };
+  const STEPS = [
+    { k: "learn", n: "Kelimeleri tanı", d: "8 yeni kelimeyi dinle ve oku", g: "Aa" },
+    { k: "guess", n: "Kelimeyi bul", d: "Tanımı oku, doğru kelimeyi seç", g: "?" },
+    { k: "listen", n: "Dinle ve seç", d: "Kelimeyi duy, yazılışını seç", g: "♪" },
+    { k: "match", n: "Eşleştir", d: "Kelimeleri anlamlarıyla eşleştir", g: "⇄" },
+    { k: "type", n: "Kelimeyi yaz", d: "Anlamı oku, kelimeyi kendin yaz", g: "Tt" }];
+  const jd = () => { const w = wv(); w.j = w.j || {}; w.j.done = w.j.done || {}; w.j.steps = w.j.steps || {}; w.j.err = w.j.err || {}; return w.j };
   const hsh = id => id.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   async function jChapters(lv) {
     if (jCache[lv]) return jCache[lv];
@@ -311,47 +342,105 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
   }
   const jBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return Math.max(0, LVS.indexOf(l)) };
   const jOpen = (li, n) => { const D = jd().done; return n === 0 ? li <= jBase() + 1 : !!D[LVS[li] + "-" + (n - 1)] };
-  async function journeyHome() {
-    if (!ACC) return gateView(); stop(); Amb.unmount();
-    const base = jBase(); if (JL == null) JL = base; const D = jd().done, lv = LVS[JL];
-    app.innerHTML = `<div class="in jpg"><h1>Yolculuk</h1><p class="note">Yükleniyor…</p></div>${nav("j")}`; bindNav();
-    let chs; try { chs = await jChapters(lv) } catch (e) { app.querySelector(".jpg").innerHTML = '<h1>Yolculuk</h1><p class="note">Yüklenemedi.</p>'; return }
-    if (!app.querySelector(".jpg")) return;
-    let cur = chs.findIndex((_, n) => jOpen(JL, n) && !D[lv + "-" + n]); const doneN = chs.filter((_, n) => D[lv + "-" + n]).length;
-    const hero = cur >= 0 ? `<div class="card" style="text-align:left;border-color:var(--acc)"><div class="note" style="letter-spacing:1.5px;font-weight:600">${lv} · BÖLÜM ${cur + 1}</div><h3 style="margin:4px 0 4px">Kelime dersi</h3><p class="note" style="margin:0 0 12px">${CHW} yeni kelime: tanımdan bul, dinle, yaz. 3 can.</p><button class="btn cta" id="jgo" style="margin:0">${I("play", 17)}Oyna</button></div>` : `<div class="card"><b>${lv} bölümlerinin hepsini bitirdin 🎉</b></div>`;
-    app.querySelector(".jpg").innerHTML = `<h1>Yolculuk</h1>
-<div class="wchips" id="jlv" style="justify-content:center;gap:8px;margin:2px 0 14px">${LVS.map((l, i) => `<button class="wchip ${i === JL ? "a" : ""}" data-l="${i}" style="font-size:13.5px;padding:8px 14px">${l}${i > base + 1 ? " 🔒" : ""}</button>`).join("")}</div>
-${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</b> / ${chs.length} bölüm tamamlandı</p>
-<div id="jgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${chs.map((_, n) => { const st = D[lv + "-" + n], op = jOpen(JL, n); return `<button class="ambrow" data-n="${n}" ${op ? "" : "disabled"} style="justify-content:center;margin:0;padding:11px 0;flex-direction:column;gap:2px;${st ? "border-color:#5ba680" : op && n === cur ? "border-color:var(--acc)" : ""};${op ? "" : "opacity:.4"}"><b>${n + 1}</b><span style="font-size:10px;color:${st ? "#5ba680" : "var(--mut)"}">${st ? "★".repeat(st) + "☆".repeat(3 - st) : op ? "" : "🔒"}</span></button>` }).join("")}</div></div>${nav("j")}`;
-    bindNav(); $("#jlv").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; JL = +b.dataset.l; journeyHome() };
-    const go = n => jLesson(JL, n, chs); const g = $("#jgo"); if (g) g.onclick = () => go(cur);
-    $("#jgrid").onclick = e => { const b = e.target.closest("[data-n]"); if (b && !b.disabled) go(+b.dataset.n) };
+  const jSt = (lv, n) => jd().steps[lv + "-" + n] || 0;
+
+  /* izometrik çizim yardımcıları */
+  const PTS = [[180, 96], [118, 196], [226, 296], [130, 396], [214, 496]];
+  const diaPts = (x, y, w, h) => `${x},${y - h / 2} ${x + w / 2},${y} ${x},${y + h / 2} ${x - w / 2},${y}`;
+  function cuboid(x, y, w, d, h, c) {
+    const u = [.866 * w, -.5 * w], v = [-.866 * d, -.5 * d], P = (a, b, up) => `${(x + a).toFixed(1)},${(y + b - (up ? h : 0)).toFixed(1)}`;
+    const L = [v[0], v[1]], R = [u[0], u[1]], B = [u[0] + v[0], u[1] + v[1]];
+    let win = ""; for (let i = 1; i < 4; i++) { const t = i / 4; win += `<line x1="${(x + u[0] * .12).toFixed(1)}" y1="${(y + u[1] * .12 - h * t).toFixed(1)}" x2="${(x + u[0] * .88).toFixed(1)}" y2="${(y + u[1] * .88 - h * t).toFixed(1)}" stroke="rgba(255,255,255,.07)" stroke-width="2"/>` }
+    return `<g><polygon points="${P(0, 0)} ${P(...L)} ${P(...L, 1)} ${P(0, 0, 1)}" fill="${c[1]}"/><polygon points="${P(0, 0)} ${P(...R)} ${P(...R, 1)} ${P(0, 0, 1)}" fill="${c[2]}"/>${win}<polygon points="${P(0, 0, 1)} ${P(...R, 1)} ${P(...B, 1)} ${P(...L, 1)}" fill="${c[0]}"/></g>`;
+  }
+  function pathSvg(lv, n, avatar) {
+    const S = jSt(lv, n), W = 124, Hh = 72, T = 20; let g = "";
+    const decor = cuboid(18, 250, 44, 40, 78, ["#5a4d3e", "#3a3128", "#2c251e"]) + cuboid(356, 190, 50, 44, 110, ["#5f5b45", "#3b3a2b", "#2b2a1f"]) + cuboid(352, 400, 40, 40, 58, ["#5a4a44", "#3a2e2a", "#2b221f"]) + cuboid(22, 470, 42, 38, 46, ["#4d5a58", "#2f3a38", "#222b2a"]);
+    for (let i = 0; i < PTS.length - 1; i++) g += `<line x1="${PTS[i][0]}" y1="${PTS[i][1] + 6}" x2="${PTS[i + 1][0]}" y2="${PTS[i + 1][1] + 6}" stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`;
+    STEPS.forEach((st, i) => {
+      const [cx, cy] = PTS[i], state = S > i ? "done" : S === i ? "cur" : "lock";
+      const top = state === "done" ? "#d49a4e" : state === "cur" ? "#4b4136" : "#37322d", side = state === "done" ? "#8c5a1f" : state === "cur" ? "#2b251f" : "#26221e", hi = state === "done" ? "#e4b270" : state === "cur" ? "#564a3d" : "#3e3833";
+      const gl = state === "done" ? "✓" : state === "lock" ? "" : st.g, gc = state === "done" ? "#2a1a07" : state === "cur" ? "#f3ede5" : "rgba(255,255,255,.35)";
+      g += `<g class="jt" data-s="${i}" data-st="${state}"><polygon points="${cx - W / 2},${cy} ${cx},${cy + Hh / 2} ${cx + W / 2},${cy} ${cx + W / 2},${cy + T} ${cx},${cy + Hh / 2 + T} ${cx - W / 2},${cy + T}" fill="${side}" stroke="${side}" stroke-width="16" stroke-linejoin="round"/>
+<polygon points="${diaPts(cx, cy, W, Hh)}" fill="${top}" stroke="${top}" stroke-width="16" stroke-linejoin="round"/><polygon points="${diaPts(cx, cy, W - 34, Hh - 19)}" fill="${hi}" stroke="${hi}" stroke-width="6" stroke-linejoin="round"/>
+${state === "cur" ? `<ellipse class="jring" cx="${cx}" cy="${cy + 4}" rx="${W / 2 + 22}" ry="${Hh / 2 + 16}" fill="none" stroke="#d49a4e" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/>` : ""}
+${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><rect x="-8" y="-3" width="16" height="12" rx="3" fill="#fff"/><path d="M-5 -3v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.4"/></g>` : (state === "done" ? `<path transform="translate(${cx},${cy + 2}) matrix(.866,-.5,.866,.5,0,0)" d="M-13 0l9 10 18-20" fill="none" stroke="${gc}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : `<text transform="translate(${cx},${cy + 7}) matrix(.866,-.5,.866,.5,0,0)" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="700" font-size="${st.g.length > 1 ? 26 : 30}" fill="${gc}">${gl}</text>`)}</g>`;
+      if (state === "cur") {
+        const lab = i === 0 && n === 0 && S === 0 ? "BAŞLA" : "DEVAM";
+        g += `<g class="jav" pointer-events="none"><ellipse cx="${cx}" cy="${cy + 4}" rx="22" ry="9" fill="rgba(0,0,0,.35)"/><text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="44">${avatar}</text>
+<g transform="translate(${cx},${cy - 82})"><rect x="-44" y="-17" width="88" height="34" rx="12" fill="#2f2a25" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M-7 17l7 8 7-8z" fill="#2f2a25" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M-6 16h12" stroke="#2f2a25" stroke-width="3"/><text y="5" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2" fill="#f3ede5">${lab}</text></g></g>`;
+      }
+    });
+    return `<svg viewBox="0 0 360 590" class="jsvg" xmlns="http://www.w3.org/2000/svg">${decor}${g}</svg>`;
   }
 
+  let JF = null;
+  async function journeyHome() {
+    if (!ACC) return gateView(); stop(); Amb.unmount(); J = null;
+    const base = jBase(); if (JL == null) JL = base; const lv = LVS[JL];
+    app.innerHTML = `<div class="jv"><p class="note" style="text-align:center;padding-top:40vh">Yükleniyor…</p></div>${nav("j")}`; bindNav();
+    let chs; try { chs = await jChapters(lv) } catch (e) { const v = app.querySelector(".jv"); if (v) v.innerHTML = '<p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p>'; return }
+    if (!app.querySelector(".jv")) return;
+    const D = jd().done; let cur = JCm[lv]; if (cur == null) { cur = chs.findIndex((_, n) => jOpen(JL, n) && !D[lv + "-" + n]); if (cur < 0) cur = chs.length - 1 }
+    cur = Math.max(0, Math.min(chs.length - 1, cur)); JCm[lv] = cur;
+    const open = jOpen(JL, cur), S = jSt(lv, cur), foc = JF != null && JF.lv === lv && JF.n === cur ? JF.k : Math.min(S, 4);
+    const doneN = chs.filter((_, n) => D[lv + "-" + n]).length, ws = chs[cur], st = STEPS[foc], stState = !open ? "lock" : S > foc ? "done" : S === foc ? "cur" : "lock";
+    const sample = ws.slice(0, 3).map(r => r[1]).join(" · ");
+    app.querySelector(".jv").innerHTML = `<div class="jtop"><button class="glassb" id="jlvb"><span>${lv}</span>${ic("chev", 16)}</button><span class="jprog">${doneN} / ${chs.length} bölüm</span></div>
+<div class="jhead"><button class="jar" id="jpv" ${cur === 0 ? "disabled" : ""} aria-label="Önceki bölüm">${ic("back", 20)}</button><div><div class="jeb">BÖLÜM ${cur + 1}</div><h1 class="jh1">${esc(LVN[lv])}</h1><div class="jsam">${esc(sample)} …</div></div><button class="jar" id="jnx" ${cur >= chs.length - 1 || !D[lv + "-" + cur] ? "disabled" : ""} aria-label="Sonraki bölüm" style="transform:scaleX(-1)">${ic("back", 20)}</button></div>
+<div class="jmap">${pathSvg(lv, cur, ACC.avatar || "🙂")}</div>
+<div class="jcard"><div><div class="jeb">BÖLÜM ${cur + 1} · OYUN ${foc + 1}</div><div class="jct">${st.n}</div><div class="jcd">${!open ? "Önceki bölümü bitirince açılır" : stState === "lock" ? "Önce önceki oyunu bitir" : st.d}</div></div><button class="jplay" id="jgo" ${stState === "lock" ? "disabled" : ""}>${stState === "done" ? "Tekrar" : "Oyna"}</button></div>`;
+    $("#jlvb").onclick = () => jChSheet(chs);
+    $("#jpv").onclick = () => { JCm[lv] = cur - 1; JF = null; journeyHome() }; $("#jnx").onclick = () => { JCm[lv] = cur + 1; JF = null; journeyHome() };
+    $("#jgo").onclick = () => jStep(JL, cur, foc, chs);
+    app.querySelectorAll(".jt").forEach(el => el.onclick = () => { const k = +el.dataset.s; if (el.dataset.st === "lock") { toastMsg(open ? "Önce önceki oyunu bitir" : "Önce önceki bölümü bitir"); JF = { lv, n: cur, k }; journeyHome(); return } JF = { lv, n: cur, k }; journeyHome() });
+    const sv = app.querySelector(".jv"); const cp = app.querySelector('.jt[data-st="cur"]'); if (cp && sv) { /* görünür alan zaten uygun */ }
+  }
+  async function jChSheet(chs) {
+    const base = jBase(), D = jd().done, lv = LVS[JL];
+    sheet("Seviye ve bölüm", `<div class="wchips" id="jlv" style="justify-content:center;gap:8px;margin:2px 0 14px">${LVS.map((l, i) => `<button class="wchip ${i === JL ? "a" : ""}" data-l="${i}" style="font-size:13.5px;padding:8px 14px">${l}${i > base + 1 ? " 🔒" : ""}</button>`).join("")}</div>
+<div id="jgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:46vh;overflow:auto">${chs.map((_, n) => { const dn = D[lv + "-" + n], op = jOpen(JL, n); return `<button class="ambrow" data-n="${n}" ${op ? "" : "disabled"} style="justify-content:center;margin:0;padding:11px 0;flex-direction:column;gap:2px;${dn ? "border-color:#5ba680" : ""};${op ? "" : "opacity:.4"}"><b>${n + 1}</b><span style="font-size:10px;color:${dn ? "#5ba680" : "var(--mut)"}">${dn ? "★".repeat(dn) : op ? "" : "🔒"}</span></button>` }).join("")}</div>`, close => {
+      $("#jlv").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; JL = +b.dataset.l; JF = null; close(); journeyHome() };
+      $("#jgrid").onclick = e => { const b = e.target.closest("[data-n]"); if (!b || b.disabled) return; JCm[lv] = +b.dataset.n; JF = null; close(); journeyHome() };
+    });
+  }
+
+  /* ---- adım oyunları ---- */
   let J = null;
-  function jLesson(li, n, chs) {
-    stop(); Amb.unmount(); const lv = LVS[li], ws = chs[n], all = chs.flat();
-    const eng = (w, k) => shuf(shuf(all.filter(x => x[1] !== w[1] && x[2] === w[2]).concat(all.filter(x => x[1] !== w[1])).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 30)).slice(0, k).map(x => x[1]));
-    const mk = (t, w) => ({ t, w, o: t === "type" ? null : shuf(eng(w, t === "guess" ? 2 : 3).concat([w[1]])) });
-    const r2 = shuf(ws.slice()), q = shuf(ws.map(w => mk("guess", w))).concat(shuf(r2.slice(0, 4).map(w => mk("listen", w)).concat(r2.slice(4).map(w => mk("type", w)))));
-    J = { lv, n, li, chs, q, i: 0, hearts: 3, total: q.length, ws }; jQ();
+  const eng = (all, w, k) => shuf(shuf(all.filter(x => x[1] !== w[1] && x[2] === w[2]).concat(all.filter(x => x[1] !== w[1])).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 30)).slice(0, k).map(x => x[1]));
+  function jStep(li, n, k, chs) {
+    stop(); Amb.unmount(); const lv = LVS[li], ws = chs[n], all = chs.flat(), type = STEPS[k].k;
+    let q = [];
+    if (type === "guess") q = shuf(ws.map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })));
+    else if (type === "listen") q = shuf(ws.map(w => ({ t: "listen", w, o: shuf(eng(all, w, 3).concat([w[1]])) })));
+    else if (type === "type") q = shuf(ws.map(w => ({ t: "type", w })));
+    else if (type === "match") { const r = shuf(ws.slice()); q = [{ t: "match", ws: r.slice(0, 4) }, { t: "match", ws: r.slice(4) }] }
+    J = { lv, n, li, k, chs, q, i: 0, hearts: 3, total: q.length, ws, type };
+    if (type === "learn") return jLearn(); jQ();
+  }
+  const jHead = (D, prog) => `<div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${prog * 100}%;background:var(--acc);transition:width .3s"></div></div>${D.type === "learn" ? "" : `<span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(Math.max(0, D.hearts))}</span>`}</div>`;
+  function jLearn() {
+    const D = J; app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, 0)}<h1 class="jh1" style="text-align:center;margin:14px 0 4px">Yeni kelimeler</h1><p class="note" style="text-align:center;margin:0 0 14px">Dokunup dinle, sonra devam et.</p>
+<div id="jl">${D.ws.map((w, i) => `<div class="card jlw" data-i="${i}" style="display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer"><div style="flex:1;min-width:0"><div class="wdh" style="font-size:28px;margin:0">${esc(w[1])} <span class="note" style="font:500 12px Inter">(${POS[w[2]] || w[2]})</span></div><div style="font-size:15px;margin:2px 0">${esc(short(w[3]))}</div><div class="note" style="font-style:italic">${esc(w[4] || "")}</div></div><span style="color:var(--acc)">${ic("spk", 22)}</span></div>`).join("")}</div>
+<button class="btn cta" id="jc" style="margin-top:6px">Devam</button></div>`;
+    $("#jx").onclick = () => { J = null; journeyHome() }; $("#jl").onclick = e => { const c = e.target.closest("[data-i]"); if (c) spk1(D.ws[+c.dataset.i][1]) }; $("#jc").onclick = () => jEnd(true);
   }
   function jQ() {
     const D = J; if (!D) return; if (D.i >= D.q.length) return jEnd(true); if (D.hearts <= 0) return jEnd(false);
-    const q = D.q[D.i], w = q.w, ttl = { guess: "Kelimeyi bul", listen: "Dinle ve seç", type: "Kelimeyi yaz" }[q.t];
+    const q = D.q[D.i]; if (q.t === "match") return jMatch(q);
+    const w = q.w, ttl = { guess: "Kelimeyi bul", listen: "Dinle ve seç", type: "Kelimeyi yaz" }[q.t];
     const meaning = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:500 19px/1.4 Inter,sans-serif">${esc(sense1(w[3]))}<div class="note" style="margin-top:8px">(${POS[w[2]] || w[2]})</div></div>`;
     let body = "";
     if (q.t === "guess") body = meaning + q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
     else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
     else body = meaning + `<input type="text" id="jin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w[1][0]}${"_ ".repeat(w[1].length - 1)}" style="text-align:center;font-size:20px;letter-spacing:2px"><button class="btn cta" id="jck">Kontrol et</button>`;
-    app.innerHTML = `<div class="in jq" style="padding-top:12px"><div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${D.i / D.total * 100}%;background:var(--acc);transition:width .3s"></div></div><span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(D.hearts)}</span></div>
-<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
+    app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
     $("#jx").onclick = () => { J = null; journeyHome() };
     const done = ok => {
       const fb = $("#jfb"); if (!fb) return; if (ok) { D.i++; setTimeout(jQ, 550); return }
-      D.hearts--; D.q.push({ t: q.t === "type" ? "type" : q.t, w, o: q.o ? shuf(q.o.slice()) : null, t2: 1 }); D.total++; D.i++;
-      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(w[1])}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx" style="margin-top:6px">Devam</button></div>`;
-      $("#jfs").onclick = () => spk1(w[1]); $("#jnx").onclick = jQ; spk1(w[1]);
+      D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null }); D.total++; D.i++;
+      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(w[1])}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
+      $("#jfs").onclick = () => spk1(w[1]); $("#jnx2").onclick = jQ; spk1(w[1]);
     };
     if (q.t === "type") {
       const inp = $("#jin"); setTimeout(() => inp.focus(), 100); let fin = false;
@@ -366,13 +455,35 @@ ${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</
       });
     }
   }
+  function jMatch(q) {
+    const D = J, L = q.ws, R = shuf(L.slice()); let sel = null, got = 0;
+    app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">Eşleştir</span></div><p class="note" style="text-align:center;margin:12px 0">Bir kelimeye, sonra anlamına dokun.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>${L.map((w, i) => `<button class="ambrow" data-l="${i}" style="justify-content:center;font-size:17px;padding:16px 6px;margin-bottom:10px">${esc(w[1])}</button>`).join("")}</div><div>${R.map((w, i) => `<button class="ambrow" data-r="${i}" style="justify-content:center;font-size:14px;padding:12px 6px;margin-bottom:10px;min-height:56px;text-align:center">${esc(short(w[3]))}</button>`).join("")}</div></div></div>`;
+    $("#jx").onclick = () => { J = null; journeyHome() };
+    const Ls = [...app.querySelectorAll("[data-l]")], Rs = [...app.querySelectorAll("[data-r]")];
+    Ls.forEach(b => b.onclick = () => { if (b.disabled) return; Ls.forEach(x => { if (!x.disabled) x.style.borderColor = "" }); sel = +b.dataset.l; b.style.borderColor = "var(--acc)"; spk1(L[sel][1]) });
+    Rs.forEach(b => b.onclick = () => {
+      if (b.disabled || sel == null) return; const ok = R[+b.dataset.r] === L[sel], lb = Ls[sel];
+      if (ok) { [b, lb].forEach(x => { x.disabled = true; x.style.borderColor = "#5ba680"; x.style.background = "rgba(91,166,128,.16)" }); sel = null; got++; if (got === L.length) { D.i++; setTimeout(jQ, 600) } }
+      else { b.style.borderColor = "#cf6a58"; D.hearts--; const h = app.querySelector("#jx").parentNode.lastElementChild; if (h && h.tagName === "SPAN") h.textContent = "♥".repeat(Math.max(0, D.hearts)); setTimeout(() => { b.style.borderColor = ""; if (D.hearts <= 0) jQ() }, 450) }
+    });
+  }
   function jEnd(win) {
-    const D = J; J = null; if (!D) return; let st = 0;
-    if (win) { st = Math.max(1, D.hearts); const id = D.lv + "-" + D.n, M = jd().done; M[id] = Math.max(M[id] || 0, st); const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW; save(); if (was < 5 && W.day[d] >= 5) setTimeout(() => { try { streakPop() } catch (e) { } }, 700) }
-    app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center">${win ? `<div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><div class="wdh" style="font-size:40px;margin:6px 0">Bölüm tamam!</div><p class="note">${D.lv} · Bölüm ${D.n + 1}</p>` : `<div class="wdh" style="font-size:38px;margin:30px 0 6px">Canların bitti</div><p class="note">Sorun değil, tekrar dene. Doğrusunu okuyup yeniden başlayabilirsin.</p>`}
-<div style="text-align:left;margin:18px 0">${D.ws.map(w => `<div class="lbr" style="margin-bottom:6px"><div class="ln"><b>${esc(w[1])}</b><small>${esc(short(w[3]))}</small></div></div>`).join("")}</div>
-<button class="btn cta" id="jn">${win ? "Devam" : "Tekrar dene"}</button><button class="btn alt" id="jb" style="margin-top:10px">Bölümlere dön</button></div>`;
-    $("#jb").onclick = journeyHome; $("#jn").onclick = () => win ? journeyHome() : jLesson(D.li, D.n, D.chs);
+    const D = J; J = null; if (!D) return; const id = D.lv + "-" + D.n, M = jd(); let st = 0, chapter = false;
+    if (win) {
+      M.steps[id] = Math.max(M.steps[id] || 0, D.k + 1); M.err[id] = (M.err[id] || 0) + (D.type === "learn" ? 0 : 3 - D.hearts);
+      if (D.k === STEPS.length - 1) {
+        chapter = true; const e = M.err[id]; st = e <= 2 ? 3 : e <= 6 ? 2 : 1; M.done[id] = Math.max(M.done[id] || 0, st);
+        const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW; if (was < 5 && W.day[d] >= 5) setTimeout(() => { try { streakPop() } catch (e) { } }, 700);
+      }
+      save();
+    }
+    JF = null; const stp = STEPS[D.k];
+    app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center">${win ? (chapter ? `<div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><div class="wdh" style="font-size:40px;margin:6px 0">Bölüm tamam!</div><p class="note">${D.lv} · Bölüm ${D.n + 1}</p>` : `<div style="font-size:60px;color:var(--acc)">✓</div><div class="wdh" style="font-size:38px;margin:6px 0">${stp.n} tamam</div><p class="note">${D.lv} · Bölüm ${D.n + 1} · ${D.k + 1} / ${STEPS.length}</p>`) : `<div class="wdh" style="font-size:38px;margin:30px 0 6px">Canların bitti</div><p class="note">Sorun değil, tekrar dene.</p>`}
+${chapter || !win ? `<div style="text-align:left;margin:18px 0">${D.ws.map(w => `<div class="lbr" style="margin-bottom:6px"><div class="ln"><b>${esc(w[1])}</b><small>${esc(short(w[3]))}</small></div></div>`).join("")}</div>` : ""}
+<button class="btn cta" id="jn" style="margin-top:24px">${win ? "Devam" : "Tekrar dene"}</button>${win ? "" : `<button class="btn alt" id="jb" style="margin-top:10px">Yola dön</button>`}</div>`;
+    if (!win) $("#jb").onclick = journeyHome;
+    $("#jn").onclick = () => win ? journeyHome() : jStep(D.li, D.n, D.k, D.chs);
   }
 
   // sekme dışına çıkınca ambiyansı kapat
@@ -395,5 +506,5 @@ ${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</
     } catch (e) { }
   }
   setTimeout(extendPool, 2500);
-  window._wvdbg = () => ({ J, WV }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
