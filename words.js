@@ -374,5 +374,22 @@ ${hero}<p class="note" style="margin:16px 2px 8px;text-align:left"><b>${doneN}</
   // sekme dışına çıkınca ambiyansı kapat
   new MutationObserver(() => { if (Amb.cv && !document.getElementById("wv")) Amb.unmount() }).observe(document.getElementById("app"), { childList: true });
 
+
+  /* ---- A–Z oyunu için yeni kelimeleri havuza ekle (arka planda) ---- */
+  async function extendPool() {
+    try {
+      const have = new Set(WORDS.map(w => w.word.toLowerCase())); let n = 0;
+      for (const lv of LVS) {
+        const a = await loadLv(lv);
+        a.forEach(r => {
+          const w = r[1]; if (!(r[9] && r[8] <= 1) || !/^[a-z]{3,12}$/.test(w) || have.has(w)) return;
+          let d = sense1(r[3]).replace(/[.\s]+$/, ""); if (d.length < 3 || d.length > 70) return;
+          have.add(w); WORDS.push({ id: "n-" + r[0], word: w, level: lv, def: d.charAt(0).toUpperCase() + d.slice(1), clue: "", letter: w[0].toUpperCase() }); n++;
+        });
+      }
+      window.NEWW = n;
+    } catch (e) { }
+  }
+  setTimeout(extendPool, 2500);
   window._wvdbg = () => ({ J, WV }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
