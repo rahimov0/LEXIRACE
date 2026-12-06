@@ -78,6 +78,11 @@
 .intro .card .mi.lg{display:none}.intro .card{padding:28px 20px;text-align:center}.intro h2{font:600 34px/1.1 Cormorant,Georgia,serif;margin:0 0 10px}
 .in h1:not(.nph):not(.jh1):not(.wdh){font-family:Cormorant,Georgia,serif;font-weight:600}
 body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,#1b1815}
+.dtl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:var(--ink);text-align:left;cursor:pointer}.dt b{font:600 22px/1.1 Cormorant,Georgia,serif}.dt small{color:var(--mut);font:500 12px Inter,sans-serif}.dti{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:var(--acc);margin-bottom:6px}
+.dt.on{border-color:var(--acc);background:linear-gradient(160deg,rgba(212,154,78,.18),rgba(255,255,255,.03));box-shadow:0 0 0 1px rgba(212,154,78,.4) inset}
+.dch{display:flex;gap:8px}.dch button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:var(--ink);cursor:pointer;font:600 14px Inter,sans-serif}.dch button b{font:700 16px Outfit,Inter,sans-serif}.dch button small{font-size:11px;opacity:.65}
+.dch button.on{border-color:var(--acc);background:rgba(212,154,78,.16);color:#fff}
+.t-duel{--ta:#d49a4e;--tx:#1b1206}.t-duel .btn:not(.alt){background:var(--acc);color:var(--accd)}.t-duel .dnote{margin:10px 2px 14px;font-size:12.5px;color:var(--mut);line-height:1.5}.t-duel #dq{margin:6px 0 4px;padding:16px;font-size:16px}.t-duel .joinc input{border-radius:14px}
 .np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .np h2{font:600 11px Inter,sans-serif;letter-spacing:1.8px;margin:22px 4px 8px}.np .btn:not(.alt){border-radius:14px}.np .btn.alt{border-radius:14px}
