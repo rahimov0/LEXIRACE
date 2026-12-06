@@ -1,7 +1,7 @@
 /* LexiRace – Kelimeler sekmesi (tam ekran kart akışı + ambiyans), Konular ve Yolculuk ekranları.
    index.html'deki global değişkenleri (app, db, ACC, I, speak, sheet, save, esc, nav, bindNav, gateView, stop, menu, settings, review, $ ...) kullanır. */
 (function () {
-  const LVS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const LVS = ["A1", "A2", "B1", "B2", "C1", "C2"], LGN = ["Beginner", "Intermediate", "Advanced"], lgi = lv => Math.max(0, Math.floor(LVS.indexOf(lv) / 2)), lgn = lv => LGN[lgi(lv)], lgKey = lv => "G" + lgi(lv); window.lgn = lgn; window.LGN = LGN;
   const POS = { n: "isim", v: "fiil", adj: "sıfat", adv: "zarf", pron: "zamir", prep: "edat", det: "belirteç", conj: "bağlaç", num: "sayı", modal: "kip fiili", aux: "yardımcı fiil", int: "ünlem", part: "parçacık" };
   const FRQ = ["Çok yaygın", "Yaygın", "Nadir", "Çok nadir"];
   const CATTR = { "Actions & Activities": "Eylemler", "Animals": "Hayvanlar", "Architecture": "Mimari", "Art": "Sanat", "Astronomy": "Astronomi", "Biology": "Biyoloji", "Body & Physical Actions": "Beden hareketleri", "Business": "İş dünyası", "Change": "Değişim", "Chemistry": "Kimya", "Communication & Language": "İletişim ve dil", "Competition & Conflict": "Rekabet ve çatışma", "Creating & Making": "Yapma ve üretme", "Descriptive Adjectives": "Tanımlayıcı sıfatlar", "Earth Science": "Yer bilimi", "Eating & Consumption": "Yeme içme", "Economics & Finance": "Ekonomi ve finans", "Emotions & Feelings": "Duygular", "Events": "Olaylar", "Food & Drink": "Yiyecek ve içecek", "General": "Genel", "Grammar & Function Words": "Dil bilgisi sözcükleri", "Groups & Organizations": "Grup ve kuruluşlar", "History": "Tarih", "Human Body": "İnsan vücudu", "Interjections": "Ünlemler", "Law": "Hukuk", "Linguistics": "Dil bilimi", "Literature": "Edebiyat", "Manner & Degree": "Biçim ve derece", "Mathematics": "Matematik", "Medicine & Health": "Tıp ve sağlık", "Military": "Askerlik", "Mind & Knowledge": "Zihin ve bilgi", "Money & Possessions": "Para ve mülkiyet", "Motives & Goals": "Amaç ve güdü", "Movement": "Hareket", "Music": "Müzik", "Natural Phenomena": "Doğa olayları", "Nature & Environment": "Doğa ve çevre", "Nature & Natural Objects": "Doğal nesneler", "Numbers": "Sayılar", "Objects & Artifacts": "Nesneler", "People & Roles": "İnsanlar ve roller", "Perception & Senses": "Duyular", "Philosophy": "Felsefe", "Physical Contact": "Fiziksel temas", "Physics": "Fizik", "Places & Locations": "Yerler", "Plants": "Bitkiler", "Politics": "Siyaset", "Processes": "Süreçler", "Psychology": "Psikoloji", "Qualities & Attributes": "Nitelikler", "Quantities & Measurement": "Nicelik ve ölçü", "Relations": "İlişkiler", "Religion": "Din", "Shapes": "Şekiller", "Social Life": "Sosyal yaşam", "Sociology": "Sosyoloji", "Sports": "Spor", "States & Conditions": "Durumlar", "States & Existence": "Varlık ve durum", "Substances & Materials": "Madde ve malzeme", "Technology & Computing": "Teknoloji", "Thinking & Knowledge": "Düşünce", "Time": "Zaman", "Weather": "Hava durumu" };
@@ -41,7 +41,7 @@
 .glassb.sq{width:42px;padding:0;justify-content:center}
 .wfeed{position:absolute;inset:0;z-index:2;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.wfeed::-webkit-scrollbar{display:none}
 .wc{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px 84px}
-.wc .ww{font:600 clamp(48px,15vw,68px)/1 Cormorant,Outfit,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em;text-shadow:0 2px 22px rgba(0,0,0,.45);word-break:break-word}
+.wbr{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:7px;opacity:.5;font:600 13px Cormorant,Georgia,serif;letter-spacing:.5px;color:#f3ede5}.wbr img{width:20px;height:20px;border-radius:5px}.wbr b{color:var(--acc);font-weight:600}.wc{position:relative}.wc .ww{font:600 clamp(48px,15vw,68px)/1 Cormorant,Outfit,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em;text-shadow:0 2px 22px rgba(0,0,0,.45);word-break:break-word}
 .wipa{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 15px;border-radius:19px;border:1px solid rgba(255,255,255,.2);background:rgba(20,24,28,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:500 16px Inter,sans-serif;cursor:pointer}
 .wmean{margin:22px 0 0;font:500 19px/1.4 Inter,sans-serif;text-shadow:0 1px 14px rgba(0,0,0,.55)}.wmean i{font-style:normal;opacity:.78;margin-right:6px;font-weight:500}
 .we{margin:16px 6px 0;font:400 15px/1.45 Inter,sans-serif;opacity:.9;text-shadow:0 1px 12px rgba(0,0,0,.6);cursor:pointer}.we em{display:block;font-style:normal;opacity:.7;font-size:13.5px;margin-top:5px;max-height:0;overflow:hidden;transition:max-height .3s}.we.o em{max-height:60px}
@@ -60,7 +60,7 @@
 .jar{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;display:flex;align-items:center;justify-content:center}.jar:disabled{opacity:.25}
 .jeb{font:600 12px Inter,sans-serif;letter-spacing:3px;color:rgba(255,255,255,.55)}.jh1{font:600 26px/1.12 Cormorant,Georgia,serif;margin:6px 0 4px;color:#f3ede5}.jsam{font:500 12.5px Inter,sans-serif;color:var(--mut)}
 .jmap{margin:2px auto 0;max-width:340px;padding:0 6px}.jsvg{width:100%;height:auto;display:block;overflow:visible}.jt{cursor:pointer}.jt:active{opacity:.85}
-.jring{animation:jr 5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes jr{to{transform:rotate(360deg)}}.jav{animation:jb 2.4s ease-in-out infinite}@keyframes jb{50%{transform:translateY(-5px)}}
+.jring{animation:jp 2.2s ease-in-out infinite}@keyframes jp{50%{opacity:.25}}.jav{animation:jb 2.4s ease-in-out infinite}@keyframes jb{50%{transform:translateY(-5px)}}
 .jcard{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:11;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 16px 18px;border-radius:26px;background:rgba(48,43,38,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .jct{font:600 24px/1.15 Cormorant,Georgia,serif;margin:4px 0 2px}.jcd{font:500 13px Inter,sans-serif;color:var(--mut)}.jplay{flex:none;padding:13px 24px;border-radius:20px;border:0;background:var(--acc);color:var(--accd);font:700 16px Outfit,Inter,sans-serif;box-shadow:0 4px 0 #8c5a1f}.jplay:disabled{background:#4a433b;color:#8b8379;box-shadow:none}.jplay:active{transform:translateY(2px);box-shadow:0 2px 0 #8c5a1f}
 /* ---- genel görünüm: tüm ekranlar aynı dilde ---- */
@@ -92,7 +92,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .jsl{display:flex;justify-content:center;gap:7px;margin:4px 0 18px;flex-wrap:wrap}.js{width:40px;height:50px;border-radius:12px;border:2px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#f3ede5;font:700 24px Outfit,Inter,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;text-transform:lowercase}
 .js.fx{border:2px solid var(--acc);background:rgba(212,154,78,.18);color:var(--acc);text-transform:none}.js.on{border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1)}.js.ok{border-color:#5ba680!important;background:rgba(91,166,128,.2)!important}.js.bad{border-color:#cf6a58!important;background:rgba(207,106,88,.18)!important;animation:shk .35s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .jbk{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:6px 0 10px}.jk{width:48px;height:54px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#f3ede5;font:700 25px Outfit,Inter,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.4);text-transform:lowercase}.jk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}.jk:disabled{opacity:.18;box-shadow:none}
-.sset .pcard{display:none}.pfx{display:flex;align-items:center;gap:14px;padding:14px 16px!important;text-align:left}.pfx .avb{margin:0;flex:none;transform:scale(.7);width:64px;margin-left:-6px}.pfx h3{margin:0}.pfx .note{margin:2px 0 0}.pstreak{padding:18px 16px 14px}.psh{display:flex;justify-content:space-between;align-items:center}.psn{font:700 60px/1 Outfit,Inter,sans-serif;color:var(--acc)}.psl{font:500 13px Inter;color:var(--mut);margin-top:2px}.psa{width:96px;height:96px}.psa svg{width:100%;height:100%}
+.sset .pcard{display:none}.pfx{display:flex;align-items:center;gap:14px;padding:14px 16px!important;text-align:left}.pfx .avb{margin:0;flex:none;width:60px;height:60px;border:2px solid var(--acc);box-shadow:none}.pfx .avi{font-size:32px}.pfx .avp{width:22px;height:22px;right:-4px;bottom:-4px;border-width:2px}.pfx .avp svg{width:11px;height:11px}.pfx h3{margin:0}.pfx .note{margin:2px 0 0}.pstreak{padding:18px 16px 14px}.psh{display:flex;justify-content:space-between;align-items:center}.psn{font:700 60px/1 Outfit,Inter,sans-serif;color:var(--acc)}.psl{font:500 13px Inter;color:var(--mut);margin-top:2px}.psa{width:96px;height:96px}.psa svg{transform-origin:50% 88%;animation:fire 1.5s ease-in-out infinite}@keyframes fire{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.05,.96) rotate(-2.5deg)}50%{transform:scale(.96,1.07) rotate(1.5deg)}75%{transform:scale(1.04,.98) rotate(2.5deg)}}.psa svg{width:100%;height:100%}
 .wkr{display:flex;justify-content:space-between;margin-top:12px}.wkd{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px Inter;color:var(--mut)}.wkd i{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}.wkd.on i{background:var(--acc);border:none;box-shadow:0 3px 0 #9a6526}.wkd.cur span{color:var(--acc)}
 .ptest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:left;color:inherit}.pta{width:64px;height:64px}.pta svg{width:100%;height:100%}.ptx{flex:1;display:flex;flex-direction:column;gap:2px}.ptx b{font:600 17px Inter}.ptx span{font:400 13px Inter;color:var(--mut)}
 .pgear{position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
@@ -126,6 +126,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 
   async function buildPool() {
     let rows = []; const K = wv().known;
+    if (WV.mine) return (db.mine || []).map(m => [m.id, m.w, "n", m.tr, m.ex || "", "", "", "", 0, 1, [], [], [], [], m.lv || "A1"]);
     if (WV.known) {
       const ids = Object.keys(K), lvs = [...new Set(ids.map(k => K[k]))], set = new Set(ids);
       for (const lv of lvs) { try { (await loadLv(lv)).forEach(r => { if (set.has(r[0])) rows.push(r) }) } catch (e) { } }
@@ -137,7 +138,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
       all.forEach(a => a.forEach(r => { if (!K[r[0]] && (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1)))) rows.push(r) }));
       const lo = rows.filter(r => r[9] || r[8] <= 1), hi = rows.filter(r => !(r[9] || r[8] <= 1)); return shuf(lo).concat(shuf(hi));
     }
-    const lvs = WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
+    const lvs = /^G\d$/.test(WV.lv) ? [LVS[2 * +WV.lv[1]], LVS[2 * +WV.lv[1] + 1]] : WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
     for (const l of lvs) { const a = await loadLv(l); rows = rows.concat((WV.all ? a : a.filter(r => r[9])).filter(r => !K[r[0]])) }
     return shuf(rows);
   }
@@ -150,26 +151,26 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 <button class="wipa" data-a="spk" aria-label="Dinle">${esc(r[6] || "")} ${ic("spk", 18)}</button>
 <p class="wmean"><i>(${POS[r[2]] || r[2]})</i>${esc(sense1(r[3]))}</p>
 <p class="we" data-a="ex">${esc(r[4])}<em>${esc(r[5])}</em></p>
-<div class="wact"><button data-a="info" aria-label="Ayrıntı">${ic("info", 26)}</button><button data-a="share" aria-label="Paylaş">${ic("share", 24)}</button><button data-a="known" class="kn ${K[r[0]] ? "on" : ""}" aria-label="Biliyorum">${ic("check", 26)}</button><button data-a="mk" class="mk ${inDeck ? "on" : ""}" aria-label="Kartlara ekle">${ic("mark", 24, inDeck)}</button></div></section>`;
+<div class="wact"><button data-a="info" aria-label="Ayrıntı">${ic("info", 26)}</button><button data-a="share" aria-label="Paylaş">${ic("share", 24)}</button><button data-a="known" class="kn ${K[r[0]] ? "on" : ""}" aria-label="Biliyorum">${ic("check", 26)}</button><button data-a="mk" class="mk ${inDeck ? "on" : ""}" aria-label="Kartlara ekle">${ic("mark", 24, inDeck)}</button></div><div class="wbr"><img src="${LOGO.mk}" alt=""><span>Lexi<b>Race</b></span></div></section>`;
   };
 
   function pillText() {
-    if (WV.known) return "Bildiklerim";
+    if (WV.mine) return "Kendi kelimelerim"; if (WV.known) return "Bildiklerim";
     if (WV.cat || WV.topic) return WV.title;
-    return (WV.lv === "MIX" ? "Karışık" : WV.lv) + (WV.all ? " · Tümü" : "");
+    return /^G\d$/.test(WV.lv) ? LGN[+WV.lv[1]] : WV.lv;
   }
 
   async function wordsHome(opts) {
     if (!ACC) return gateView(); stop();
     if (!opts && !wv().placed) return placement();
-    if (opts) { Object.assign(WV, { cat: null, topic: null, title: "", known: false }, opts) }
+    if (opts) { Object.assign(WV, { cat: null, topic: null, title: "", known: false, mine: false }, opts) }
     else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false }) }
-    if (!WV.lv) WV.lv = db.settings && db.settings.lv ? db.settings.lv : "A1";
+    if (!WV.lv || !/^G\d$/.test(WV.lv)) WV.lv = lgKey(wv().placed || (db.settings && db.settings.lv) || "A1");
     app.innerHTML = `<div id="wv" style="background:linear-gradient(180deg,${Amb.SCENES.find(s => s.id === Amb.scene).prev[0]},${Amb.SCENES.find(s => s.id === Amb.scene).prev[1]})">
-<div class="scrim"></div><div class="wtop"><button class="glassb" id="wlv">${(WV.cat || WV.topic || WV.known) ? ic("back", 18) : ""}<span>${esc(pillText())}</span>${(WV.cat || WV.topic || WV.known) ? "" : ic("chev", 16)}</button><span style="display:flex;gap:8px"><button class="glassb sq" id="wsr" aria-label="Ara">${ic("search", 20)}</button><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></span></div>
+<div class="scrim"></div><div class="wtop">${(WV.cat || WV.topic || WV.known || WV.mine) ? `<button class="glassb" id="wlv">${ic("back", 18)}<span>${esc(pillText())}</span></button>` : "<span></span>"}<span style="display:flex;gap:8px"><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></span></div>
 <div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`;
     WV.el = $("#wv"); Amb.mount(WV.el);
-    $("#wamb").onclick = ambSheet; $("#wsr").onclick = searchView; $("#wlv").onclick = () => { if (WV.cat || WV.topic || WV.known) { WV.cat = null; WV.topic = null; WV.known = false; topicsHome() } else levelSheet() };
+    $("#wamb").onclick = ambSheet; { const b = $("#wlv"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; WV.known = false; WV.mine = false; topicsHome() } }
     bindNav();
     let pool = [];
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
@@ -201,8 +202,29 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
     else if (a === "known") { const K = wv().known, on = !K[r[0]]; on ? K[r[0]] = r[14] : delete K[r[0]]; save(); b.classList.toggle("on", on); toastMsg(on ? "Biliyorum ✓ · bir daha çıkmaz" : "Geri alındı"); if (on && !WV.known) { const nx = sec.nextElementSibling; if (nx) setTimeout(() => nx.scrollIntoView({ behavior: "smooth" }), 450) } }
     else if (a === "mk") { const i = db.deck.findIndex(x => x.word === r[1]); if (i >= 0) db.deck.splice(i, 1); else db.deck.push({ id: r[0], word: r[1], level: r[14], def: r[3], clue: "", letter: r[1][0].toUpperCase() }); save(); const on = i < 0; b.classList.toggle("on", on); b.innerHTML = ic("mark", 24, on) }
   }
+  async function shareCard(r) {
+    await document.fonts.ready.catch(() => { }); const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a2018"); g.addColorStop(1, "#120e0b"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const rg = x.createRadialGradient(W / 2, 430, 20, W / 2, 430, 620); rg.addColorStop(0, "rgba(212,154,78,.22)"); rg.addColorStop(1, "rgba(212,154,78,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H);
+    x.textAlign = "center"; x.fillStyle = "#f3ede5";
+    const fit = (t, font, max) => { let sz = 190; do { x.font = font(sz); sz -= 6 } while (x.measureText(t).width > max && sz > 60); return sz };
+    fit(r[1], z => `600 ${z}px Corm, Georgia, serif`, 900); x.fillText(r[1], W / 2, 400);
+    x.fillStyle = "#d49a4e"; x.font = "500 44px Inter, sans-serif"; x.fillText(r[6] || "", W / 2, 480);
+    const wrap = (t, font, max, lh, y, col) => { x.font = font; x.fillStyle = col; const ws = String(t).split(" "); let l = "", n = 0; for (const w of ws) { const q = l ? l + " " + w : w; if (x.measureText(q).width > max && l) { x.fillText(l, W / 2, y + n * lh); l = w; n++ } else l = q } x.fillText(l, W / 2, y + n * lh); return y + n * lh };
+    let y = wrap(`(${POS[r[2]] || r[2]}) ${sense1(r[3])}`, "500 46px Inter, sans-serif", 860, 62, 600, "#f3ede5");
+    if (r[4]) wrap(`“${r[4]}”`, "italic 600 44px Corm, Georgia, serif", 860, 58, y + 120, "rgba(243,237,229,.62)");
+    x.strokeStyle = "rgba(255,255,255,.12)"; x.lineWidth = 2; x.beginPath(); x.moveTo(300, 1120); x.lineTo(780, 1120); x.stroke();
+    await new Promise(res => { const im = new Image(); im.onload = () => { x.drawImage(im, W / 2 - 150, 1160, 80, 80); res() }; im.onerror = res; im.src = LOGO.mk });
+    x.textAlign = "left"; x.fillStyle = "#f3ede5"; x.font = "600 60px Corm, Georgia, serif"; x.fillText("Lexi", W / 2 - 52, 1218); const lw = x.measureText("Lexi").width; x.fillStyle = "#d49a4e"; x.fillText("Race", W / 2 - 52 + lw, 1218);
+    x.textAlign = "center"; x.fillStyle = "rgba(243,237,229,.45)"; x.font = "500 28px Inter, sans-serif"; x.fillText("lexirace.rahimov.tr", W / 2, 1290);
+    return new Promise(res => c.toBlob(res, "image/png"));
+  }
   async function share(r) {
     const t = `${r[1]} ${r[6] || ""}\n(${POS[r[2]] || r[2]}) ${r[3]}\n“${r[4]}”\n\nLexiRace · https://lexirace.rahimov.tr`;
+    try {
+      const bl = await shareCard(r), f = new File([bl], r[1] + ".png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: "LexiRace · lexirace.rahimov.tr" }); return }
+    } catch (e) { if (e && e.name === "AbortError") return }
     try { if (navigator.share) { await navigator.share({ text: t }); return } } catch (e) { if (e && e.name === "AbortError") return }
     try { await navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } catch (e) { }
   }
@@ -239,6 +261,29 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     });
   }
 
+
+  /* ---- Kendi kelimelerim ---- */
+  function mineHome() {
+    if (!ACC) return gateView(); stop(); Amb.unmount(); db.mine = db.mine || [];
+    const L = db.mine;
+    app.innerHTML = `<div class="in tpg np"><h1 class="nph">Kendi kelimelerim</h1><p class="npsub">Eklediğin kelimeler akışta ve kartlarda da çıkar</p>
+<div class="phero" style="padding:16px"><div class="pht"><div class="phh" style="font:700 22px Outfit,Inter,sans-serif">${L.length} kelime</div></div><button class="btn cta" id="madd" style="margin-top:12px">+ Kelime ekle</button>${L.length ? `<button class="btn alt" id="mplay" style="margin-top:8px">Akışta aç</button>` : ""}</div>
+<div class="card plist" style="margin-top:14px">${L.length ? L.map((m, i) => `<div class="prow"><div class="sx"><b>${esc(m.w)}</b><span class="note">${esc(m.tr)}</span></div><button class="ibtn" data-del="${i}" aria-label="Sil">✕</button></div>`).join("") : '<p class="note" style="padding:14px;text-align:center">Henüz kelime eklemedin. Öğrenmek istediğin bir kelimeyi anlamıyla birlikte ekle.</p>'}</div></div>${nav("t")}`;
+    bindNav();
+    const bk = document.createElement("button"); bk.className = "pgear"; bk.style.left = "14px"; bk.style.right = "auto"; bk.innerHTML = ic("back", 20); bk.onclick = topicsHome; app.querySelector(".tpg").style.position = "relative"; app.querySelector(".tpg").appendChild(bk); app.querySelector(".nph").style.marginLeft = "54px"; app.querySelector(".npsub").style.marginLeft = "54px";
+    $("#madd").onclick = () => sheet("Kelime ekle", `<div class="field"><label for="mw">İngilizce kelime</label><input id="mw" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"></div><div class="field"><label for="mt">Türkçe anlamı</label><input id="mt" maxlength="80"></div><div class="field"><label for="me">Örnek cümle (isteğe bağlı)</label><input id="me" autocapitalize="off" maxlength="140"></div><button class="btn cta" id="msv" style="margin-top:8px">Kaydet</button><p class="note" id="mer" style="color:var(--red);min-height:18px"></p>`, close => {
+      $("#msv").onclick = () => {
+        const w = $("#mw").value.trim(), t = $("#mt").value.trim(), e = $("#me").value.trim();
+        if (!w || !t) { $("#mer").textContent = "Kelime ve anlamı yaz"; return }
+        if (L.some(m => m.w.toLowerCase() === w.toLowerCase())) { $("#mer").textContent = "Bu kelime zaten ekli"; return }
+        const lv = wv().placed || "A1", id = "m-" + Date.now().toString(36);
+        L.unshift({ id, w, tr: t, ex: e, lv }); db.deck.push({ id, word: w, level: lv, def: t, clue: "", letter: w[0].toUpperCase() }); save(); close(); mineHome();
+      };
+    });
+    app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const m = L.splice(+b.dataset.del, 1)[0]; const k = db.deck.findIndex(x => x.id === m.id); if (k >= 0) db.deck.splice(k, 1); save(); mineHome() });
+    const pl = $("#mplay"); if (pl) pl.onclick = () => wordsHome({ mine: true, title: "Kendi kelimelerim" });
+  }
+
   /* ---- Konular ---- */
   const TART = ["aile", "vucut", "yemek", "ev", "giyim", "okul", "is", "ulasim", "doga", "hayvan", "alisveris", "teknoloji", "spor", "duygu", "toplum", "zaman", "bilim", "sanat", "eylemler", "sifat"];
   const TGRP = [["Günlük hayat", [0, 1, 2, 3, 4, 10, 15]], ["Okul, iş ve dünya", [5, 6, 7, 11, 14, 16]], ["Doğa ve eğlence", [8, 9, 12, 17, 13]], ["Dil", [18, 19]]];
@@ -248,15 +293,16 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     if (!ACC) return gateView(); stop(); Amb.unmount();
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
-    app.innerHTML = `<div class="in tpg np"><h1 class="nph">Konuları keşfet</h1><p class="npsub">Bir konu seç, o konunun kelimeleri aksın</p>
-<div class="agrid two">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime · tekrar", "kart")}</div>
+    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">Bir konu seç, o konunun kelimeleri aksın</p>
+<div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime", "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
 ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i])).join("")}</div>`).join("")}
-<h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LVS.map(l => atile(`data-l="${l}"`, l, LVD[l], "lv")).join("")}</div></div>${nav("t")}`;
-    bindNav();
+<h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LGN.map((n, i) => atile(`data-l="G${i}"`, n, ["Temel kelimeler", "Günlük konuşma", "Akademik ve ileri"][i], ["bas", "orta", "ileri"][i])).join("")}</div></div>${nav("t")}`;
+    bindNav(); $("#tsr").onclick = searchView;
     app.querySelector(".tpg").onclick = e => {
       const b = e.target.closest("[data-t],[data-l]"); if (!b) return;
       if (b.dataset.l) return wordsHome({ lv: b.dataset.l, title: "" });
       const k = b.dataset.t;
+      if (k === "mine") return mineHome();
       if (k === "known") { if (!kn) return toastMsg("Kartlarda “Biliyorum” de, burada görünsün"); wordsHome({ known: true }) }
       else if (k === "deck") review(true);
       else { const t = THEMES[+k]; wordsHome({ topic: t[2] || null, cat: t[3] || null, title: t[0] }) }
@@ -304,10 +350,10 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   }
   function ptEnd() {
     const h = PT.hist.slice(5), mean = h.reduce((a, b) => a + b, 0) / h.length; let L = Math.floor(mean + .15); if (PT.ok < 3) L = 0; L = Math.max(0, Math.min(5, L));
-    const lv = LVS[L]; app.innerHTML = `<div class="in ptp" style="padding-top:60px;text-align:center"><p class="note">Tahmini seviyen</p><div class="wdh" style="font-size:84px;color:var(--acc);margin:6px 0">${lv}</div>
-<p class="note" style="max-width:300px;margin:0 auto 6px">${PTN} sorudan ${PT.ok} tanesini bildin. Kelimeler bu seviyeden başlayacak. İstediğin zaman üstteki seviye butonundan değiştirebilir ya da testi yeniden yapabilirsin.</p>
+    const lv = LVS[L]; app.innerHTML = `<div class="in ptp" style="padding-top:60px;text-align:center"><p class="note">Tahmini seviyen</p><div class="wdh" style="font-size:52px;color:var(--acc);margin:10px 0">${lgn(lv)}</div>
+<p class="note" style="max-width:300px;margin:0 auto 6px">${PTN} sorudan ${PT.ok} tanesini bildin. Kelimeler bu seviyeden başlayacak. Testi istediğin zaman Profil bölümünden yeniden yapabilirsin.</p>
 <button class="btn cta" id="ptg" style="margin-top:20px">Kelimelere başla</button></div>`;
-    $("#ptg").onclick = () => { try { LVS.slice(0, L + 1).forEach(l => { db.unlocked[l] = db.unlocked[l] || Date.now() }); db.settings.lv = lv } catch (e) { } wv().placed = lv; WV.lv = lv; WV.all = false; save(); wordsHome() };
+    $("#ptg").onclick = () => { try { LVS.slice(0, L + 1).forEach(l => { db.unlocked[l] = db.unlocked[l] || Date.now() }); db.settings.lv = lv } catch (e) { } wv().placed = lv; WV.lv = lgKey(lv); WV.all = false; save(); wordsHome() };
   }
 
   /* ---- Arama ---- */
@@ -344,10 +390,13 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
 
   /* ---- Profil: kelime ilerlemesi ---- */
   window.wvProfile = () => {
-    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, st = wvStreak(), wk = weekDays(), today = istDate(), DN = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
-    const days = wk.map((d, i) => { const on = dAct(d), cur = d === today; return `<div class="wkd${on ? " on" : ""}${cur ? " cur" : ""}"><span>${DN[i]}</span><i>${on ? '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</i></div>` }).join("");
+    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, st = wvStreak(), today = istDate(), DN = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"];
+    const dadd = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) };
+    let first = today; if (st > 0) { let d = dAct(today) ? today : dprev(today); first = dadd(d, -(st - 1)); first = dadd(first, 7 * Math.floor((st - 1) / 7)) }
+    const wk = Array.from({ length: 7 }, (_, i) => dadd(first, i));
+    const days = wk.map((d, i) => { const on = dAct(d), cur = d === today; return `<div class="wkd${on ? " on" : ""}${cur ? " cur" : ""}"><span>${DN[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</i></div>` }).join("");
     const tile = (k, a, n, s, big) => `<button class="at" data-pt="${k}"><div class="ata">${art(a)}</div><b>${n}</b><small>${s}</small></button>`;
-    const pl = typeof W.placed === "string" && W.placed.length === 2 ? W.placed : null;
+    const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
     return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${art("seri")}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Gün sayılması için 5 kelime gör veya bir yolculuk bölümü bitir</p></div>
     <div class="agrid two">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
     <button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
@@ -374,8 +423,11 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     a.sort((x, y) => x[8] - y[8] || hsh(x[0]) - hsh(y[0])); const out = []; for (let i = 0; i + CHW <= a.length; i += CHW) out.push(a.slice(i, i + CHW)); return (jCache[lv] = out);
   }
   const jBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return Math.max(0, LVS.indexOf(l)) };
-  const jOpen = (li, n) => { const D = jd().done; return n === 0 ? li <= jBase() + 1 : !!D[LVS[li] + "-" + (n - 1)] };
-  const jSt = (lv, n) => jd().steps[lv + "-" + n] || 0;
+  const jOpen = (g, n, chs) => { const D = jd().done; return n === 0 ? g <= lgi(LVS[jBase()]) : !!D[chs.keys[n - 1]] };
+  const jSt = key => jd().steps[key] || 0;
+  const jGate = (chs, n) => { if (n === 0 || typeof NATIVE === "undefined" || !NATIVE || (typeof AD !== "undefined" && AD.off)) return false; const M = jd(); M.dd = M.dd || {}; M.ad = M.ad || {}; const k = chs.keys[n]; if (M.ad[k] || (M.steps[k] || 0) > 0 || M.done[k]) return false; return M.dd[chs.keys[n - 1]] === istDate() };
+  async function jChaptersG(g) { const a = await jChapters(LVS[2 * g]), b = await jChapters(LVS[2 * g + 1]), out = a.concat(b); out.keys = a.map((_, i) => LVS[2 * g] + "-" + i).concat(b.map((_, i) => LVS[2 * g + 1] + "-" + i)); return out }
+  const LGDESC = ["Temel kelimeler, günlük hayat", "Akıcılığa giden yol", "İnce anlamlar, güçlü ifadeler"];
 
   /* izometrik çizim yardımcıları */
   const PTS = [[180, 96], [118, 196], [226, 296], [130, 396], [214, 496]];
@@ -386,8 +438,8 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     let win = ""; for (let i = 1; i < 4; i++) { const t = i / 4; win += `<line x1="${(x + u[0] * .12).toFixed(1)}" y1="${(y + u[1] * .12 - h * t).toFixed(1)}" x2="${(x + u[0] * .88).toFixed(1)}" y2="${(y + u[1] * .88 - h * t).toFixed(1)}" stroke="rgba(255,255,255,.07)" stroke-width="2"/>` }
     return `<g><polygon points="${P(0, 0)} ${P(...L)} ${P(...L, 1)} ${P(0, 0, 1)}" fill="${c[1]}"/><polygon points="${P(0, 0)} ${P(...R)} ${P(...R, 1)} ${P(0, 0, 1)}" fill="${c[2]}"/>${win}<polygon points="${P(0, 0, 1)} ${P(...R, 1)} ${P(...B, 1)} ${P(...L, 1)}" fill="${c[0]}"/></g>`;
   }
-  function pathSvg(lv, n, avatar) {
-    const S = jSt(lv, n), W = 124, Hh = 72, T = 20; let g = "";
+  function pathSvg(key, n, avatar) {
+    const S = jSt(key), W = 124, Hh = 72, T = 20; let g = "";
     const decor = cuboid(18, 250, 44, 40, 78, ["#5a4d3e", "#3a3128", "#2c251e"]) + cuboid(356, 190, 50, 44, 110, ["#5f5b45", "#3b3a2b", "#2b2a1f"]) + cuboid(352, 400, 40, 40, 58, ["#5a4a44", "#3a2e2a", "#2b221f"]) + cuboid(22, 470, 42, 38, 46, ["#4d5a58", "#2f3a38", "#222b2a"]);
     for (let i = 0; i < PTS.length - 1; i++) g += `<line x1="${PTS[i][0]}" y1="${PTS[i][1] + 6}" x2="${PTS[i + 1][0]}" y2="${PTS[i + 1][1] + 6}" stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`;
     STEPS.forEach((st, i) => {
@@ -396,7 +448,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
       const gl = state === "done" ? "✓" : state === "lock" ? "" : st.g, gc = state === "done" ? "#2a1a07" : state === "cur" ? "#f3ede5" : "rgba(255,255,255,.35)";
       g += `<g class="jt" data-s="${i}" data-st="${state}"><polygon points="${cx - W / 2},${cy} ${cx},${cy + Hh / 2} ${cx + W / 2},${cy} ${cx + W / 2},${cy + T} ${cx},${cy + Hh / 2 + T} ${cx - W / 2},${cy + T}" fill="${side}" stroke="${side}" stroke-width="16" stroke-linejoin="round"/>
 <polygon points="${diaPts(cx, cy, W, Hh)}" fill="${top}" stroke="${top}" stroke-width="16" stroke-linejoin="round"/><polygon points="${diaPts(cx, cy, W - 34, Hh - 19)}" fill="${hi}" stroke="${hi}" stroke-width="6" stroke-linejoin="round"/>
-${state === "cur" ? `<ellipse class="jring" cx="${cx}" cy="${cy + 4}" rx="${W / 2 + 22}" ry="${Hh / 2 + 16}" fill="none" stroke="#d49a4e" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/>` : ""}
+${state === "cur" ? `<polygon class="jring" points="${diaPts(cx, cy + 3, W + 30, Hh + 16)}" fill="rgba(212,154,78,.13)" stroke="#d49a4e" stroke-width="3" stroke-linejoin="round"/>` : ""}
 ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><rect x="-8" y="-3" width="16" height="12" rx="3" fill="#fff"/><path d="M-5 -3v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.4"/></g>` : (state === "done" ? `<path transform="translate(${cx},${cy + 2}) matrix(.866,-.5,.866,.5,0,0)" d="M-13 0l9 10 18-20" fill="none" stroke="${gc}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : `<text transform="translate(${cx},${cy + 7}) matrix(.866,-.5,.866,.5,0,0)" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="700" font-size="${st.g.length > 1 ? 26 : 30}" fill="${gc}">${gl}</text>`)}</g>`;
       if (state === "cur") {
         const lab = i === 0 && n === 0 && S === 0 ? "BAŞLA" : "DEVAM";
@@ -410,31 +462,37 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   let JF = null;
   async function journeyHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount(); J = null;
-    const base = jBase(); if (JL == null) JL = base; const lv = LVS[JL];
+    const base = jBase(); if (JL == null) JL = lgi(LVS[base]); const g = JL;
     app.innerHTML = `<div class="jv"><p class="note" style="text-align:center;padding-top:40vh">Yükleniyor…</p></div>${nav("j")}`; bindNav();
-    let chs; try { chs = await jChapters(lv) } catch (e) { const v = app.querySelector(".jv"); if (v) v.innerHTML = '<p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p>'; return }
+    let chs; try { chs = await jChaptersG(g) } catch (e) { const v = app.querySelector(".jv"); if (v) v.innerHTML = '<p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p>'; return }
     if (!app.querySelector(".jv")) return;
-    const D = jd().done; let cur = JCm[lv]; if (cur == null) { cur = chs.findIndex((_, n) => jOpen(JL, n) && !D[lv + "-" + n]); if (cur < 0) cur = chs.length - 1 }
-    cur = Math.max(0, Math.min(chs.length - 1, cur)); JCm[lv] = cur;
-    const open = jOpen(JL, cur), S = jSt(lv, cur), foc = JF != null && JF.lv === lv && JF.n === cur ? JF.k : Math.min(S, 4);
-    const doneN = chs.filter((_, n) => D[lv + "-" + n]).length, ws = chs[cur], st = STEPS[foc], stState = !open ? "lock" : S > foc ? "done" : S === foc ? "cur" : "lock";
+    const D = jd().done; let cur = JCm[g]; if (cur == null) { cur = chs.findIndex((_, n) => jOpen(g, n, chs) && !D[chs.keys[n]]); if (cur < 0) cur = chs.length - 1 }
+    cur = Math.max(0, Math.min(chs.length - 1, cur)); JCm[g] = cur;
+    const open = jOpen(g, cur, chs), gate = open && jGate(chs, cur), S = jSt(chs.keys[cur]), foc = JF != null && JF.g === g && JF.n === cur ? JF.k : Math.min(S, 4);
+    const doneN = chs.filter((_, n) => D[chs.keys[n]]).length, ws = chs[cur], st = STEPS[foc], stState = !open ? "lock" : S > foc ? "done" : S === foc ? "cur" : "lock";
     const sample = ws.slice(0, 3).map(r => r[1]).join(" · ");
-    app.querySelector(".jv").innerHTML = `<div class="jtop"><button class="glassb" id="jlvb"><span>${lv}</span>${ic("chev", 16)}</button><span class="jprog">${doneN} / ${chs.length} bölüm</span></div>
-<div class="jhead"><button class="jar" id="jpv" ${cur === 0 ? "disabled" : ""} aria-label="Önceki bölüm">${ic("back", 20)}</button><div><div class="jeb">BÖLÜM ${cur + 1}</div><h1 class="jh1">${esc(LVN[lv])}</h1><div class="jsam">${esc(sample)} …</div></div><button class="jar" id="jnx" ${cur >= chs.length - 1 || !D[lv + "-" + cur] ? "disabled" : ""} aria-label="Sonraki bölüm" style="transform:scaleX(-1)">${ic("back", 20)}</button></div>
-<div class="jmap">${pathSvg(lv, cur, ACC.avatar || "🙂")}</div>
-<div class="jcard"><div><div class="jeb">BÖLÜM ${cur + 1} · OYUN ${foc + 1}</div><div class="jct">${st.n}</div><div class="jcd">${!open ? "Önceki bölümü bitirince açılır" : stState === "lock" ? "Önce önceki oyunu bitir" : st.d}</div></div><button class="jplay" id="jgo" ${stState === "lock" ? "disabled" : ""}>${stState === "done" ? "Tekrar" : "Oyna"}</button></div>`;
+    app.querySelector(".jv").innerHTML = `<div class="jtop"><button class="glassb" id="jlvb"><span>${LGN[g]}</span>${ic("chev", 16)}</button><span class="jprog">${doneN} / ${chs.length} bölüm</span></div>
+<div class="jhead"><button class="jar" id="jpv" ${cur === 0 ? "disabled" : ""} aria-label="Önceki bölüm">${ic("back", 20)}</button><div><div class="jeb">BÖLÜM ${cur + 1}</div><h1 class="jh1">${esc(LGDESC[g])}</h1><div class="jsam">${esc(sample)} …</div></div><button class="jar" id="jnx" ${cur >= chs.length - 1 || !D[chs.keys[cur]] ? "disabled" : ""} aria-label="Sonraki bölüm" style="transform:scaleX(-1)">${ic("back", 20)}</button></div>
+<div class="jmap">${pathSvg(chs.keys[cur], cur, ACC.avatar || "🙂")}</div>
+<div class="jcard"><div><div class="jeb">BÖLÜM ${cur + 1} · OYUN ${foc + 1}</div><div class="jct">${st.n}</div><div class="jcd">${!open ? "Önceki bölümü bitirince açılır" : gate ? "Yeni bölüm için kısa bir reklam izle ya da yarın devam et" : stState === "lock" ? "Önce önceki oyunu bitir" : st.d}</div></div><button class="jplay" id="jgo" ${stState === "lock" ? "disabled" : ""}>${gate ? "Aç" : stState === "done" ? "Tekrar" : "Oyna"}</button></div>`;
     $("#jlvb").onclick = () => jChSheet(chs);
-    $("#jpv").onclick = () => { JCm[lv] = cur - 1; JF = null; journeyHome() }; $("#jnx").onclick = () => { JCm[lv] = cur + 1; JF = null; journeyHome() };
-    $("#jgo").onclick = () => jStep(JL, cur, foc, chs);
-    app.querySelectorAll(".jt").forEach(el => el.onclick = () => { const k = +el.dataset.s; if (el.dataset.st === "lock") { toastMsg(open ? "Önce önceki oyunu bitir" : "Önce önceki bölümü bitir"); JF = { lv, n: cur, k }; journeyHome(); return } JF = { lv, n: cur, k }; journeyHome() });
+    $("#jpv").onclick = () => { JCm[g] = cur - 1; JF = null; journeyHome() }; $("#jnx").onclick = () => { JCm[g] = cur + 1; JF = null; journeyHome() };
+    $("#jgo").onclick = () => {
+      if (!gate) return jStep(g, cur, foc, chs);
+      sheet("Yeni bölüm kilitli", `<p class="note" style="margin:0 0 14px">Bugün bir bölüm bitirdin. Yeni bölüme hemen başlamak için kısa bir reklam izle, ya da yarın reklamsız devam et.</p><button class="btn cta" id="jad">Reklam izle ve aç</button><button class="btn alt" id="jlt" style="margin-top:10px">Yarın devam ederim</button>`, close => {
+        $("#jlt").onclick = close;
+        $("#jad").onclick = async () => { const b = $("#jad"); b.disabled = true; b.textContent = "Hazırlanıyor…"; let ok = false; try { ok = await adReward() } catch (e) { } if (ok) { const M = jd(); M.ad = M.ad || {}; M.ad[chs.keys[cur]] = 1; save(); close(); journeyHome() } else { b.disabled = false; b.textContent = "Reklam izle ve aç"; toastMsg("Reklam şu an yüklenemedi, biraz sonra tekrar dene") } };
+      });
+    };
+    app.querySelectorAll(".jt").forEach(el => el.onclick = () => { const k = +el.dataset.s; if (el.dataset.st === "lock") { toastMsg(open ? "Önce önceki oyunu bitir" : "Önce önceki bölümü bitir"); JF = { g, n: cur, k }; journeyHome(); return } JF = { g, n: cur, k }; journeyHome() });
     const sv = app.querySelector(".jv"); const cp = app.querySelector('.jt[data-st="cur"]'); if (cp && sv) { /* görünür alan zaten uygun */ }
   }
   async function jChSheet(chs) {
-    const base = jBase(), D = jd().done, lv = LVS[JL];
-    sheet("Seviye ve bölüm", `<div class="wchips" id="jlv" style="justify-content:center;gap:8px;margin:2px 0 14px">${LVS.map((l, i) => `<button class="wchip ${i === JL ? "a" : ""}" data-l="${i}" style="font-size:13.5px;padding:8px 14px">${l}${i > base + 1 ? " 🔒" : ""}</button>`).join("")}</div>
-<div id="jgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:46vh;overflow:auto">${chs.map((_, n) => { const dn = D[lv + "-" + n], op = jOpen(JL, n); return `<button class="ambrow" data-n="${n}" ${op ? "" : "disabled"} style="justify-content:center;margin:0;padding:11px 0;flex-direction:column;gap:2px;${dn ? "border-color:#5ba680" : ""};${op ? "" : "opacity:.4"}"><b>${n + 1}</b><span style="font-size:10px;color:${dn ? "#5ba680" : "var(--mut)"}">${dn ? "★".repeat(dn) : op ? "" : "🔒"}</span></button>` }).join("")}</div>`, close => {
-      $("#jlv").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; JL = +b.dataset.l; JF = null; close(); journeyHome() };
-      $("#jgrid").onclick = e => { const b = e.target.closest("[data-n]"); if (!b || b.disabled) return; JCm[lv] = +b.dataset.n; JF = null; close(); journeyHome() };
+    const base = lgi(LVS[jBase()]), D = jd().done, g = JL;
+    sheet("Bölümler", `<div class="wchips" id="jlv" style="justify-content:center;gap:8px;margin:2px 0 14px">${LGN.map((n, i) => `<button class="wchip ${i === g ? "a" : ""}" data-l="${i}" style="font-size:13.5px;padding:8px 14px">${n}${i > base ? " 🔒" : ""}</button>`).join("")}</div>
+<div id="jgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:46vh;overflow:auto">${chs.map((_, n) => { const dn = D[chs.keys[n]], op = jOpen(g, n, chs); return `<button class="ambrow" data-n="${n}" ${op ? "" : "disabled"} style="justify-content:center;margin:0;padding:11px 0;flex-direction:column;gap:2px;${dn ? "border-color:#5ba680" : ""};${op ? "" : "opacity:.4"}"><b>${n + 1}</b><span style="font-size:10px;color:${dn ? "#5ba680" : "var(--mut)"}">${dn ? "★".repeat(dn) : op ? "" : "🔒"}</span></button>` }).join("")}</div>`, close => {
+      $("#jlv").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; if (+b.dataset.l > base) return toastMsg("Önce seviyeni tamamla"); JL = +b.dataset.l; JF = null; close(); journeyHome() };
+      $("#jgrid").onclick = e => { const b = e.target.closest("[data-n]"); if (!b || b.disabled) return; JCm[g] = +b.dataset.n; JF = null; close(); journeyHome() };
     });
   }
 
@@ -463,7 +521,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   let J = null;
   const eng = (all, w, k) => shuf(shuf(all.filter(x => x[1] !== w[1] && x[2] === w[2]).concat(all.filter(x => x[1] !== w[1])).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 30)).slice(0, k).map(x => x[1]));
   function jStep(li, n, k, chs) {
-    stop(); Amb.unmount(); const lv = LVS[li], ws = chs[n], all = chs.flat(), type = STEPS[k].k;
+    stop(); Amb.unmount(); const lv = chs.keys[n], ws = chs[n], all = chs.flat(), type = STEPS[k].k;
     let q = [];
     if (type === "guess") q = shuf(ws.map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })));
     else if (type === "listen") q = shuf(ws.map(w => ({ t: "listen", w, o: shuf(eng(all, w, 3).concat([w[1]])) })));
@@ -536,21 +594,21 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   }
   function jEnd(win) {
     const D = J; J = null; if (!D) return;
-    if (D.pr) { const ok = Math.max(0, D.total - (D.miss || 0)); app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center"><div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(ok / D.total > .85 ? 3 : ok / D.total > .6 ? 2 : 1)}</div><div class="wdh" style="font-size:40px;margin:6px 0">${ok} / ${D.total}</div><p class="note">${D.name} tamam</p><button class="btn cta" id="jn" style="margin-top:28px">Tekrar oyna</button><button class="btn alt" id="jb" style="margin-top:10px">Pratik menüsü</button></div>`; { const W = wv(), d = istDate(); W.day[d] = (W.day[d] || 0) + D.total; save() } $("#jn").onclick = () => practice(D.kind); $("#jb").onclick = () => menu(); return } const id = D.lv + "-" + D.n, M = jd(); let st = 0, chapter = false;
+    if (D.pr) { const ok = Math.max(0, D.total - (D.miss || 0)); app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center"><div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(ok / D.total > .85 ? 3 : ok / D.total > .6 ? 2 : 1)}</div><div class="wdh" style="font-size:40px;margin:6px 0">${ok} / ${D.total}</div><p class="note">${D.name} tamam</p><button class="btn cta" id="jn" style="margin-top:28px">Tekrar oyna</button><button class="btn alt" id="jb" style="margin-top:10px">Pratik menüsü</button></div>`; { const W = wv(), d = istDate(); W.day[d] = (W.day[d] || 0) + D.total; save() } $("#jn").onclick = () => practice(D.kind); $("#jb").onclick = () => menu(); return } const id = D.chs.keys[D.n], M = jd(); let st = 0, chapter = false;
     if (win) {
       M.steps[id] = Math.max(M.steps[id] || 0, D.k + 1); M.err[id] = (M.err[id] || 0) + (D.type === "learn" ? 0 : 3 - D.hearts);
       if (D.k === STEPS.length - 1) {
-        chapter = true; const e = M.err[id]; st = e <= 2 ? 3 : e <= 6 ? 2 : 1; M.done[id] = Math.max(M.done[id] || 0, st);
+        chapter = true; const e = M.err[id]; st = e <= 2 ? 3 : e <= 6 ? 2 : 1; M.done[id] = Math.max(M.done[id] || 0, st); M.dd = M.dd || {}; M.dd[id] = istDate(); JCm[D.li] = Math.min(D.n + 1, D.chs.length - 1);
         const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW; if (was < 5 && W.day[d] >= 5) setTimeout(() => { try { streakPop() } catch (e) { } }, 700);
       }
       save();
     }
     JF = null; const stp = STEPS[D.k];
-    app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center">${win ? (chapter ? `<div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><div class="wdh" style="font-size:40px;margin:6px 0">Bölüm tamam!</div><p class="note">${D.lv} · Bölüm ${D.n + 1}</p>` : `<div style="font-size:60px;color:var(--acc)">✓</div><div class="wdh" style="font-size:38px;margin:6px 0">${stp.n} tamam</div><p class="note">${D.lv} · Bölüm ${D.n + 1} · ${D.k + 1} / ${STEPS.length}</p>`) : `<div class="wdh" style="font-size:38px;margin:30px 0 6px">Canların bitti</div><p class="note">Sorun değil, tekrar dene.</p>`}
+    app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center">${win ? (chapter ? `<div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><div class="wdh" style="font-size:40px;margin:6px 0">Bölüm tamam!</div><p class="note">${LGN[D.li]} · Bölüm ${D.n + 1}</p>` : `<div style="font-size:60px;color:var(--acc)">✓</div><div class="wdh" style="font-size:38px;margin:6px 0">${stp.n} tamam</div><p class="note">${LGN[D.li]} · Bölüm ${D.n + 1} · ${D.k + 1} / ${STEPS.length}</p>`) : `<div class="wdh" style="font-size:38px;margin:30px 0 6px">Canların bitti</div><p class="note">Sorun değil, tekrar dene.</p>`}
 ${chapter || !win ? `<div style="text-align:left;margin:18px 0">${D.ws.map(w => `<div class="lbr" style="margin-bottom:6px"><div class="ln"><b>${esc(w[1])}</b><small>${esc(short(w[3]))}</small></div></div>`).join("")}</div>` : ""}
 <button class="btn cta" id="jn" style="margin-top:24px">${win ? "Devam" : "Tekrar dene"}</button>${win ? "" : `<button class="btn alt" id="jb" style="margin-top:10px">Yola dön</button>`}</div>`;
     if (!win) $("#jb").onclick = journeyHome;
-    $("#jn").onclick = () => win ? journeyHome() : jStep(D.li, D.n, D.k, D.chs);
+    $("#jn").onclick = () => win ? journeyHome() : adBetween(() => jStep(D.li, D.n, D.k, D.chs), true);
   }
 
   // sekme dışına çıkınca ambiyansı kapat
@@ -573,5 +631,5 @@ ${chapter || !win ? `<div style="text-align:left;margin:18px 0">${D.ws.map(w => 
     } catch (e) { }
   }
   setTimeout(extendPool, 2500);
-  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window.wordsHome = wordsHome; window.placement = placement; window.mineHome = mineHome; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();

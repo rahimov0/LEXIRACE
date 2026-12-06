@@ -24,6 +24,10 @@
   const heart = (cx, cy, s, fill) => path(`M${cx} ${cy + s * .9}C${cx - s * 1.6} ${cy - s * .2} ${cx - s * .9} ${cy - s * 1.2} ${cx} ${cy - s * .35}C${cx + s * .9} ${cy - s * 1.2} ${cx + s * 1.6} ${cy - s * .2} ${cx} ${cy + s * .9}Z`, fill);
 
   const ART = {
+    bas: () => box(60, 96, 50, 42, 22, C.cream, C.sage, C.creamL).s + sph(60, 58, 9, C.amber),
+    orta: () => box(76, 86, 34, 30, 40, C.cream, C.sand, C.creamL).s + box(44, 98, 34, 30, 22, C.cream, C.sage, C.creamL).s + star(76, 36, 8, 4, 5, C.amber),
+    ileri: () => box(86, 78, 28, 26, 62, C.cream, C.coral, C.creamL).s + box(60, 90, 28, 26, 42, C.cream, C.amber, C.creamL).s + box(34, 102, 28, 26, 22, C.cream, C.sage, C.creamL).s + star(86, 20, 10, 5, 5, C.amber),
+    kendi: () => box(60, 96, 56, 44, 12, C.creamL, C.sand, C.cream).s + path("M38 78l30-26 8 9-30 26-11 3Z", C.amber) + path("M68 52l8 9", "none", C.ink, 2.6) + path("M42 88h26", "none", C.sage, 3),
     ev: () => { const b = box(60, 88, 46, 38, 32, C.cream, C.sand, C.creamL), [tb, tr, tf, tl] = b.T, ap = [(tl[0] + tr[0]) / 2, tl[1] - 26 + (tr[1] - tl[1]) / 2 - 4];
       return b.s + poly([tl, tf, ap], C.coral) + poly([tf, tr, ap], C.coralD) + poly(fq(b.R, .3, .6, 0, .62), C.amber) },
     aile: () => `${[[34, 92, 13, 26, C.sage], [60, 94, 15, 34, C.amber], [88, 92, 12, 22, C.coral]].map(([x, y, r, h, c]) => cyl(x, y, r, h, c, c) + sph(x, y - h - r * .55, r * .72, C.cream)).join("")}`,
