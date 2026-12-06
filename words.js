@@ -218,13 +218,12 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
     if (!ACC) return gateView(); stop(); Amb.unmount();
     app.innerHTML = `<div class="in ptp" style="padding-top:40px;text-align:center"><h1 style="font:600 36px/1.1 Cormorant,Georgia,serif;margin:0 0 10px">Seviyeni belirleyelim</h1>
 <p class="note" style="max-width:320px;margin:0 auto 22px">${PTN} kısa soru. İngilizce kelimenin Türkçe karşılığını seç. Bilmiyorsan tahmin etme, “Bilmiyorum” de. Sorular senin cevaplarına göre kolaylaşır ya da zorlaşır, kelimeler doğru seviyeden başlar.</p>
-<button class="btn cta" id="pts">Teste başla</button><button class="btn alt" id="ptk" style="margin-top:10px">Şimdilik atla</button></div>`;
+<button class="btn cta" id="pts">Teste başla</button></div>`;
     $("#pts").onclick = () => { Object.assign(PT, { i: 0, L: 2, hist: [], ok: 0, used: new Set() }); ptQ() };
-    $("#ptk").onclick = () => { wv().placed = "skip"; save(); wordsHome() };
   }
   async function ptQ() {
     if (PT.i >= PTN) return ptEnd();
-    const lv = LVS[PT.L]; let a; try { a = await loadLv(lv) } catch (e) { wv().placed = "skip"; return wordsHome() }
+    const lv = LVS[PT.L]; let a; try { a = await loadLv(lv) } catch (e) { app.innerHTML = `<div class="in ptp" style="padding-top:80px;text-align:center"><p class="note">Sorular yüklenemedi. İnternet bağlantını kontrol et.</p><button class="btn cta" id="ptr">Tekrar dene</button></div>`; $("#ptr").onclick = ptQ; return }
     const ok = a.filter(r => r[9] && r[8] <= 1 && !r[1].includes(" ") && !PT.used.has(r[1]) && short(r[3]).length <= 40);
     const r = ok[Math.floor(Math.random() * ok.length)] || a[0]; PT.used.add(r[1]);
     const first = x => short(x[3]).toLowerCase().split(/[ ,]/)[0], key = first(r);
@@ -237,9 +236,17 @@ ${THEMES.map((t, i) => `<button class="tt" data-t="${i}" style="--tc:${t[1]}">${
     $("#ptsp").onclick = () => spk1(r[1]);
     let done = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
       if (done) return; done = true; const i = +b.dataset.o, good = i >= 0 && opts[i].c === 1; PT.hist.push(PT.L); if (good) PT.ok++;
-      app.querySelectorAll("[data-o]").forEach(x => { const j = +x.dataset.o; if (j >= 0 && opts[j].c) x.style.borderColor = "#5ba680"; });
-      if (!good && i >= 0) b.style.borderColor = "#cf6a58";
-      PT.L = good ? Math.min(5, PT.L + 1) : Math.max(0, PT.L - 1); PT.i++; setTimeout(ptQ, good ? 450 : 900);
+      try { hap("tap") } catch (e) { }
+      app.querySelectorAll("[data-o]").forEach(x => { x.style.pointerEvents = "none"; if (x !== b) x.style.opacity = ".55" });
+      b.style.transition = "transform .12s,border-color .12s,background .12s"; b.style.transform = "scale(.97)"; b.style.borderColor = "var(--acc)"; b.style.background = "rgba(224,162,28,.14)";
+      PT.L = good ? Math.min(5, PT.L + 1) : Math.max(0, PT.L - 1); PT.i++;
+      setTimeout(() => {
+        b.style.transform = ""; app.querySelectorAll("[data-o]").forEach(x => { x.style.opacity = "" });
+        if (i >= 0) { b.style.background = good ? "rgba(91,166,128,.18)" : "rgba(207,106,88,.16)"; b.style.borderColor = good ? "#5ba680" : "#cf6a58"; }
+        if (!good) app.querySelectorAll("[data-o]").forEach(x => { const j = +x.dataset.o; if (j >= 0 && opts[j].c) { x.style.borderColor = "#5ba680"; x.style.background = "rgba(91,166,128,.12)" } });
+        try { hap(good ? "ok" : "bad") } catch (e) { }
+        setTimeout(ptQ, good ? 650 : 1500);
+      }, 380);
     });
   }
   function ptEnd() {
