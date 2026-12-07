@@ -56,7 +56,7 @@
 .wchips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.wchip{padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--grey);font:600 12.5px Inter,sans-serif;color:var(--ink)}.wchip.a{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
 .wdh{font:600 40px/1.05 Cormorant,Georgia,serif;margin:2px 0 4px;text-align:center}.dp{display:flex;justify-content:center;margin:6px 0 10px}.dm{text-align:center;font:500 16.5px/1.4 Inter,sans-serif}.dsec{margin:18px 0 6px;font:600 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}.dex{font:400 15px/1.45 Inter,sans-serif;margin:0 0 8px}.dex em{display:block;font-style:normal;color:var(--mut);font-size:13.5px}
 .dsp{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--grey);color:var(--acc);cursor:pointer}
-.jv{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 250px;background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%);-webkit-overflow-scrolling:touch}
+.jv{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + var(--ad-top,0px));overflow-y:auto;overflow-x:hidden;padding:10px 0 250px;background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%);-webkit-overflow-scrolling:touch}
 .jtop{display:flex;justify-content:space-between;align-items:center;padding:0 16px}.jprog{font:600 12.5px Inter,sans-serif;color:var(--mut)}
 .jhead{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 10px 0;text-align:center}.jhead>div{flex:1;min-width:0}
 .jar{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;display:flex;align-items:center;justify-content:center}.jar:disabled{opacity:.25}
@@ -110,7 +110,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .in>.x.bk{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);z-index:2}
 .pwban{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:14px 0 4px;padding:18px 18px;border-radius:22px;border:1px solid #2a1c0c;background:linear-gradient(150deg,#e2a85a,#c98a3e);color:#1d1308;text-align:left;box-shadow:0 5px 0 #7a5121}
 .pwban b{display:block;font:600 21px/1.15 Cormorant,Georgia,serif}.pwban span{display:block;font:500 13px/1.35 Inter;margin-top:5px;opacity:.85}.pwban i{flex:none;opacity:.85;font-style:normal}
-.pwv{position:fixed;inset:0;z-index:9999;background:#16120d;display:flex;flex-direction:column;padding:max(env(safe-area-inset-top),18px) 22px max(env(safe-area-inset-bottom),18px);overflow:auto}
+.pwv{position:fixed;inset:0;z-index:9999;background:#16120d;display:flex;flex-direction:column;padding:calc(max(env(safe-area-inset-top),18px) + var(--ad-top,0px)) 22px max(env(safe-area-inset-bottom),18px);overflow:auto}
 .pwx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:16px;flex:none}
 .pwv h1{font:600 34px/1.1 Cormorant,Georgia,serif;text-align:center;margin:26px 0 6px;color:var(--ink)}.pws{text-align:center;color:var(--mut);font:400 16px Inter;margin:0 0 30px}
 .pwt{display:flex;flex-direction:column;gap:0;padding:0 4px}.pws1{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:26px}
@@ -121,8 +121,11 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .pwl{display:flex;justify-content:center;gap:4px;margin-top:14px}.pwl button{border:0;background:var(--card);color:var(--mut);font:500 11.5px Inter;padding:9px 9px;border-radius:999px;white-space:nowrap}
 .wlk{position:relative;height:100dvh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .wlb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:blur(16px);opacity:.7;text-align:center;padding:0 24px}
-.wlo{position:relative;z-index:2;max-width:320px;text-align:center;padding:28px 24px;border-radius:28px;background:rgba(20,16,12,.55);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;flex-direction:column;gap:12px}
-.wlo i{color:#f0b866;font-style:normal;display:block}.wlo h2{font:600 26px Cormorant,Georgia,serif;margin:0;color:var(--ink)}.wlo p{margin:0;font:400 14px/1.45 Inter;color:var(--mut)}
+.wlo{position:relative;z-index:2;width:min(340px,calc(100% - 44px));text-align:center;padding:30px 24px 22px;border-radius:30px;background:linear-gradient(170deg,rgba(226,168,90,.16),rgba(20,16,12,.62) 55%);border:1px solid rgba(226,168,90,.28);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.wlc{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#1b1206;background:linear-gradient(160deg,#f0b866,#d49a4e);box-shadow:0 0 0 8px rgba(240,184,102,.14),0 8px 24px rgba(212,154,78,.4);font-style:normal;margin-bottom:4px}
+.wlo h2{font:600 28px Cormorant,Georgia,serif;margin:0;color:#f8f1e4}.wln{margin:0;font:400 14px/1.4 Inter;color:rgba(248,241,228,.75)}.wln b{color:#f0b866;font-weight:600}
+.wlu{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:9px;text-align:left;width:100%}.wlu li{display:flex;align-items:center;gap:10px;font:500 14px Inter;color:#f3ede5}.wlu li svg{flex:none;color:#f0b866;background:rgba(240,184,102,.14);border-radius:50%;padding:3px;width:22px;height:22px}
+.wlo .cta{width:100%}.wlo small{font:400 11.5px/1.45 Inter;color:rgba(248,241,228,.55)}.wlbk{background:none;border:0;color:rgba(248,241,228,.8);font:500 14px Inter;padding:8px 12px}
 .at.plk{position:relative}.at .lkb{position:absolute;right:12px;top:12px;color:var(--mut);opacity:.9;font-style:normal}
 .pmw{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin-bottom:6px}
 .pmc{padding:16px 18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(226,168,90,.14),rgba(255,255,255,.02)),var(--card)}
@@ -172,7 +175,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
       const T = WV.topic ? await loadTopics() : {}, ids = new Set(T[WV.topic] || []), cats = new Set(WV.cat || []);
       const all = await Promise.all(LVS.map(l => loadLv(l).catch(() => [])));
       all.forEach(a => a.forEach(r => { if (!K[r[0]] && (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1)))) rows.push(r) }));
-      if (NATIVE && !isPrem()) { const st = []; all.forEach(a => a.forEach(r => { if (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1))) st.push(r) })); st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); { const sn = new Set(); for (let i = st.length - 1; i >= 0; i--) { const k = st[i][1].toLowerCase(); if (sn.has(k)) st.splice(i, 1); else sn.add(k) } st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0) } WV.lockNext = st[3] || null; return st.slice(0, 3) }
+      if (NATIVE && !isPrem()) { const st = []; all.forEach(a => a.forEach(r => { if (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1))) st.push(r) })); st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); { const sn = new Set(); for (let i = st.length - 1; i >= 0; i--) { const k = st[i][1].toLowerCase(); if (sn.has(k)) st.splice(i, 1); else sn.add(k) } st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0) } WV.lockNext = st[3] || null; WV.lockTotal = st.length; return st.slice(0, 3) }
       WV.lockNext = null;
       const lo = rows.filter(r => r[9] || r[8] <= 1), hi = rows.filter(r => !(r[9] || r[8] <= 1)); return shuf(lo).concat(shuf(hi));
     }
@@ -229,9 +232,9 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
   }
   function more(feed, k) {
     let h = ""; const s = WV.n; for (let i = s; i < Math.min(WV.pool.length, s + k); i++)h += cardHtml(WV.pool[i], i);
-    if (WV.lock && !WV.lockDone && s + k >= WV.pool.length) { WV.lockDone = true; const nx = WV.lockNext; h += `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i>${ic("crown", 34)}</i><h2>Devamı Premium'da</h2><p>Bu konunun tüm kelimeleri, reklamsız oyunlar ve sınırsız Yolculuk için Premium'a geç.</p><button class="btn" id="wlgo">3 gün ücretsiz dene</button><button class="btn alt" id="wlbk">Konulara dön</button></div></section>` }
+    if (WV.lock && !WV.lockDone && s + k >= WV.pool.length) { WV.lockDone = true; const nx = WV.lockNext; h += `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i class="wlc">${ic("crown", 30)}</i><h2>Devamı Premium'da</h2><p class="wln"><b>${WV.lockTotal || ""}</b> kelimelik bu konunun ilk 3 kelimesini gördün.</p><ul class="wlu"><li>${ic("check", 16)}Tüm konular, sınırsız kelime akışı</li><li>${ic("check", 16)}Reklamsız oyun ve Yolculuk</li><li>${ic("check", 16)}Oyunlarda günlük hak sınırı yok</li></ul><button class="btn cta" id="wlgo">3 gün ücretsiz dene</button><small id="wlpr">Deneme sonrası aylık otomatik yenilenir. İstediğin zaman iptal et.</small><button class="wlbk" id="wlbk">Konulara dön</button></div></section>` }
     if (!h) return; feed.insertAdjacentHTML("beforeend", h); WV.n = Math.min(WV.pool.length, s + k);
-    { const g = $("#wlgo"); if (g) g.onclick = () => noadsSheet(); const b = $("#wlbk"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; topicsHome() } }
+    { const g = $("#wlgo"); if (g) g.onclick = () => noadsSheet(); const b = $("#wlbk"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; topicsHome() }; const pr = $("#wlpr"); if (pr && !pr._p) { pr._p = 1; try { iap("getProducts", { productIdentifiers: [IAPID], productType: "subs" }).then(r => { const p = r && r.products && r.products[0]; if (p && p.priceString) pr.textContent = "Deneme sonrası " + p.priceString + " / ay, otomatik yenilenir. İstediğin zaman iptal et." }).catch(() => { }) } catch (e) { } } }
     if (WV.io) feed.querySelectorAll(".wc").forEach(c => { if (!c._o) { c._o = 1; WV.io.observe(c) } });
   }
   function act(a, r, b, sec) {
