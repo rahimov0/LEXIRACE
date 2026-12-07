@@ -574,7 +574,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     let body = "";
     if (q.t === "guess") body = meaning + opts();
     else if (q.t === "gap") body = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:600 23px/1.35 Cormorant,Georgia,serif">${esc(q.s)}<div class="note" style="margin-top:10px;font:500 13px Inter">${esc(short(w[3]))}</div></div>` + opts();
-    else if (q.t === "syn" || q.t === "ant") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div><div class="note" style="margin-top:6px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div></div>` + opts();
+    else if (q.t === "syn" || q.t === "ant") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div>${w[6] ? `<div class="note" style="margin-top:8px;color:var(--acc)">${esc(w[6])}</div>` : ""}<div class="note" style="margin-top:4px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div><button class="rsp" id="qsp" style="margin:12px auto 0" aria-label="Dinle">${ic("spk", 20)}</button></div>` + opts();
     else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + opts();
     else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => i === 0 || !/[a-z]/i.test(c) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
     app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
@@ -586,7 +586,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       if (ok) D.i++; else { D.miss = (D.miss || 0) + 1; (D.missed = D.missed || []).push(w); if (!D.pr) { D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null, a: q.a, s: q.s }); D.total++ } D.i++ }
       if (q.o) app.querySelectorAll("[data-o]").forEach(b => { const o = q.o[+b.dataset.o]; b.outerHTML = rvRow(o, o === ans ? "ok" : o === pick ? "bad" : "") });
       else fb.insertAdjacentHTML("beforebegin", rvRow(ans, ok ? "ok" : "bad"));
-      const srcRow = q.t === "syn" || q.t === "ant" ? `<div class="note" style="margin:10px 0 4px">Soru kelimesi</div>${rvRow(w[1], "")}` : "";
+      const srcRow = "";
       fb.innerHTML = `${srcRow}<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${ok ? "" : `<button class="btn alt" id="jadd">+ Kartlara ekle</button>`}<button class="btn cta" id="jnx2">${D.i >= D.q.length ? "Bitir" : "Devam"}</button></div>`;
       app.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => spk1(b.dataset.sp));
       const ad = $("#jadd"); if (ad) ad.onclick = () => { addCard(w[1], w[3], w[14], w[0]); ad.textContent = "✓ Eklendi"; ad.disabled = true };
@@ -607,6 +607,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       $("#jsl").onclick = e => { const b = e.target.closest("[data-s]"); if (!b || fin) return; const k = slots.indexOf(b); if (fill[k] == null) return; bank[fill[k]].used = false; fill[k] = null; draw() };
       draw();
     } else {
+      { const qs = $("#qsp"); if (qs) qs.onclick = () => spk1(w[1]) }
       if (q.t === "listen") { const sp = () => spk1(w[1]); $("#jsp").onclick = sp; setTimeout(sp, 350) }
       let fin = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
         if (fin) return; fin = true; const ok = q.o[+b.dataset.o] === ans; b.style.borderColor = ok ? "#5ba680" : "#cf6a58";

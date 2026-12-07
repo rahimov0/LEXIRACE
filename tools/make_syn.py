@@ -18,19 +18,57 @@ KEEP={'everyday':['daily'],'flower':['blossom'],'guess':['suppose'],'imagine':['
 # 'alone' (sıfat) için solitary
 KEEP['alone']=['solitary']
 BAD=set("""bear bull break dry end fair foul fine coarse full ground figure keep let prevent miss new worn middle still sparkling set sink source lead deficit location studio bounce preparation resolution recall issue geographic magnetic numerical verbal organic functional lyric dramatic parental filial nuclear conventional concentration distribution gain reduce claim forfeit advance back ahead following leading free bound host parasite run idle work green ripe dislodge lodge differ equal antonym synonym pro con net gross head foot tail attend hit yield depart stay move succumb survive wax wane align skew predicative attributive prescriptive descriptive elitist egalitarian climactic anticlimactic mystify demystify dehumanize humanize unworldly worldly uncharacteristic characteristic untangled tangled dominant recessive ample meager cash credit debit deposit withdraw flat complain cheer divide negative neutral nephew niece""".split())
+import os
+WN=os.environ.get("WNDIR","/tmp/wn/node_modules/wordnet-db/dict")
+PT={"noun":"n","verb":"v","adj":"a","adv":"r"}
+def load_wn():
+    syn={};sen=collections.defaultdict(list);ant=collections.defaultdict(list)
+    for f,c in (("noun","n"),("verb","v"),("adj","a"),("adv","r")):
+        for ln in open(f"{WN}/data.{f}",encoding="utf-8"):
+            if ln.startswith("  "):continue
+            p=ln.split("|")[0].split();off=p[0];n=int(p[3],16);ws=[p[4+2*i].lower() for i in range(n)]
+            syn[(off,c if c!="a" else "a")]=ws
+            q=4+2*n;pc=int(p[q]);q+=1
+            for i in range(pc):
+                sym,toff,tpos,st=p[q:q+4];q+=4
+                if sym=="!" and st!="0000":
+                    ant[(off,c)].append((int(st[:2],16)-1,toff,"a" if tpos in "as" else tpos,int(st[2:],16)-1))
+        for ln in open(f"{WN}/index.{f}",encoding="utf-8"):
+            if ln.startswith("  "):continue
+            p=ln.split();lem=p[0];pc=int(p[3]);offs=p[6+pc:]
+            sen[(lem,c)]=offs
+    return syn,sen,ant
+SYN,SEN,ANT=load_wn()
+PM={"noun":"n","verb":"v","adj":"a","adv":"r"}
+def wpos(pos):
+    return PM.get(pos) or {"n":"n","v":"v","adj":"a","adv":"r"}.get(pos)
+def rank(w,c,off):
+    l=SEN.get((w,c),[]);
+    try:return l.index(off)
+    except ValueError:return 99
 def pairs(idx):
     out={}
     for (w,pos),lst in by.items():
-        x=lst[0]
-        if not isinstance(x[idx],list): continue
-        for s in x[idx]:
-            s=s.lower()
-            if not s.isalpha() or s==w or len(s)>14 or ' ' in w: continue
-            o=by.get((s,pos))
-            if not o: continue
-            y=o[0]
-            if isinstance(y[idx],list) and w in [t.lower() for t in y[idx]] and (idx==11 or toks(x[3])&toks(y[3])):
-                out.setdefault((w,pos),[]).append(s)
+        if ' ' in w or not w.isalpha():continue
+        c=wpos(pos)
+        if not c:continue
+        offs=SEN.get((w,c),[])
+        for i,off in enumerate(offs[:1]):
+            if idx==10:
+                for cand in SYN.get((off,c),[]):
+                    if cand==w or not cand.isalpha() or len(cand)>14:continue
+                    if rank(cand,c,off)>1 or (cand,pos) not in by:continue
+                    if not toks(lst[0][3])&toks(by[(cand,pos)][0][3]):continue
+                    out.setdefault((w,pos),[])
+                    if cand not in out[(w,pos)]:out[(w,pos)].append(cand)
+            elif i==0:
+                ws=SYN.get((off,c),[])
+                for (si,toff,tp,ti) in ANT.get((off,c),[]):
+                    tw=SYN.get((toff,tp),[]);
+                    if ti<len(tw) and ws[si]==w:
+                        cand=tw[ti]
+                        if cand.isalpha() and (cand,pos) in by and rank(cand,c,toff)<=1:
+                            out.setdefault((w,pos),[]).append(cand)
     return out
 def build(idx,fn,flt):
     res={}
@@ -38,8 +76,8 @@ def build(idx,fn,flt):
         ss=flt(w,ss)
         if not ss: continue
         arr=[]
-        for s in ss:
-            y=by[(s,pos)][0]; arr.append([s,sense(y[3])])
+        for s_ in ss:
+            y=by[(s_,pos)][0]; arr.append([s_,sense(y[3])])
         res[f"{w}|{pos}"]=arr
     json.dump(res,open(fn,'w'),ensure_ascii=False,separators=(',',':'));print(fn,len(res))
 def fsyn(w,ss):
