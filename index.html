@@ -26,6 +26,7 @@
 @keyframes bndsw{0%,30%{background-position:140% 0}65%,100%{background-position:-60% 0}}
 @keyframes bndl{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
 @keyframes bndf{0%,100%{opacity:.5;transform:scale(.96)}8%{opacity:.8;transform:scale(1.03)}15%{opacity:.55}27%{opacity:.85;transform:scale(1.05)}38%{opacity:.6;transform:scale(.98)}52%{opacity:.78;transform:scale(1.02)}63%{opacity:.5}78%{opacity:.82;transform:scale(1.04)}90%{opacity:.58}}
+.bnd.hold *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.bndg,.bndu,.bndw,.lguar i{animation:none}.bndd{animation:none;-webkit-mask-image:none;mask-image:none}.bnds,.bndt{animation:none}}
 </style>
 <style>
@@ -292,9 +293,6 @@ html.native input,html.native textarea{-webkit-user-select:text;user-select:text
 html.native ::-webkit-scrollbar{display:none;width:0;height:0}
 html.native{scrollbar-width:none}
 html,body,button,a,input,select,label,.card{touch-action:manipulation}
-.nudge{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:16px;padding:12px 14px;margin:0 0 12px}
-.nudge .mi{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc);flex:none}.nudge .sx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nudge .sx b{font-size:14.5px}.nudge .sx .note{font-size:12.5px;line-height:1.35}
-.nudge .btn.gb{width:auto;flex:none;padding:9px 14px;min-height:0}
 .cbtns{display:flex;gap:8px;margin:10px 0 0}.cbtns .btn{flex:1;min-width:0;padding:11px 8px;font-size:14px}
 .ckl{display:flex!important;gap:10px;align-items:flex-start;text-align:left;margin-top:6px}.ckl input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--acc)}
 </style></head>
@@ -525,14 +523,13 @@ function menu(){if(!ACC)return gateView();stop();if(DU)duelDrop();else duelResum
  const dn=!!(DE&&DE.done),sk=streak(),skT=sk?`${I("flame",14)} ${sk} günlük seri`:`${I("flame",14)} Seri başlat: bugün oyna`;
  const fk={guess:"p_guess",gap:"p_gap",syn:"p_syn",ant:"p_ant",wm:"wm"},tl=(k,n,d,a)=>`<button class="at big" data-p="${k}"><span class="ata">${art(a,{burst:1})}</span><b>${n}</b><small>${d}</small>${fk[k]&&!isPrem()?`<em class="fr${freeLeft(fk[k])?"":" z"}">${freeLeft(fk[k])?freeLeft(fk[k])+" ücretsiz hak":"Reklamlı"}</em>`:""}</button>`;
  app.innerHTML=`<div class="in home np"><h1 class="nph">Pratik</h1><p class="npsub">Öğrendiklerini oyunla pekiştir</p>
- ${ACC&&FB&&!gInfo()?`<div class="nudge"><span class="mi sm">${I("lock",18)}</span><div class="sx"><b>Hesabını güvene al</b><span class="note">Şifreni ve kurtarma kodunu kaybedersen hesabın gider. Google'ı bağla.</span></div><button class="btn gb" id="gnb" type="button">Bağla</button></div>`:""}
  <div class="phero"><div class="pht"><div><div class="jeb">HARF YARIŞI</div><h2 class="phh">A–Z Oyunu</h2><p class="note" style="margin:2px 0 0">26 harf · harf başına ${s.secs||10} sn</p></div><div class="pha">${art("az",{shadow:false})}</div></div>
  <div class="pmini"><span><b>${cnt(s.lv)}</b> kelime</span><span><b>${st.n}</b> oyun</span><span><b>${st.n?st.acc+"%":"–"}</b> doğruluk</span><span><b>${st.n?st.best+"/26":"–"}</b> en iyi</span></div>
  ${SR||s.mode!=="voice"?"":`<p class="note"><b>Bu cihaz konuşma tanımayı desteklemiyor.</b> Yazılı veya Harf havuzu modunda oynayabilirsin.</p>`}
  <button class="btn cta" id="go">${I("play",18)}Başla · ${s.mode==="voice"?"Sesli":s.mode==="pool"?"Harf havuzu":s.mode==="scr"?"Sırala":"Yazılı"}</button>${isPrem()?"":`<p class="note" style="text-align:center;margin:10px 0 0">${freeLeft("az")?`Bugün ${freeLeft("az")} ücretsiz hakkın var`:"Ücretsiz hakların bitti · yeni oyun öncesi kısa reklam"}</p>`}</div>
  <h2 class="tsec">Oyunlar</h2><div class="agrid two">${tl("guess","Kelimeyi bul","Tanımdan kelimeye","guess")}${tl("gap","Boşluğu doldur","Cümleyi tamamla","gap")}${tl("syn","Eş anlamlılar","Aynı anlama gelen","syn")}${tl("ant","Zıt anlamlılar","Tam tersi olan","shuffle")}${tl("wm","Word Match","Süreye karşı eşleştir","wm")}${tl("duel","Düello","Rakibe karşı yarış","duel")}${tl("kart","Kartlar",db.deck.length?db.deck.length+" kelime · tekrar":"Kaydettiklerin","kart")}</div>
  </div>${nav("m")}`;
- bindNav();{const gb=$("#gnb");if(gb)gb.onclick=async()=>{gb.disabled=true;try{await linkGoogle();menu();infoBox("Tamam","Google hesabın bağlandı. Artık şifreni unutsan bile Google ile girebilirsin.")}catch(e){gb.disabled=false;if(!(e&&e.code==="auth/popup-closed-by-user"))infoBox("Google bağlanamadı",aerr(e))}}}
+ bindNav()
  $("#go").onclick=()=>playSheet();app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>({guess:()=>practice("guess"),gap:()=>practice("gap"),syn:()=>practice("syn"),ant:()=>practice("ant"),wm:()=>wmHome(),duel:()=>duelHome(),kart:()=>review(true)})[b.dataset.p]())}
 const hap=t=>{if(!NATIVE||db.settings.hap===false)return;try{const C=window.Capacitor;if(!C||!C.nativePromise)return;const pr=t==="ok"?C.nativePromise("Haptics","notification",{type:"SUCCESS"}):t==="bad"?C.nativePromise("Haptics","notification",{type:"ERROR"}):C.nativePromise("Haptics","impact",{style:"LIGHT"});if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}};
 const swt=(id,on)=>`<button class="sw" id="${id}" role="switch" aria-pressed="${on}"></button>`;
@@ -589,7 +586,7 @@ function review(reset){if(!ACC)return gateView();stop();const d=db.deck;if(reset
 // ---- hesaplar: Firebase Auth + Firestore. E-posta istenmez; arka planda sahte e-posta kullanılır.
 const FBCFG={apiKey:"AIzaSyBEXOEmvCQLgaHIWwginbSaGXycJ76Rqv4",authDomain:"lexirace-b9ddc.firebaseapp.com",projectId:"lexirace-b9ddc",storageBucket:"lexirace-b9ddc.firebasestorage.app",messagingSenderId:"97900336713",appId:"1:97900336713:web:06abc2ea57e5d7c268d198",databaseURL:"https://lexirace-b9ddc-default-rtdb.europe-west1.firebasedatabase.app"};
 let FB=null,ACC=null,AUTHREADY=false;
-function gateView(){stop();if(!AUTHREADY){if(!SPL0)SPL0=performance.now();app.innerHTML=`<div class="in ldgw" id="ldg">${brand(1)}<div class="bndbar"><i></i></div></div>`;return}authView()}
+function gateView(){stop();if(!AUTHREADY){app.innerHTML=`<div class="in ldgw" id="ldg">${brand(1)}<div class="bndbar"><i></i></div></div>`;if(!SPLP){const b=$(".bnd");b&&b.classList.add("hold");const im=[...app.querySelectorAll(".bnd img")].map(i=>i.decode?i.decode().catch(()=>{}):0);SPLP=Promise.race([Promise.all(im),new Promise(r=>setTimeout(r,1500))]).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))).then(()=>{SPL0=performance.now();const b=$(".bnd");b&&b.classList.remove("hold")})}return}authView()}
 function syncDb(){const p=ACC?ACC.pid:"";if(p!==CURPID0){CURPID0=p;PULLED="";LASTP="";clearTimeout(SYNCT);initDb()}}
 function initDb(){db=Object.assign({games:[],recent:{},notebook:{},deck:[],unlocked:{},daily:{}},S.load());db.unlocked=db.unlocked||{};db.daily=db.daily||{};db.settings=Object.assign({},DEF,db.settings);UL.forEach(l=>checkUnlock(l));if(!isUnlocked(db.settings.lv))db.settings.lv="A1";applyTheme()}
 const NATIVE=/^(capacitor|ionic):$/.test(location.protocol)||!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());if(NATIVE){document.documentElement.classList.add("native");{const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"}["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}))}
@@ -605,7 +602,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const dref=(F,...p)=>F.fs.doc(F.D,...p);
 async function loadAC(u){const F=await fb();let pid=null;if(u){try{const l=await F.fs.getDoc(dref(F,"links",u.uid));if(l.exists())pid=l.data().pid}catch(e){}}if(!pid){ACC=null;syncDb();return}const d=await F.fs.getDoc(dref(F,"players",pid));ACC=d.exists()?{pid,uid:u.uid,...d.data()}:null;syncDb()}
 let AIERR="";const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({message:"Bağlantı zaman aşımına uğradı"+(AIERR?" ("+AIERR+")":"")+". İnternetini kontrol edip tekrar dene."}),ms||25000))]);
-const SPL_MIN=3000;let SPL0=0;const holdSplash=()=>new Promise(r=>{const w=SPL_MIN-(performance.now()-SPL0);w>0&&$("#ldg")?setTimeout(r,w):r()});
+const SPL_MIN=3300;let SPL0=0,SPLP=null;const holdSplash=async()=>{if(SPLP)await SPLP;await new Promise(r=>{const w=SPL_MIN-(performance.now()-SPL0);w>0&&$("#ldg")?setTimeout(r,w):r()})};
 async function authInit(){setTimeout(()=>{if(!AUTHREADY){AUTHREADY=true;if($("#ldg"))authView()}},6000);
  try{const F=await fb();F.auth.onAuthStateChanged(F.A,async u=>{try{if(u)await loadAC(u);else{ACC=null;syncDb()}}catch(e){ACC=null}if(!AUTHREADY&&!GBUSY)await holdSplash();AUTHREADY=true;if(!GBUSY&&($("#ldg")||$("#acform")))ACC?wordsHome():authView();else if($("#acprof"))profile()})}catch(e){AIERR=String((e&&(e.code||e.message))||"hata").slice(0,80);await holdSplash();AUTHREADY=true;if($("#ldg"))authView()}}
 const GLE=`<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;let GBUSY=false,AMSG="";
@@ -616,8 +613,6 @@ async function nativeGoogleCred(F){try{if(!SLP)SLP=Capacitor.registerPlugin?Capa
  try{await SLP.logout({provider:"google"})}catch(_){}
  const r=await SLP.login({provider:"google",options:{scopes:["email","profile"],forcePrompt:true}}),t=r&&r.result&&r.result.idToken;if(!t)throw{message:"Google girişi tamamlanmadı."};return F.auth.GoogleAuthProvider.credential(t)}
  catch(e){const m=String((e&&(e.message||e.code))||"");if(/cancel|-5\b|dismiss/i.test(m))throw{code:"auth/popup-closed-by-user"};throw e}}
-async function linkGoogle(){const F=FB||await fb(),u=F.A.currentUser;if(!u||!ACC)throw{message:"Önce giriş yapmalısın."};if(NATIVE)await F.auth.linkWithCredential(u,await nativeGoogleCred(F));else await F.auth.linkWithPopup(u,gProv(F));try{await F.fs.setDoc(dref(F,"links",u.uid),{pid:ACC.pid})}catch(e){}}
-async function unlinkGoogle(){const F=await fb(),u=F.A.currentUser;await F.auth.unlink(u,"google.com");try{await F.fs.deleteDoc(dref(F,"links",u.uid))}catch(e){}}
 async function googleLogin(){const F=FB||await fb();GBUSY=true;try{const r=NATIVE?await F.auth.signInWithCredential(F.A,await nativeGoogleCred(F)):await F.auth.signInWithPopup(F.A,gProv(F)),u=r.user,ai=F.auth.getAdditionalUserInfo(r);
  if(ai&&ai.isNewUser){try{await F.auth.deleteUser(u)}catch(e){try{await F.auth.signOut(F.A)}catch(_){}}ACC=null;syncDb();throw{message:"Bu Google hesabı henüz bir LexiRace hesabına bağlı değil. Yeni başlıyorsan geri dönüp isminle başla; eski hesabını Ayarlar’dan bağlamış olmalısın."}}
  await loadAC(u);if(!ACC){try{await F.auth.signOut(F.A)}catch(e){}throw{message:"Bu Google hesabına bağlı bir LexiRace hesabı bulunamadı."}}}finally{GBUSY=false}}
