@@ -154,10 +154,10 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav,:root:not([data-theme="dark"]) .nav.glass{background:rgba(255,255,255,.66);border-color:rgba(0,0,0,.08);box-shadow:0 18px 40px -16px rgba(60,40,10,.35),inset 0 1px 0 rgba(255,255,255,.9)}:root:not([data-theme="dark"]) .nav button{color:rgba(40,30,20,.6)}:root:not([data-theme="dark"]) .nav .on{background:color-mix(in srgb,var(--nc,#a94f08) 14%,rgba(255,255,255,.5))}}
 :root[data-theme="light"] .nav,:root[data-theme="light"] .nav.glass{background:rgba(255,255,255,.66);border-color:rgba(0,0,0,.08);box-shadow:0 18px 40px -16px rgba(60,40,10,.35),inset 0 1px 0 rgba(255,255,255,.9)}:root[data-theme="light"] .nav button{color:rgba(40,30,20,.6)}:root[data-theme="light"] .nav .on{background:color-mix(in srgb,var(--nc,#a94f08) 14%,rgba(255,255,255,.5))}
 /* ===== v1.4: ayarlar ===== */
-.sset h2.sh{display:flex;align-items:center;gap:10px;margin:28px 2px 11px;font:600 23px/1 Cormorant,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink)}
-.sset h2.sh::after{display:none}.sset h2.sh::before{display:none}
-.sset h2.sh i{flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:var(--h);background:color-mix(in srgb,var(--h) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--h) 45%,transparent)}
-.sset h2.h1,.sset h2.h1+.card{--h:#8fb3a3}.sset h2.h2,.sset h2.h2+.card{--h:#d49a4e}.sset h2.h3,.sset h2.h3+.card{--h:#d97a63}.sset h2.h4,.sset h2.h4+.card{--h:#cdb590}
+h2.sh{display:flex;align-items:center;gap:10px;margin:28px 2px 11px;font:600 23px/1 Cormorant,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+h2.sh::after{display:none}h2.sh::before{display:none}
+h2.sh i{flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:var(--h);background:color-mix(in srgb,var(--h) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--h) 45%,transparent)}
+h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.sset h2.h3+.card{--h:#d97a63}h2.h4,.sset h2.h4+.card{--h:#cdb590}
 .sset .card{border-radius:24px;padding:6px 14px;border:1.5px solid color-mix(in srgb,var(--h,#d49a4e) 28%,rgba(255,255,255,.07));background:linear-gradient(170deg,color-mix(in srgb,var(--h,#d49a4e) 10%,rgba(255,255,255,.05)),rgba(255,255,255,.02));box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .sset .card.pcard{padding:22px 14px 18px}
 .sset .card .set,.sset .card .prow{border-bottom:1px solid color-mix(in srgb,var(--h,#d49a4e) 14%,rgba(255,255,255,.05))}
@@ -220,6 +220,28 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 
 .pwsh{position:relative;text-align:center;padding:2px 0 10px}.pwsh::before{content:"";position:absolute;left:50%;top:-10px;width:150px;height:150px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(246,201,123,.32),rgba(246,201,123,0));pointer-events:none}
 .pwcrown.sm{width:78px;height:78px;margin:0 auto}.pwsh h3{position:relative;margin:4px 0 2px;font:600 30px Cormorant,Georgia,serif}.pwsh h3 b{font-weight:700;color:#e8b765}.pwsh .note{position:relative;margin:0;text-align:center}
+/* ===== v1.4: tanıtım, seviye testi, Word Match, boş durumlar ===== */
+.ia{width:150px;height:150px;margin:0 auto;animation:pwbob 4.2s ease-in-out infinite}.ia svg{width:100%;height:100%;display:block}.ia.sm{width:104px;height:104px;margin:6px auto 4px}
+.intro{background:radial-gradient(120% 55% at 50% 0%,rgba(212,154,78,.2),rgba(212,154,78,0) 62%)}
+.intro .card{position:relative;padding:22px 22px 26px;border-radius:30px;border:1.5px solid rgba(255,255,255,.1);background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 5px 0 rgba(0,0,0,.35);animation:pwin .5s ease-out both}
+.intro .ia{width:178px;height:178px;margin:0 auto 4px}
+.intro h2{font:600 34px/1.05 Cormorant,Georgia,serif;margin:6px 0 10px;text-transform:none;letter-spacing:0;color:var(--ink);display:block}.intro h2::after{display:none}
+.intro .card p{font:400 15.5px/1.5 Inter,sans-serif;color:var(--mut);margin:0}
+.ptw{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;padding-bottom:30px;background:radial-gradient(120% 55% at 50% 0%,rgba(143,179,163,.16),rgba(143,179,163,0) 62%)}
+.ptw .ia{width:170px;height:170px}.ptw h1{font:600 38px/1.05 Cormorant,Georgia,serif;margin:0}.ptw .note{max-width:320px;margin:0 auto;text-align:center}.ptw .pwchips{margin:4px 0 6px}
+.xh{display:flex;align-items:center;gap:6px;padding:12px 16px 12px 6px;border-radius:26px;border:1.5px solid rgba(143,179,163,.35);background:linear-gradient(165deg,rgba(143,179,163,.16),rgba(255,255,255,.02));box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.xi{flex:none;width:104px;height:104px;animation:pwbob 4.4s ease-in-out infinite}.xi svg{width:100%;height:100%}
+.xht span{display:block;font:700 11px Inter;letter-spacing:1.6px;color:#8fb3a3}.xht b{display:block;font:600 30px/1.1 Cormorant,Georgia,serif;margin:2px 0}.xht small{display:block;font:500 12.5px/1.4 Inter;color:var(--mut)}
+.xr{padding:8px 16px;border-radius:24px;border:1.5px solid color-mix(in srgb,var(--h,#d49a4e) 28%,rgba(255,255,255,.07));background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.xri{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}.xri:last-child{border-bottom:0}
+.xri i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Inter;font-style:normal;color:#1b1410;background:linear-gradient(160deg,#f3cf8e,#d49a4e);border:1.5px solid #1b1410;box-shadow:0 2px 0 #1b1410}.xri span{font:400 14.5px/1.45 Inter;color:var(--ink)}
+.t-wm{--ta:#8fb3a3}.in.t-wm{padding-bottom:120px}
+.empty .ia.sm{margin-bottom:8px}
+/* ===== v1.4: oyun içi ekranlar ===== */
+.jq .ambrow{border-radius:20px;border:1.5px solid rgba(255,255,255,.12);background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 4px 0 rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.jq .ambrow:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.jq .card{border-radius:26px;border:1.5px solid rgba(255,255,255,.1);background:linear-gradient(165deg,rgba(212,154,78,.11),rgba(255,255,255,.02));box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.jq .pill,.jq .wdh{letter-spacing:0}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -403,9 +425,9 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     const L = db.mine;
     app.innerHTML = `<div class="in tpg np"><h1 class="nph">Kendi kelimelerim</h1><p class="npsub">Eklediğin kelimeler akışta ve kartlarda da çıkar</p>
 <div class="phero" style="padding:16px"><div class="pht"><div class="phh" style="font:700 22px Outfit,Inter,sans-serif">${L.length} kelime</div></div><button class="btn cta" id="madd" style="margin-top:12px">+ Kelime ekle</button>${L.length ? `<button class="btn alt" id="mplay" style="margin-top:8px">Akışta aç</button>` : ""}</div>
-<div class="card plist" style="margin-top:14px">${L.length ? L.map((m, i) => `<div class="prow"><div class="sx"><b>${esc(m.w)}</b><span class="note">${esc(m.tr)}</span></div><button class="ibtn" data-del="${i}" aria-label="Sil">✕</button></div>`).join("") : '<p class="note" style="padding:14px;text-align:center">Henüz kelime eklemedin. Öğrenmek istediğin bir kelimeyi anlamıyla birlikte ekle.</p>'}</div></div>${nav("t")}`;
+<div class="card plist" style="margin-top:14px">${L.length ? L.map((m, i) => `<div class="prow"><div class="sx"><b>${esc(m.w)}</b><span class="note">${esc(m.tr)}</span></div><button class="ibtn" data-del="${i}" aria-label="Sil">✕</button></div>`).join("") : `<div class="ia sm">${art("kendi", { burst: 1 })}</div><p class="note" style="padding:0 14px 14px;text-align:center">Henüz kelime eklemedin. Öğrenmek istediğin bir kelimeyi anlamıyla birlikte ekle.</p>`}</div></div>${nav("t")}`;
     bindNav();
-    const bk = document.createElement("button"); bk.className = "pgear"; bk.style.left = "14px"; bk.style.right = "auto"; bk.innerHTML = ic("back", 20); bk.onclick = topicsHome; app.querySelector(".tpg").style.position = "relative"; app.querySelector(".tpg").appendChild(bk); app.querySelector(".nph").style.marginLeft = "54px"; app.querySelector(".npsub").style.marginLeft = "54px";
+    const bk = document.createElement("button"); bk.className = "pgear"; bk.style.left = "14px"; bk.style.right = "auto"; bk.innerHTML = ic("back", 20); bk.onclick = topicsHome; app.querySelector(".tpg").style.position = "relative"; app.querySelector(".tpg").appendChild(bk); app.querySelector(".nph").style.marginLeft = "60px"; app.querySelector(".npsub").style.marginLeft = "60px"; app.querySelector(".nph").style.fontSize = "30px";
     $("#madd").onclick = () => sheet("Kelime ekle", `<div class="field"><label for="mw">İngilizce kelime</label><input id="mw" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"></div><div class="field"><label for="mt">Türkçe anlamı</label><input id="mt" maxlength="80"></div><div class="field"><label for="me">Örnek cümle (isteğe bağlı)</label><input id="me" autocapitalize="off" maxlength="140"></div><button class="btn cta" id="msv" style="margin-top:8px">Kaydet</button><p class="note" id="mer" style="color:var(--red);min-height:18px"></p>`, close => {
       $("#msv").onclick = () => {
         const w = $("#mw").value.trim(), t = $("#mt").value.trim(), e = $("#me").value.trim();
@@ -450,8 +472,9 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   const PT = { i: 0, L: 2, hist: [], ok: 0, used: new Set() }, PTN = 15;
   function placement() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
-    app.innerHTML = `<div class="in ptp" style="padding-top:40px;text-align:center"><h1 style="font:600 36px/1.1 Cormorant,Georgia,serif;margin:0 0 10px">Seviyeni belirleyelim</h1>
-<p class="note" style="max-width:320px;margin:0 auto 22px">${PTN} kısa soru. İngilizce kelimenin Türkçe karşılığını seç. Bilmiyorsan tahmin etme, “Bilmiyorum” de. Sorular senin cevaplarına göre kolaylaşır ya da zorlaşır, kelimeler doğru seviyeden başlar.</p>
+    app.innerHTML = `<div class="in ptp ptw"><div class="ia">${art("test", { burst: 1 })}</div><h1>Seviyeni belirleyelim</h1>
+<p class="note">Kelimeler doğru seviyeden başlasın. Sorular senin cevaplarına göre kolaylaşır ya da zorlaşır.</p>
+<div class="pwchips"><span>${ic("check", 13)}${PTN} kısa soru</span><span>${ic("check", 13)}Yaklaşık 2 dakika</span><span>${ic("check", 13)}Tahmin etme, “Bilmiyorum” de</span></div>
 <button class="btn cta" id="pts">Teste başla</button></div>`;
     $("#pts").onclick = () => { Object.assign(PT, { i: 0, L: 2, hist: [], ok: 0, used: new Set() }); ptQ() };
   }
