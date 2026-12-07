@@ -119,6 +119,10 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .pws1 b{display:block;font:600 18px/1.25 Inter;color:var(--ink)}.pws1 small{display:block;font:400 14.5px/1.4 Inter;color:var(--mut);margin-top:3px}.pws1.d b{color:var(--mut)}
 .pwb{margin-top:auto;padding-top:18px}.pwr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:20px;background:var(--card);margin-bottom:14px;font:500 16px Inter;color:var(--ink)}
 .pwl{display:flex;justify-content:center;gap:10px;margin-top:14px}.pwl button{border:0;background:var(--card);color:var(--mut);font:500 13.5px Inter;padding:10px 18px;border-radius:999px}
+.wlk{position:relative;height:100dvh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wlb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:blur(16px);opacity:.7;text-align:center;padding:0 24px}
+.wlo{position:relative;z-index:2;max-width:320px;text-align:center;padding:28px 24px;border-radius:28px;background:rgba(20,16,12,.55);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;flex-direction:column;gap:12px}
+.wlo i{color:#f0b866;font-style:normal;display:block}.wlo h2{font:600 26px Cormorant,Georgia,serif;margin:0;color:var(--ink)}.wlo p{margin:0;font:400 14px/1.45 Inter;color:var(--mut)}
 .at.plk{position:relative}.at .lkb{position:absolute;right:12px;top:12px;color:var(--mut);opacity:.9;font-style:normal}
 .pmw{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin-bottom:6px}
 .pmc{padding:16px 18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(226,168,90,.14),rgba(255,255,255,.02)),var(--card)}
@@ -168,6 +172,8 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
       const T = WV.topic ? await loadTopics() : {}, ids = new Set(T[WV.topic] || []), cats = new Set(WV.cat || []);
       const all = await Promise.all(LVS.map(l => loadLv(l).catch(() => [])));
       all.forEach(a => a.forEach(r => { if (!K[r[0]] && (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1)))) rows.push(r) }));
+      if (NATIVE && !isPrem()) { const st = []; all.forEach(a => a.forEach(r => { if (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1))) st.push(r) })); st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); WV.lockNext = st[3] || null; return st.slice(0, 3) }
+      WV.lockNext = null;
       const lo = rows.filter(r => r[9] || r[8] <= 1), hi = rows.filter(r => !(r[9] || r[8] <= 1)); return shuf(lo).concat(shuf(hi));
     }
     const lvs = /^G\d$/.test(WV.lv) ? [LVS[2 * +WV.lv[1]], LVS[2 * +WV.lv[1] + 1]] : WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
@@ -194,7 +200,6 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 
   async function wordsHome(opts) {
     if (!ACC) return gateView(); stop();
-    if (opts && (opts.topic || opts.cat) && NATIVE && !isPrem()) return noadsSheet();
     if ((!opts || opts.nav) && !wv().placed) return placement();
     if (opts) { Object.assign(WV, { cat: null, topic: null, title: "", known: false, mine: false }, opts) }
     else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false }) }
@@ -208,7 +213,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
     let pool = [];
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
     if (!$("#wv") || WV.el !== $("#wv")) return;
-    WV.pool = pool; WV.n = 0;
+    WV.pool = pool; WV.n = 0; WV.lock = !!((WV.cat || WV.topic) && NATIVE && !isPrem()); WV.lockDone = false;
     const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.known ? "Henüz “Biliyorum” dediğin kelime yok." : "Bu filtrede kelime yok (ya da hepsini biliyorsun)."; return } ld.remove();
     const feed = document.createElement("div"); feed.className = "wfeed"; feed.id = "wfeed"; WV.el.insertBefore(feed, $(".wtop"));
     more(feed, 8);
@@ -224,7 +229,9 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
   }
   function more(feed, k) {
     let h = ""; const s = WV.n; for (let i = s; i < Math.min(WV.pool.length, s + k); i++)h += cardHtml(WV.pool[i], i);
+    if (WV.lock && !WV.lockDone && s + k >= WV.pool.length) { WV.lockDone = true; const nx = WV.lockNext; h += `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i>${ic("crown", 34)}</i><h2>Devamı Premium'da</h2><p>Bu konunun tüm kelimeleri, reklamsız oyunlar ve sınırsız Yolculuk için Premium'a geç.</p><button class="btn" id="wlgo">3 gün ücretsiz dene</button><button class="btn alt" id="wlbk">Konulara dön</button></div></section>` }
     if (!h) return; feed.insertAdjacentHTML("beforeend", h); WV.n = Math.min(WV.pool.length, s + k);
+    { const g = $("#wlgo"); if (g) g.onclick = () => noadsSheet(); const b = $("#wlbk"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; topicsHome() } }
     if (WV.io) feed.querySelectorAll(".wc").forEach(c => { if (!c._o) { c._o = 1; WV.io.observe(c) } });
   }
   function act(a, r, b, sec) {
@@ -338,7 +345,7 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     if (!ACC) return gateView(); stop(); Amb.unmount();
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
-    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Kişisel listelerin ve seviyeler ücretsiz, konular Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
+    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Konularda ilk 3 kelime ücretsiz, devamı Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
 <div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime", "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
 ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i], "", NATIVE && !isPrem())).join("")}</div>`).join("")}
 <h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LGN.map((n, i) => atile(`data-l="G${i}"`, n, ["Temel kelimeler", "Günlük konuşma", "Akademik ve ileri"][i], ["bas", "orta", "ileri"][i])).join("")}</div></div>${nav("t")}`;
@@ -350,7 +357,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
       if (k === "mine") return mineHome();
       if (k === "known") { if (!kn) return toastMsg("Kartlarda “Biliyorum” de, burada görünsün"); wordsHome({ known: true }) }
       else if (k === "deck") review(true);
-      else { if (NATIVE && !isPrem()) return noadsSheet(); const t = THEMES[+k]; wordsHome({ topic: t[2] || null, cat: t[3] || null, title: t[0] }) }
+      else { const t = THEMES[+k]; wordsHome({ topic: t[2] || null, cat: t[3] || null, title: t[0] }) }
     };
   }
 
