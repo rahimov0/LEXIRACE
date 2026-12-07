@@ -431,11 +431,11 @@ function premiumView(){
  const sub=()=>trial?`${price?price+" / ay · ":""}deneme sonrası aylık yenilenir. İstediğin zaman iptal et.`:`${price?price+" / ay · ":""}aylık otomatik yenilenir. İstediğin zaman iptal et.`;
  o.innerHTML=`<button class="pwx" id="pwx" aria-label="Kapat">✕</button><div id="pwm">${steps()}</div>
  <div class="pwb"><div class="pwr" id="pwrw"><span>Deneme bitmeden hatırlat</span>${swt("pwrm",true)}</div><button class="btn cta" id="nab">${cta()}</button><p class="note" id="pwsub" style="text-align:center;margin:10px 0 2px">${sub()}</p><p class="note" id="nam" style="min-height:16px;margin:0;text-align:center"></p>
- <div class="pwl"><button id="nar">Geri yükle</button><button id="pwtc">Koşullar</button><button id="pwo">Diğer</button></div></div>`;
+ <div class="pwl"><button id="nar">Geri yükle</button><button id="pwtc">Kullanım koşulları</button><button id="pwpv">Gizlilik</button><button id="pwo">Diğer</button></div></div>`;
  const m=t=>{const e=$("#nam");if(e)e.textContent=t};
  $("#pwx").onclick=close;
  $("#pwrm").onclick=()=>{rem=!rem;$("#pwrm").setAttribute("aria-pressed",rem)};
- $("#pwtc").onclick=()=>{try{window.open("https://lexirace.rahimov.tr/terms.html","_blank")}catch(e){}};
+ $("#pwpv").onclick=()=>{try{window.open("https://lexirace.rahimov.tr/privacy.html","_blank")}catch(e){}};$("#pwtc").onclick=()=>{try{window.open("https://lexirace.rahimov.tr/terms.html","_blank")}catch(e){}};
  iap("getProducts",{productIdentifiers:[IAPID],productType:"subs"}).then(r=>{const p=r&&r.products&&r.products[0];if(!p)return;price=p.priceString||"";const t=p.introductoryPrice&&p.introductoryPrice.paymentMode===2&&p.introEligibility!==1;if(!t&&trial){trial=false;$("#pwm").innerHTML=steps();$("#pwrw").style.display="none";$("#nab").textContent=cta()}$("#pwsub").textContent=sub()}).catch(()=>{});
  $("#nab").onclick=async()=>{const b=$("#nab");b.disabled=true;m("İşleniyor…");try{await iap("purchaseProduct",{productIdentifier:IAPID,productType:"subs",quantity:1});await iapCheck(true);if(!isPrem()){premSet({exp:Date.now()+36*36e5,end:Date.now()+36*36e5,start:Date.now(),trial:trial,cancel:false});noadsOn()}
    if(trial&&rem){try{if(await notiPerm(true)==="granted")await ncall("schedule",{notifications:[{id:10200,title:"Denemen yarın bitiyor",body:"LexiRace Premium deneme süren yarın sona eriyor. İstemezsen iPhone Ayarlar → Abonelikler'den iptal edebilirsin.",schedule:{at:new Date(Date.now()+2*864e5)}}]})}catch(e){}}
