@@ -14,6 +14,7 @@
     ["Eylemler", "#5f9c5f", "", ["Actions & Activities", "Movement"]], ["Sıfatlar", "#7f8fa0", "", ["Descriptive Adjectives", "Qualities & Attributes"]],
   ];
   const IC = {
+    crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
     share: '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/>',
     heart: '<path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4Z"/>',
@@ -105,6 +106,18 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .rvw .face .x{font:500 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}.rvw .rex{font:italic 400 14.5px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--mut);max-width:290px}
 .rvw .face .chip{position:absolute;top:16px;left:16px}.rvw .face .ib{margin-top:6px}.rdel{display:flex;align-items:center;gap:6px;margin:2px auto 10px;background:none;border:0;color:var(--mut);font:500 12.5px Inter}
 .sheet .note a{color:var(--acc)}
+.in>.x.bk{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);z-index:2}
+.pwban{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:14px 0 4px;padding:18px 18px;border-radius:22px;border:1px solid #2a1c0c;background:linear-gradient(150deg,#e2a85a,#c98a3e);color:#1d1308;text-align:left;box-shadow:0 5px 0 #7a5121}
+.pwban b{display:block;font:600 21px/1.15 Cormorant,Georgia,serif}.pwban span{display:block;font:500 13px/1.35 Inter;margin-top:5px;opacity:.85}.pwban i{flex:none;opacity:.85;font-style:normal}
+.pwv{position:fixed;inset:0;z-index:9999;background:#16120d;display:flex;flex-direction:column;padding:max(env(safe-area-inset-top),18px) 22px max(env(safe-area-inset-bottom),18px);overflow:auto}
+.pwx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:16px;flex:none}
+.pwv h1{font:600 34px/1.1 Cormorant,Georgia,serif;text-align:center;margin:26px 0 6px;color:var(--ink)}.pws{text-align:center;color:var(--mut);font:400 16px Inter;margin:0 0 30px}
+.pwt{display:flex;flex-direction:column;gap:0;padding:0 4px}.pws1{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:26px}
+.pws1:not(.last)::before{content:"";position:absolute;left:21px;top:44px;bottom:-2px;width:3px;background:#c98a3e;opacity:.7}
+.pwc{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #c98a3e;display:flex;align-items:center;justify-content:center;color:#e2a85a;background:#16120d}.pwc.f{background:#d49a4e;color:#1d1308}
+.pws1 b{display:block;font:600 18px/1.25 Inter;color:var(--ink)}.pws1 small{display:block;font:400 14.5px/1.4 Inter;color:var(--mut);margin-top:3px}.pws1.d b{color:var(--mut)}
+.pwb{margin-top:auto;padding-top:18px}.pwr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:20px;background:var(--card);margin-bottom:14px;font:500 16px Inter;color:var(--ink)}
+.pwl{display:flex;justify-content:center;gap:10px;margin-top:14px}.pwl button{border:0;background:var(--card);color:var(--mut);font:500 13.5px Inter;padding:10px 18px;border-radius:999px}
 .pk{max-height:58vh;overflow:auto}.pkr.on b{color:var(--acc)}
 .pbn{margin:0 0 16px;padding:0 0 0 18px;display:grid;gap:8px;font:400 14.5px/1.4 Inter;color:var(--ink)}.pbn li::marker{color:var(--acc)}
 .mlist{margin:12px 0 4px;text-align:left;border-top:1px solid var(--line);padding-top:8px}.mrow{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;font:400 13.5px Inter}.mrow b{font-weight:600;color:var(--ink)}.mrow span{color:var(--mut);text-align:right}.mrow.ok b{color:#6fc59a}.mrow.src{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:8px}.mrow.src b{color:var(--acc)}
@@ -179,10 +192,10 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
     else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false }) }
     if (!WV.lv || !/^G\d$/.test(WV.lv)) WV.lv = lgKey(wv().placed || (db.settings && db.settings.lv) || "A1");
     app.innerHTML = `<div id="wv" style="background:linear-gradient(180deg,${Amb.SCENES.find(s => s.id === Amb.scene).prev[0]},${Amb.SCENES.find(s => s.id === Amb.scene).prev[1]})">
-<div class="scrim"></div><div class="wtop">${(WV.cat || WV.topic || WV.known || WV.mine) ? `<button class="glassb" id="wlv">${ic("back", 18)}<span>${esc(pillText())}</span></button>` : "<span></span>"}<span style="display:flex;gap:8px"><button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></span></div>
+<div class="scrim"></div><div class="wtop">${(WV.cat || WV.topic || WV.known || WV.mine) ? `<button class="glassb" id="wlv">${ic("back", 18)}<span>${esc(pillText())}</span></button>` : "<span></span>"}<span style="display:flex;gap:8px">${(NATIVE && !db.settings.noads) ? `<button class="glassb sq" id="wpr" aria-label="Premium" style="color:#f0b866">${ic("crown", 22)}</button>` : ""}<button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></span></div>
 <div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`;
     WV.el = $("#wv"); Amb.mount(WV.el);
-    $("#wamb").onclick = ambSheet; { const b = $("#wlv"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; WV.known = false; WV.mine = false; topicsHome() } }
+    $("#wamb").onclick = ambSheet; { const pr = $("#wpr"); if (pr) pr.onclick = noadsSheet } { const b = $("#wlv"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; WV.known = false; WV.mine = false; topicsHome() } }
     bindNav();
     let pool = [];
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
@@ -317,11 +330,11 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     if (!ACC) return gateView(); stop(); Amb.unmount();
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
-    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">Bir konu seç, o konunun kelimeleri aksın</p>
+    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">Bir konu seç, o konunun kelimeleri aksın</p>${(NATIVE && !db.settings.noads) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
 <div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime", "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
 ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i])).join("")}</div>`).join("")}
 <h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LGN.map((n, i) => atile(`data-l="G${i}"`, n, ["Temel kelimeler", "Günlük konuşma", "Akademik ve ileri"][i], ["bas", "orta", "ileri"][i])).join("")}</div></div>${nav("t")}`;
-    bindNav(); $("#tsr").onclick = searchView;
+    bindNav(); $("#tsr").onclick = searchView; { const tp = $("#tpr"); if (tp) tp.onclick = noadsSheet }
     app.querySelector(".tpg").onclick = e => {
       const b = e.target.closest("[data-t],[data-l]"); if (!b) return;
       if (b.dataset.l) return wordsHome({ lv: b.dataset.l, title: "" });
