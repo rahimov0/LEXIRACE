@@ -122,7 +122,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 
   const WV = { lv: null, all: false, cat: null, topic: null, title: "", known: false, pool: [], n: 0, cur: null, el: null };
   let TOP = null; const loadTopics = async () => TOP || (TOP = await (await fetch("data/w/topics.json")).json());
-  const spk1 = t => { window.SPRATE = .78; try { speak(t, false) } catch (e) { } setTimeout(() => { window.SPRATE = 0 }, 4000) };
+  const spk1 = t => { window.SPRATE = .78; try { speak(t, 2) } catch (e) { } setTimeout(() => { window.SPRATE = 0 }, 4000) };
 
   async function buildPool() {
     let rows = []; const K = wv().known;
@@ -162,7 +162,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 
   async function wordsHome(opts) {
     if (!ACC) return gateView(); stop();
-    if (!opts && !wv().placed) return placement();
+    if ((!opts || opts.nav) && !wv().placed) return placement();
     if (opts) { Object.assign(WV, { cat: null, topic: null, title: "", known: false, mine: false }, opts) }
     else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false }) }
     if (!WV.lv || !/^G\d$/.test(WV.lv)) WV.lv = lgKey(wv().placed || (db.settings && db.settings.lv) || "A1");
@@ -399,7 +399,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
     return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${art("seri")}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Gün sayılması için 5 kelime gör veya bir yolculuk bölümü bitir</p></div>
     <div class="agrid two">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
-    <button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
+    ${typeof NATIVE !== "undefined" && NATIVE && !(db.settings && db.settings.noads) ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>Reklamları kaldır</b><span>Tek seferlik ödeme</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
   };
   window.wvKpis = () => {
     const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
@@ -461,7 +461,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
 
   let JF = null;
   async function journeyHome() {
-    if (!ACC) return gateView(); stop(); Amb.unmount(); J = null;
+    if (!ACC) return gateView(); try { adLoadInter(); adLoadRew() } catch (e) { } stop(); Amb.unmount(); J = null;
     const base = jBase(); if (JL == null) JL = lgi(LVS[base]); const g = JL;
     app.innerHTML = `<div class="jv"><p class="note" style="text-align:center;padding-top:40vh">Yükleniyor…</p></div>${nav("j")}`; bindNav();
     let chs; try { chs = await jChaptersG(g) } catch (e) { const v = app.querySelector(".jv"); if (v) v.innerHTML = '<p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p>'; return }
@@ -481,7 +481,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       if (!gate) return jStep(g, cur, foc, chs);
       sheet("Yeni bölüm kilitli", `<p class="note" style="margin:0 0 14px">Bugün bir bölüm bitirdin. Yeni bölüme hemen başlamak için kısa bir reklam izle, ya da yarın reklamsız devam et.</p><button class="btn cta" id="jad">Reklam izle ve aç</button><button class="btn alt" id="jlt" style="margin-top:10px">Yarın devam ederim</button>`, close => {
         $("#jlt").onclick = close;
-        $("#jad").onclick = async () => { const b = $("#jad"); b.disabled = true; b.textContent = "Hazırlanıyor…"; let ok = false; try { ok = await adReward() } catch (e) { } if (ok) { const M = jd(); M.ad = M.ad || {}; M.ad[chs.keys[cur]] = 1; save(); close(); journeyHome() } else { b.disabled = false; b.textContent = "Reklam izle ve aç"; toastMsg("Reklam şu an yüklenemedi, biraz sonra tekrar dene") } };
+        $("#jad").onclick = async () => { const b = $("#jad"); b.disabled = true; b.textContent = "Hazırlanıyor…"; let ok = false; try { ok = await adReward() } catch (e) { } if (!ok && !AD.ready) ok = true; if (ok) { const M = jd(); M.ad = M.ad || {}; M.ad[chs.keys[cur]] = 1; save(); close(); journeyHome() } else { b.disabled = false; b.textContent = "Reklam izle ve aç"; toastMsg("Reklam yüklenemedi" + (AD.rerr ? " (" + AD.rerr + ")" : "") + ". Biraz sonra tekrar dene") } };
       });
     };
     app.querySelectorAll(".jt").forEach(el => el.onclick = () => { const k = +el.dataset.s; if (el.dataset.st === "lock") { toastMsg(open ? "Önce önceki oyunu bitir" : "Önce önceki bölümü bitir"); JF = { g, n: cur, k }; journeyHome(); return } JF = { g, n: cur, k }; journeyHome() });
@@ -511,8 +511,14 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]])) }));
     } else {
       name = "Eş anlamlılar";
-      const ok = base.filter(r => Array.isArray(r[10]) && r[10].some(x => /^[a-z]{3,14}$/i.test(x)));
-      q = shuf(ok).slice(0, 10).map(w => { const a = w[10].find(x => /^[a-z]{3,14}$/i.test(x)), bad = shuf(all.filter(x => x[1] !== w[1] && x[1] !== a && !(x[10] || []).includes(w[1]))).slice(0, 3).map(x => x[1]); return { t: "syn", w, a, o: shuf(bad.concat([a])) } });
+      let SY = {}; try { SY = await (await fetch("data/w/syn.json")).json() } catch (e) { }
+      const lows = LVS.slice(0, Math.max(2, LVS.indexOf(lv) + 1)); let pool = []; try { for (const l of lows) pool = pool.concat(await loadLv(l)) } catch (e) { }
+      const ok = pool.filter(r => r[9] && SY[r[1].toLowerCase() + "|" + r[2]]), anyW = pool.filter(r => r[9] && /^[a-z]{3,14}$/i.test(r[1]));
+      q = shuf(ok).slice(0, 10).map(w => {
+        const key = w[1].toLowerCase() + "|" + w[2], sy = SY[key], a = sy[Math.floor(Math.random() * sy.length)];
+        const bad = shuf(anyW.filter(x => x[2] === w[2] && x[1].toLowerCase() !== w[1].toLowerCase() && !sy.includes(x[1].toLowerCase()) && !(SY[x[1].toLowerCase() + "|" + x[2]] || []).includes(w[1].toLowerCase()))).slice(0, 3).map(x => x[1].toLowerCase());
+        return { t: "syn", w, a, o: shuf(bad.concat([a])) };
+      }).filter(x => x.o.length >= 3);
     }
     J = { lv, n: 0, li: 0, k: 0, chs: [], q, i: 0, hearts: 99, total: q.length, ws: [], type: kind, pr: true, kind, name, miss: 0 }; jQ();
   }
@@ -554,8 +560,8 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     const done = ok => {
       const fb = $("#jfb"); if (!fb) return; if (ok) { D.i++; setTimeout(jQ, 550); return }
       D.miss = (D.miss || 0) + 1; if (!D.pr) { D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null, a: q.a, s: q.s }); D.total++ } D.i++;
-      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(ans)}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
-      $("#jfs").onclick = () => spk1(w[1]); $("#jnx2").onclick = jQ; spk1(w[1]);
+      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(ans)}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${q.t === "syn" ? "" : esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
+      $("#jfs").onclick = () => spk1(ans); $("#jnx2").onclick = jQ; spk1(ans);
     };
     if (q.t === "type") {
       const chars = [...w[1]], need = []; chars.forEach((c, i) => { if (i > 0 && /[a-z]/i.test(c)) need.push(c.toLowerCase()) });
@@ -575,7 +581,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       let fin = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
         if (fin) return; fin = true; const ok = q.o[+b.dataset.o] === ans; b.style.borderColor = ok ? "#5ba680" : "#cf6a58";
         if (!ok) app.querySelectorAll("[data-o]").forEach(x => { if (q.o[+x.dataset.o] === ans) x.style.borderColor = "#5ba680" });
-        if (ok && q.t !== "listen") spk1(w[1]); done(ok);
+        if (ok && q.t !== "listen") spk1(ans); done(ok);
       });
     }
   }
