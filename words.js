@@ -262,6 +262,15 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 .pqp{align-self:flex-start;white-space:nowrap}
 .pqch{justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin:14px 0 0!important}.pqch span{padding:6px 9px;gap:5px;font-size:11.5px;white-space:nowrap}.pqch svg{width:12px;height:12px}
 @media(prefers-reduced-motion:reduce){.pmc::after,.pqc,.pqn em{animation:none}}
+/* ---- karşılama / hesabı bağla ---- */
+.in.auth.onbx{width:100%}.onbx .onbia{display:flex;justify-content:center;margin:2px 0 6px}.onbx .onbia svg{width:104px;height:104px}
+.onbx .acard .btn{margin-top:4px}.onbx .gbtn{margin-top:10px}.onbx .skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font:600 14px Inter,sans-serif;padding:10px;cursor:pointer}
+.abtn{background:#f5f1ea;color:#14110f;border-color:transparent}.abtn svg{fill:#14110f}
+.dgg.abtn{background:var(--card);color:var(--ink);border:1px solid var(--line)}.dgg.abtn svg{fill:currentColor}
+.bkc{margin:0 0 12px;padding:16px;border:1px solid color-mix(in srgb,var(--amber,#e0a458) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--amber,#e0a458) 14%,var(--card)),var(--card))}
+.bkh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.bkh b{font:600 19px "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:2px}.bkh .note{margin:0;font-size:13px;line-height:1.4}
+.bki{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--amber,#e0a458) 22%,transparent);color:var(--amber,#e0a458)}
+.bkb{display:grid;gap:8px}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 

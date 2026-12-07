@@ -34,7 +34,7 @@ service cloud.firestore {
         && request.resource.data.nick.size() >= 3 && request.resource.data.nick.size() <= 16
         && request.resource.data.nickKey.size() >= 3 && request.resource.data.nickKey.size() <= 16
         && avatarOk(request.resource.data.avatar)
-        && request.resource.data.owners.size() == 2
+        && request.resource.data.owners.size() >= 1 && request.resource.data.owners.size() <= 2
         && request.auth.uid in request.resource.data.owners
         && request.resource.data.rv == 1
         && request.resource.data.createdAt == request.time;
@@ -43,7 +43,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nick', 'nickKey', 'avatar', 'owners', 'rv'])
         && request.resource.data.nick.size() >= 3 && request.resource.data.nick.size() <= 16
         && avatarOk(request.resource.data.avatar)
-        && request.resource.data.owners.size() == 2
+        && request.resource.data.owners.size() >= 1 && request.resource.data.owners.size() <= 2
         && request.auth.uid in request.resource.data.owners;
       // Hesap silme: yalnızca sahibi (kendi oturumuyla) siler.
       allow delete: if signedIn() && request.auth.uid in resource.data.owners;
