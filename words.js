@@ -172,7 +172,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
       const T = WV.topic ? await loadTopics() : {}, ids = new Set(T[WV.topic] || []), cats = new Set(WV.cat || []);
       const all = await Promise.all(LVS.map(l => loadLv(l).catch(() => [])));
       all.forEach(a => a.forEach(r => { if (!K[r[0]] && (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1)))) rows.push(r) }));
-      if (NATIVE && !isPrem()) { const st = []; all.forEach(a => a.forEach(r => { if (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1))) st.push(r) })); st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); WV.lockNext = st[3] || null; return st.slice(0, 3) }
+      if (NATIVE && !isPrem()) { const st = []; all.forEach(a => a.forEach(r => { if (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1))) st.push(r) })); st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); { const sn = new Set(); for (let i = st.length - 1; i >= 0; i--) { const k = st[i][1].toLowerCase(); if (sn.has(k)) st.splice(i, 1); else sn.add(k) } st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0) } WV.lockNext = st[3] || null; return st.slice(0, 3) }
       WV.lockNext = null;
       const lo = rows.filter(r => r[9] || r[8] <= 1), hi = rows.filter(r => !(r[9] || r[8] <= 1)); return shuf(lo).concat(shuf(hi));
     }
@@ -217,7 +217,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
     const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.known ? "Henüz “Biliyorum” dediğin kelime yok." : "Bu filtrede kelime yok (ya da hepsini biliyorsun)."; return } ld.remove();
     const feed = document.createElement("div"); feed.className = "wfeed"; feed.id = "wfeed"; WV.el.insertBefore(feed, $(".wtop"));
     more(feed, 8);
-    const hint = document.createElement("div"); hint.className = "whint"; hint.id = "whint"; hint.textContent = "yukarı kaydır"; WV.el.appendChild(hint);
+    const hint = document.createElement("div"); hint.className = "whint"; hint.id = "whint"; hint.textContent = "yukarı kaydır"; if (!WV.lock || pool.length > 1) WV.el.appendChild(hint);
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; const i = +e.target.dataset.i; WV.cur = i;
       if (i >= WV.n - 4) more(feed, 8);
