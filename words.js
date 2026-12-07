@@ -104,7 +104,9 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .rvw .face .w,.rvw .face .rw{font:500 46px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink)}.rvw .face .rw{font-size:26px;color:var(--acc)}.rvw .rip{font:400 16px Inter;color:var(--acc)}
 .rvw .face .x{font:500 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}.rvw .rex{font:italic 400 14.5px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--mut);max-width:290px}
 .rvw .face .chip{position:absolute;top:16px;left:16px}.rvw .face .ib{margin-top:6px}.rdel{display:flex;align-items:center;gap:6px;margin:2px auto 10px;background:none;border:0;color:var(--mut);font:500 12.5px Inter}
+.sheet .note a{color:var(--acc)}
 .pk{max-height:58vh;overflow:auto}.pkr.on b{color:var(--acc)}
+.pbn{margin:0 0 16px;padding:0 0 0 18px;display:grid;gap:8px;font:400 14.5px/1.4 Inter;color:var(--ink)}.pbn li::marker{color:var(--acc)}
 .mlist{margin:12px 0 4px;text-align:left;border-top:1px solid var(--line);padding-top:8px}.mrow{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;font:400 13.5px Inter}.mrow b{font-weight:600;color:var(--ink)}.mrow span{color:var(--mut);text-align:right}.mrow.ok b{color:#6fc59a}.mrow.src{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:8px}.mrow.src b{color:var(--acc)}
 .np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -424,7 +426,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
     return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${art("seri")}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Gün sayılması için 5 kelime gör veya bir yolculuk bölümü bitir</p></div>
     <div class="agrid two">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
-    ${typeof NATIVE !== "undefined" && NATIVE && !(db.settings && db.settings.noads) ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>Reklamları kaldır</b><span>Tek seferlik ödeme</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
+    ${typeof NATIVE !== "undefined" && NATIVE && !(db.settings && db.settings.noads) ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>LexiRace Premium</b><span>Reklamsız · aylık abonelik</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
   };
   window.wvKpis = () => {
     const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
