@@ -218,6 +218,8 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .pchip{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:linear-gradient(160deg,#f6c97b,#d49a4e);color:#1b1206;font:700 11px Inter;border:1.5px solid #1b1410}
 @media(prefers-reduced-motion:reduce){.pwcrown,.pwhalo,.pwg,.pwsp,.pwh::after,.pwh .pwa,.pwv .btn.cta,.pwv .btn.cta::after,.pwc.f{animation:none}.pws1,.pbn2 li{opacity:1;animation:none}}
 
+.pwsh{position:relative;text-align:center;padding:2px 0 10px}.pwsh::before{content:"";position:absolute;left:50%;top:-10px;width:150px;height:150px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(246,201,123,.32),rgba(246,201,123,0));pointer-events:none}
+.pwcrown.sm{width:78px;height:78px;margin:0 auto}.pwsh h3{position:relative;margin:4px 0 2px;font:600 30px Cormorant,Georgia,serif}.pwsh h3 b{font-weight:700;color:#e8b765}.pwsh .note{position:relative;margin:0;text-align:center}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
