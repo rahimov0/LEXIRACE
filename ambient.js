@@ -196,6 +196,75 @@
     },
   };
 
+  // 5a) Mum Işığı: karanlık odada titreyen mumlar, ışık huzmesinde yükselen toz
+  SC.candle = {
+    name: "Mum Işığı", snd: { fire: .22, hum: .4 }, prem: 1,
+    prev: ["#3a2415", "#0d0805"],
+    init(W, H) {
+      const r = rngf(77);
+      this.motes = Array.from({ length: 70 }, () => ({ x: W * (.15 + r() * .7), y: H * (.2 + r() * .6), s: .5 + r() * 1.5, vy: 4 + r() * 9, ph: r() * TAU, a: .25 + r() * .5 }));
+      this.bok = Array.from({ length: 9 }, () => ({ x: r(), y: .08 + r() * .38, r: .035 + r() * .06, a: .05 + r() * .09, v: .002 + r() * .004, ph: r() * TAU }));
+    },
+    draw(c, W, H, t, dt) {
+      c.fillStyle = vg(c, H, [[0, "#1d120a"], [.5, "#2a1a0e"], [1, "#0b0705"]]); c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = "lighter";
+      this.bok.forEach(b => { const x = ((b.x + t * b.v) % 1.2 - .1) * W, y = b.y * H + Math.sin(t * .2 + b.ph) * 6; glow(c, x, y, b.r * W * 2.2, `rgba(255,170,80,${b.a * (.7 + .3 * Math.sin(t * .6 + b.ph))})`, "rgba(255,150,60,0)") });
+      c.globalCompositeOperation = "source-over";
+      const tb = H * .86; c.fillStyle = vg(c, H, [[.86, "#1b110a"], [.88, "#2c1b10"], [1, "#0e0805"]]); c.fillRect(0, tb, W, H - tb);
+      const fl = (seed, sp) => 1 + .055 * Math.sin(t * 9 * sp + seed) + .035 * Math.sin(t * 17.3 * sp + seed * 2.1) + .025 * Math.sin(t * 3.1 * sp + seed * .7);
+      const cs = [[.5, tb - H * .01, H * .12, W * .07, 1.0, 3], [.2, tb - H * .05, H * .075, W * .048, .8, 8], [.8, tb - H * .035, H * .095, W * .056, .9, 5]];
+      cs.slice().sort((a, b) => a[1] - b[1]).forEach(([fx, by, h, w, sc, sd]) => {
+        const x = fx * W, f = fl(sd, 1), fy = by - h - w * .5 * sc * .55;
+        c.globalCompositeOperation = "lighter"; glow(c, x, fy, W * (.62 * sc) * f, `rgba(255,160,70,${.36 * f})`, "rgba(255,120,40,0)"); glow(c, x, by + 2, W * .3 * sc, `rgba(255,150,60,${.2 * f})`, "rgba(255,120,40,0)"); c.globalCompositeOperation = "source-over";
+        const g = c.createLinearGradient(x - w, 0, x + w, 0); g.addColorStop(0, "#b89868"); g.addColorStop(.5 + .1 * Math.sin(t * 2 + sd) * 0, "#f1dfb9"); g.addColorStop(1, "#a88858");
+        c.fillStyle = g; c.beginPath(); c.moveTo(x - w * .5, by); c.lineTo(x - w * .5, by - h); c.quadraticCurveTo(x, by - h - w * .16, x + w * .5, by - h); c.lineTo(x + w * .5, by); c.ellipse(x, by, w * .5, w * .13, 0, 0, Math.PI); c.fill();
+        c.fillStyle = `rgba(255,200,120,${.35 * f})`; c.beginPath(); c.ellipse(x, by - h, w * .46, w * .11, 0, 0, TAU); c.fill();
+        c.strokeStyle = "#2a1a10"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, by - h); c.lineTo(x + Math.sin(t * 1.3 + sd) * .6, by - h - w * .18); c.stroke();
+        const fh = w * 1.1 * sc * f, fw = w * .34, sway = Math.sin(t * 2.2 + sd) * fw * .22 + Math.sin(t * 6.1 + sd) * fw * .08, ty = by - h - w * .15;
+        c.globalCompositeOperation = "lighter";
+        let fg = c.createRadialGradient(x, ty - fh * .35, 0, x, ty - fh * .35, fh * .8); fg.addColorStop(0, "rgba(255,230,160,.95)"); fg.addColorStop(.45, "rgba(255,160,60,.7)"); fg.addColorStop(1, "rgba(255,90,20,0)");
+        c.fillStyle = fg; c.beginPath(); c.moveTo(x, ty); c.bezierCurveTo(x - fw * 1.1, ty - fh * .35, x - fw * .5 + sway, ty - fh * .8, x + sway * 1.5, ty - fh); c.bezierCurveTo(x + fw * .5 + sway, ty - fh * .8, x + fw * 1.1, ty - fh * .35, x, ty); c.fill();
+        fg = c.createRadialGradient(x, ty - fh * .12, 0, x, ty - fh * .12, fh * .3); fg.addColorStop(0, "rgba(120,170,255,.55)"); fg.addColorStop(1, "rgba(120,170,255,0)"); c.fillStyle = fg; c.beginPath(); c.arc(x, ty - fh * .12, fh * .3, 0, TAU); c.fill();
+        c.globalCompositeOperation = "source-over";
+      });
+      c.globalCompositeOperation = "lighter";
+      this.motes.forEach(m => { m.y -= m.vy * dt; m.x += Math.sin(t * .6 + m.ph) * 4 * dt; if (m.y < H * .12) { m.y = H * (.62 + Math.random() * .1); m.x = W * (.2 + Math.random() * .6) } const d = Math.abs(m.x - W * .5) / (W * .45), a = m.a * clamp(1 - d, 0, 1) * (.6 + .4 * Math.sin(t * 1.4 + m.ph)); c.fillStyle = `rgba(255,205,140,${a})`; c.beginPath(); c.arc(m.x, m.y, m.s, 0, TAU); c.fill() });
+      c.globalCompositeOperation = "source-over"; vignette(c, W, H, .55);
+    },
+  };
+
+  // 5b) Karlı Gece: ay ışığı, çamlar, üç katmanlı kar yağışı
+  SC.snow = {
+    name: "Karlı Gece", snd: { wind: .4, hum: .5 }, prem: 1,
+    prev: ["#2b3f66", "#0c1424"],
+    init(W, H) {
+      const r = rngf(91);
+      this.fl = Array.from({ length: 130 }, () => { const z = r(); return { x: r() * W, y: r() * H, z, s: .6 + z * 2.2, v: 14 + z * 46, ph: r() * TAU } });
+      this.st = Array.from({ length: 70 }, () => ({ x: r() * W, y: r() * H * .45, s: .4 + r() * .9, ph: r() * TAU }));
+    },
+    firs(c, W, base, hgt, n, seed, col, t) {
+      const r = rngf(seed); c.fillStyle = col;
+      for (let i = 0; i < n; i++) {
+        const x = (i + .2 + r() * .6) / n * (W + 30) - 15, h = hgt * (.6 + r() * .5), w = h * .3, sw = Math.sin(t * .6 + i * 1.7) * h * .012;
+        c.fillRect(x - w * .06, base - h * .12, w * .12, h * .14);
+        for (let k = 0; k < 4; k++) { const y0 = base - h + h * .86 * k / 4, y1 = base - h + h * .86 * (k + 1.5) / 4, ww = w * (.4 + .6 * (k + 1) / 4), ox = sw * (1 - k / 4); c.beginPath(); c.moveTo(x + ox, y0); c.lineTo(x - ww + ox * .5, y1); c.lineTo(x + ww + ox * .5, y1); c.closePath(); c.fill() }
+      }
+    },
+    draw(c, W, H, t, dt) {
+      c.fillStyle = vg(c, H, [[0, "#0d1730"], [.45, "#27406a"], [.72, "#5b7aa3"], [1, "#9db6d0"]]); c.fillRect(0, 0, W, H);
+      this.st.forEach(s => { c.fillStyle = `rgba(255,255,255,${.35 + .35 * Math.sin(t * 1.2 + s.ph)})`; c.fillRect(s.x, s.y, s.s, s.s) });
+      c.globalCompositeOperation = "lighter"; glow(c, W * .72, H * .2, W * .5, "rgba(190,215,255,.28)", "rgba(190,215,255,0)"); glow(c, W * .72, H * .2, W * .09, "rgba(255,255,255,.95)", "rgba(220,235,255,0)"); c.globalCompositeOperation = "source-over";
+      ridge(c, W, H, H * .66, H * .14, .012, 3.3, 0, "#425f88");
+      this.firs(c, W, H * .74, H * .2, 11, 4, "#1f3556", t);
+      fogBands(c, W, H, t, H * .62, 2, .18, "180,200,230");
+      ridge(c, W, H, H * .8, H * .1, .02, 6.1, 0, "#6f8bb0");
+      this.firs(c, W, H * .88, H * .3, 6, 12, "#0f1b33", t);
+      c.fillStyle = vg(c, H, [[.82, "#e8f0f9"], [1, "#b9cde3"]]); c.beginPath(); c.moveTo(0, H); c.lineTo(0, H * .86); c.quadraticCurveTo(W * .5, H * .8, W, H * .87); c.lineTo(W, H); c.fill();
+      c.fillStyle = "#fff"; this.fl.forEach(f => { f.y += f.v * dt; f.x += Math.sin(t * .8 + f.ph) * (6 + f.z * 12) * dt + 4 * dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W } if (f.x > W + 4) f.x = -4; c.globalAlpha = .35 + f.z * .55; c.beginPath(); c.arc(f.x, f.y, f.s, 0, TAU); c.fill() });
+      c.globalAlpha = 1; vignette(c, W, H, .4);
+    },
+  };
+
   // 5) Sessiz: sadece yumuşak degrade
   SC.calm = {
     name: "Sessiz", snd: {}, prev: ["#2a2622", "#14110f"],
@@ -258,6 +327,13 @@
       const tick = () => { if (!alive || !Snd.ctx) return; const now = Snd.ctx.currentTime; chirp(now, 4200 + Math.random() * 500); if (Math.random() < .6) chirp(now + .02 + Math.random() * .2, 3600 + Math.random() * 500); to = setTimeout(tick, 380 + Math.random() * 900) }; tick();
       nodes.push({ stop() { alive = false; clearTimeout(to) } });
     },
+    hum(out, v, nodes) {
+      const ctx = Snd.ctx, lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type = "lowpass"; lp.frequency.value = 520; g.gain.value = .18 * v; lp.connect(g); g.connect(out);
+      [[110, 0], [164.81, 4], [220, -3], [277.18, 5], [329.63, -5]].forEach(([f, d], i) => {
+        const o = ctx.createOscillator(), og = ctx.createGain(); o.type = i % 2 ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = d; og.gain.value = i < 3 ? .5 : .2; o.connect(og); og.connect(lp); o.start(); nodes.push(o, lfo(.045 + i * .013, .22, og.gain));
+      });
+      nodes.push(lfo(.03, 160, lp.frequency));
+    },
     birds() { },
   };
   function buildGroup(scene) {
@@ -280,7 +356,7 @@
 
   /* ---- Kontrol ---- */
   const Amb = {
-    SCENES: Object.keys(SC).map(id => ({ id, name: SC[id].name, prev: SC[id].prev, sound: Object.keys(SC[id].snd).length > 0 })),
+    SCENES: ["cabin", "candle", "snow", "ocean", "wind", "night", "calm"].filter(id => SC[id]).map(id => ({ id, name: SC[id].name, prev: SC[id].prev, sound: Object.keys(SC[id].snd).length > 0, prem: !!SC[id].prem || !(id === "cabin" || id === "calm") })),
     scene: "cabin", cv: null, raf: 0, last: 0, t: 0, el: null, W: 0, H: 0, running: false,
     load() { try { const j = JSON.parse(localStorage.getItem("lx_amb") || "{}"); if (j.scene && SC[j.scene]) this.scene = j.scene; if (typeof j.vol === "number") Snd.vol = clamp(j.vol, 0, 1); this.snd = j.snd !== 0 } catch (e) { this.snd = true } },
     save() { try { localStorage.setItem("lx_amb", JSON.stringify({ scene: this.scene, vol: Snd.vol, snd: this.snd ? 1 : 0 })) } catch (e) { } },

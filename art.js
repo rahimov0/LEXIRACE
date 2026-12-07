@@ -62,6 +62,7 @@
     duel: () => path("M20 100L74 30", "none", C.ink, 11) + path("M20 100L74 30", "none", C.cream, 6) + path("M100 100L46 30", "none", C.ink, 11) + path("M100 100L46 30", "none", C.amber, 6) + poly([[70, 20], [88, 16], [78, 36]], C.sage) + poly([[50, 20], [32, 16], [42, 36]], C.coral),
     shuffle: () => path("M18 44h28q14 0 22 20t26 20h10", "none", C.ink, 8) + path("M18 44h28q14 0 22 20t26 20h10", "none", C.sage, 4) + poly([[104, 76], [116, 84], [104, 92]], C.sage) + path("M18 84h28q14 0 22-20t26-20h10", "none", C.ink, 8) + path("M18 84h28q14 0 22-20t26-20h10", "none", C.coral, 4) + poly([[104, 36], [116, 44], [104, 52]], C.coral),
     lv: () => cyl(60, 96, 40, 10, C.cream, C.sand) + cyl(60, 86, 28, 10, C.amber, C.amberD) + cyl(60, 76, 16, 10, C.sage, C.sageD),
+    tac: () => path("M22 100Q60 110 98 100L100 112Q60 122 20 112Z", C.amberD) + path("M20 96L24 52L46 72L60 36L74 72L96 52L100 96Q60 108 20 96Z", C.amber) + path("M30 92Q60 100 90 92", "none", C.creamL, 2.2) + sph(24, 46, 7, C.coral) + sph(60, 30, 8.5, C.sage) + sph(96, 46, 7, C.coral) + ell(60, 92, 6, 5, C.cream) + ell(38, 94, 3.6, 3.2, C.sage) + ell(82, 94, 3.6, 3.2, C.sage) + star(104, 24, 7, 3, 4, C.creamL) + star(14, 28, 5, 2.4, 4, C.creamL),
     genel: () => box(60, 94, 54, 44, 26, C.cream, C.sage, C.creamL).s + cyl(60, 62, 14, 14, C.amber, C.amberD),
   };
   window.art = (key, o) => {
