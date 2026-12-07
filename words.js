@@ -96,6 +96,8 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .wkr{display:flex;justify-content:space-between;margin-top:12px}.wkd{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px Inter;color:var(--mut)}.wkd i{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}.wkd.on i{background:var(--acc);border:none;box-shadow:0 3px 0 #9a6526}.wkd.cur span{color:var(--acc)}
 .ptest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:left;color:inherit}.pta{width:64px;height:64px}.pta svg{width:100%;height:100%}.ptx{flex:1;display:flex;flex-direction:column;gap:2px}.ptx b{font:600 17px Inter}.ptx span{font:400 13px Inter;color:var(--mut)}
 .pgear{position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.shov{position:fixed;inset:0;z-index:9999;background:rgba(10,8,6,.96);display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px);gap:16px;animation:fi .2s ease}.shx{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f3ede5;font-size:18px}.shp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}.shp img{max-height:100%;max-width:min(100%,380px);border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}.shl{color:var(--mut);font:500 15px Inter}.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:420px}.sha{display:flex;flex-direction:column;align-items:center;gap:8px;color:#f3ede5;background:none;border:0;padding:0}.sha span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}.sha:first-child span{background:var(--acc);color:#1b1206;border:0}.sha b{font:500 12px Inter;text-align:center}
+.mlist{margin:12px 0 4px;text-align:left;border-top:1px solid var(--line);padding-top:8px}.mrow{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;font:400 13.5px Inter}.mrow b{font-weight:600;color:var(--ink)}.mrow span{color:var(--mut);text-align:right}.mrow.ok b{color:#6fc59a}.mrow.src{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:8px}.mrow.src b{color:var(--acc)}
 .np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .np h2{font:600 11px Inter,sans-serif;letter-spacing:1.8px;margin:22px 4px 8px}.np .btn:not(.alt){border-radius:14px}.np .btn.alt{border-radius:14px}
@@ -203,30 +205,42 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
     else if (a === "mk") { const i = db.deck.findIndex(x => x.word === r[1]); if (i >= 0) db.deck.splice(i, 1); else db.deck.push({ id: r[0], word: r[1], level: r[14], def: r[3], clue: "", letter: r[1][0].toUpperCase() }); save(); const on = i < 0; b.classList.toggle("on", on); b.innerHTML = ic("mark", 24, on) }
   }
   async function shareCard(r) {
-    await document.fonts.ready.catch(() => { }); const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a2018"); g.addColorStop(1, "#120e0b"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    const rg = x.createRadialGradient(W / 2, 430, 20, W / 2, 430, 620); rg.addColorStop(0, "rgba(212,154,78,.22)"); rg.addColorStop(1, "rgba(212,154,78,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H);
-    x.textAlign = "center"; x.fillStyle = "#f3ede5";
-    const fit = (t, font, max) => { let sz = 190; do { x.font = font(sz); sz -= 6 } while (x.measureText(t).width > max && sz > 60); return sz };
-    fit(r[1], z => `600 ${z}px Corm, Georgia, serif`, 900); x.fillText(r[1], W / 2, 400);
-    x.fillStyle = "#d49a4e"; x.font = "500 44px Inter, sans-serif"; x.fillText(r[6] || "", W / 2, 480);
+    await document.fonts.ready.catch(() => { }); const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a2018"); g.addColorStop(1, "#0f0c09"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    try { const cv = window.Amb && Amb.cv; if (cv && cv.width > 10 && cv.height > 10) { const k = Math.max(W / cv.width, H / cv.height), w = cv.width * k, h = cv.height * k; x.drawImage(cv, (W - w) / 2, (H - h) / 2, w, h) } } catch (e) { }
+    const v = x.createLinearGradient(0, 0, 0, H); v.addColorStop(0, "rgba(10,8,6,.35)"); v.addColorStop(.5, "rgba(10,8,6,.25)"); v.addColorStop(1, "rgba(10,8,6,.6)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    x.textAlign = "center"; x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 24;
+    let sz = 210; do { x.font = `600 ${sz}px Corm, Georgia, serif`; sz -= 6 } while (x.measureText(r[1]).width > 900 && sz > 70);
+    x.fillStyle = "#f8f1e4"; x.fillText(r[1], W / 2, 720);
+    x.fillStyle = "#e9b86f"; x.font = "500 50px Inter, sans-serif"; x.fillText(r[6] || "", W / 2, 810);
     const wrap = (t, font, max, lh, y, col) => { x.font = font; x.fillStyle = col; const ws = String(t).split(" "); let l = "", n = 0; for (const w of ws) { const q = l ? l + " " + w : w; if (x.measureText(q).width > max && l) { x.fillText(l, W / 2, y + n * lh); l = w; n++ } else l = q } x.fillText(l, W / 2, y + n * lh); return y + n * lh };
-    let y = wrap(`(${POS[r[2]] || r[2]}) ${sense1(r[3])}`, "500 46px Inter, sans-serif", 860, 62, 600, "#f3ede5");
-    if (r[4]) wrap(`“${r[4]}”`, "italic 600 44px Corm, Georgia, serif", 860, 58, y + 120, "rgba(243,237,229,.62)");
-    x.strokeStyle = "rgba(255,255,255,.12)"; x.lineWidth = 2; x.beginPath(); x.moveTo(300, 1120); x.lineTo(780, 1120); x.stroke();
-    await new Promise(res => { const im = new Image(); im.onload = () => { x.drawImage(im, W / 2 - 150, 1160, 80, 80); res() }; im.onerror = res; im.src = LOGO.mk });
-    x.textAlign = "left"; x.fillStyle = "#f3ede5"; x.font = "600 60px Corm, Georgia, serif"; x.fillText("Lexi", W / 2 - 52, 1218); const lw = x.measureText("Lexi").width; x.fillStyle = "#d49a4e"; x.fillText("Race", W / 2 - 52 + lw, 1218);
-    x.textAlign = "center"; x.fillStyle = "rgba(243,237,229,.45)"; x.font = "500 28px Inter, sans-serif"; x.fillText("lexirace.rahimov.tr", W / 2, 1290);
+    let y = wrap(`(${POS[r[2]] || r[2]}) ${sense1(r[3])}`, "500 58px Inter, sans-serif", 900, 76, 950, "#f8f1e4");
+    if (r[4]) wrap(r[4], "italic 600 54px Corm, Georgia, serif", 880, 70, y + 130, "rgba(248,241,228,.85)");
+    x.shadowBlur = 0; const pw = 600, ph = 130, px = (W - pw) / 2, py = 1560;
+    x.fillStyle = "rgba(20,16,12,.62)"; x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 2; x.beginPath(); x.roundRect(px, py, pw, ph, 36); x.fill(); x.stroke();
+    await new Promise(res => { const im = new Image(); im.onload = () => { x.save(); x.beginPath(); x.roundRect(px + 22, py + 22, 86, 86, 22); x.clip(); x.drawImage(im, px + 22, py + 22, 86, 86); x.restore(); res() }; im.onerror = res; im.src = LOGO.mk });
+    x.textAlign = "left"; x.fillStyle = "#f8f1e4"; x.font = "600 54px Corm, Georgia, serif"; x.fillText("Lexi", px + 134, py + 66); const lw = x.measureText("Lexi").width; x.fillStyle = "#e9b86f"; x.fillText("Race", px + 134 + lw, py + 66);
+    x.fillStyle = "rgba(248,241,228,.7)"; x.font = "500 30px Inter, sans-serif"; x.fillText("lexirace.rahimov.tr", px + 134, py + 106);
     return new Promise(res => c.toBlob(res, "image/png"));
   }
   async function share(r) {
-    const t = `${r[1]} ${r[6] || ""}\n(${POS[r[2]] || r[2]}) ${r[3]}\n“${r[4]}”\n\nLexiRace · https://lexirace.rahimov.tr`;
-    try {
-      const bl = await shareCard(r), f = new File([bl], r[1] + ".png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: "LexiRace · lexirace.rahimov.tr" }); return }
-    } catch (e) { if (e && e.name === "AbortError") return }
-    try { if (navigator.share) { await navigator.share({ text: t }); return } } catch (e) { if (e && e.name === "AbortError") return }
-    try { await navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } catch (e) { }
+    const T = `${r[1]} ${r[6] || ""}\n(${POS[r[2]] || r[2]}) ${r[3]}\n“${r[4]}”\n\nLexiRace · https://lexirace.rahimov.tr`;
+    const ov = document.createElement("div"); ov.className = "shov"; ov.innerHTML = `<button class="shx" aria-label="Kapat">✕</button><div class="shp"><div class="shl">Hazırlanıyor…</div></div><div class="shg"></div>`; document.body.appendChild(ov);
+    const close = () => { try { URL.revokeObjectURL(ov._u) } catch (e) { } ov.remove() }; ov.querySelector(".shx").onclick = close;
+    let bl = null; try { bl = await shareCard(r) } catch (e) { }
+    if (!bl) { ov.querySelector(".shl").textContent = "Görsel hazırlanamadı"; return }
+    ov._u = URL.createObjectURL(bl); ov.querySelector(".shp").innerHTML = `<img src="${ov._u}" alt="">`;
+    const I_ = d => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const acts = [["send", "Paylaş", I_('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')], ["save", "Görseli kaydet", I_('<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>')], ["copy", "Metni kopyala", I_('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')], ["msg", "Mesajlar", I_('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>')]];
+    ov.querySelector(".shg").innerHTML = acts.map(([k, t, ic_]) => `<button class="sha" data-a="${k}"><span>${ic_}</span><b>${t}</b></button>`).join("");
+    const file = () => new File([bl], r[1] + ".png", { type: "image/png" });
+    const sendFile = async () => { try { const f = file(); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: "LexiRace · lexirace.rahimov.tr" }); return true } } catch (e) { if (e && e.name === "AbortError") return true } return false };
+    ov.querySelector(".shg").onclick = async e => {
+      const b = e.target.closest("[data-a]"); if (!b) return; const k = b.dataset.a;
+      if (k === "send" || k === "save") { if (!await sendFile()) { try { await navigator.share({ text: T }) } catch (e2) { try { await navigator.clipboard.writeText(T); toastMsg("Kopyalandı") } catch (e3) { } } } }
+      else if (k === "copy") { try { await navigator.clipboard.writeText(T); toastMsg("Kopyalandı") } catch (e2) { } }
+      else if (k === "msg") { location.href = "sms:&body=" + encodeURIComponent(T) }
+    };
   }
   function toastMsg(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:9px 16px;border-radius:18px;font:600 13px Inter,sans-serif;z-index:99"; document.body.appendChild(d); setTimeout(() => d.remove(), 1600) }
 
@@ -379,22 +393,25 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   const dAct = d => (wv().day[d] || 0) >= 5 || dDone(d);
   function wvStreak() { let d = istDate(); if (!dAct(d)) d = dprev(d); let n = 0; while (n < 4000 && dAct(d)) { n++; d = dprev(d) } return n }
   function weekDays() { const t = new Date(istDate() + "T12:00:00Z"), wd = (t.getUTCDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => { const x = new Date(t); x.setUTCDate(t.getUTCDate() - wd + i); return x.toISOString().slice(0, 10) }) }
+  const DNAMES = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"], CHK = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function streakWeek() {
+    const st = wvStreak(), today = istDate(), dadd = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) };
+    let first = today; if (st > 0) { const d = dAct(today) ? today : dprev(today); first = dadd(dadd(d, -(st - 1)), 7 * Math.floor((st - 1) / 7)) }
+    const wk = Array.from({ length: 7 }, (_, i) => dadd(first, i)), today_ = today;
+    const html = wk.map(d => { const on = dAct(d), cur = d === today_; return `<div class="wkd${on ? " on" : ""}${cur ? " cur" : ""}"><span>${DNAMES[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? CHK : ""}</i></div>` }).join("");
+    return { st, html };
+  }
   function streakPop() {
-    if (document.getElementById("ov") || !document.getElementById("wv")) return; const n = wvStreak(), today = istDate(), L = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
+    if (document.getElementById("ov") || !document.getElementById("wv")) return; const { st: n, html } = streakWeek();
     const o = document.createElement("div"); o.className = "ov"; o.id = "ov";
-    o.innerHTML = `<div class="card" style="text-align:center;max-width:340px"><div style="color:var(--acc)">${I("flame", 64)}</div><div class="wdh" style="font-size:56px;margin:0">${n}</div><h3 style="margin:2px 0 14px">${n > 1 ? n + " günlük seri!" : "Seri başladı!"}</h3>
-<div style="display:flex;justify-content:space-between;gap:4px;margin-bottom:12px">${weekDays().map((d, i) => `<div style="flex:1"><div class="note" style="font-size:11px;${d === today ? "color:var(--ink);font-weight:700" : ""}">${L[i]}</div><div style="margin:5px auto 0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:${dAct(d) ? "var(--acc)" : "var(--grey)"};color:${dAct(d) ? "var(--accd)" : "transparent"};${d === today ? "outline:2px solid var(--acc);outline-offset:2px" : ""}">${ic("check", 18)}</div></div>`).join("")}</div>
-<p class="note" style="margin:0 0 14px">Her gün en az 5 kelime gör ya da günlük mücadeleyi oyna, serin devam etsin.</p><button class="btn cta" id="stk" style="margin-top:0">Yarın da buradayım</button></div>`;
+    o.innerHTML = `<div class="card pstreak" style="text-align:center;max-width:340px;width:90%;background:#1d1812;border-color:rgba(212,154,78,.35)"><div class="psa" style="margin:0 auto">${art("seri")}</div><div class="psn" style="margin-top:4px">${n}</div><h3 style="margin:4px 0 16px;font:600 22px Cormorant,Georgia,serif">${n > 1 ? n + ". gün! Serin devam ediyor" : "Seri başladı!"}</h3><div class="wkr">${html}</div><p class="note" style="margin:14px 0">Her gün 5 kelime gör ya da bir yolculuk bölümü bitir.</p><button class="btn cta" id="stk" style="margin-top:0">Yarın da buradayım</button></div>`;
     document.body.appendChild(o); $("#stk").onclick = () => o.remove();
   }
 
   /* ---- Profil: kelime ilerlemesi ---- */
   window.wvProfile = () => {
-    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, st = wvStreak(), today = istDate(), DN = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"];
-    const dadd = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) };
-    let first = today; if (st > 0) { let d = dAct(today) ? today : dprev(today); first = dadd(d, -(st - 1)); first = dadd(first, 7 * Math.floor((st - 1) / 7)) }
-    const wk = Array.from({ length: 7 }, (_, i) => dadd(first, i));
-    const days = wk.map((d, i) => { const on = dAct(d), cur = d === today; return `<div class="wkd${on ? " on" : ""}${cur ? " cur" : ""}"><span>${DN[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</i></div>` }).join("");
+    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, st = wvStreak();
+    const days = streakWeek().html;
     const tile = (k, a, n, s, big) => `<button class="at" data-pt="${k}"><div class="ata">${art(a)}</div><b>${n}</b><small>${s}</small></button>`;
     const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
     return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${art("seri")}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Gün sayılması için 5 kelime gör veya bir yolculuk bölümü bitir</p></div>
@@ -504,20 +521,22 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     let rows; try { rows = (await loadLv(lv)).concat(lv0 !== lv ? await loadLv(lv0) : []) } catch (e) { app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p><button class="btn alt" id="jb">Geri</button></div>`; $("#jb").onclick = menu; return }
     const base = rows.filter(r => r[9] && r[8] <= 1 && /^[a-z]{3,14}$/i.test(r[1]) && short(r[3]).length <= 40), all = base;
     let q = [], name = "";
-    if (kind === "guess") { name = "Kelimeyi bul"; q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })) }
+    if (kind === "guess") { name = "Kelimeyi bul"; { const mean = {}; base.forEach(r => { mean[r[1].toLowerCase()] = sense1(r[3]) }); q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])), mean })) } }
     else if (kind === "gap") {
       name = "Boşluğu doldur";
       const ok = base.filter(r => r[4] && new RegExp("\\b" + r[1] + "\\w{0,3}\\b", "i").test(r[4]));
-      q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]])) }));
+      q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]])), mean: Object.fromEntries(base.map(r => [r[1].toLowerCase(), sense1(r[3])])) }));
     } else {
-      name = "Eş anlamlılar";
-      let SY = {}; try { SY = await (await fetch("data/w/syn.json")).json() } catch (e) { }
+      const ant = kind === "ant"; name = ant ? "Zıt anlamlılar" : "Eş anlamlılar";
+      let SY = {}; try { SY = await (await fetch(ant ? "data/w/ant.json" : "data/w/syn.json")).json() } catch (e) { }
       const lows = LVS.slice(0, Math.max(2, LVS.indexOf(lv) + 1)); let pool = []; try { for (const l of lows) pool = pool.concat(await loadLv(l)) } catch (e) { }
       const ok = pool.filter(r => r[9] && SY[r[1].toLowerCase() + "|" + r[2]]), anyW = pool.filter(r => r[9] && /^[a-z]{3,14}$/i.test(r[1]));
+      const mean = {}; anyW.forEach(r => { mean[r[1].toLowerCase()] = sense1(r[3]) });
       q = shuf(ok).slice(0, 10).map(w => {
-        const key = w[1].toLowerCase() + "|" + w[2], sy = SY[key], a = sy[Math.floor(Math.random() * sy.length)];
-        const bad = shuf(anyW.filter(x => x[2] === w[2] && x[1].toLowerCase() !== w[1].toLowerCase() && !sy.includes(x[1].toLowerCase()) && !(SY[x[1].toLowerCase() + "|" + x[2]] || []).includes(w[1].toLowerCase()))).slice(0, 3).map(x => x[1].toLowerCase());
-        return { t: "syn", w, a, o: shuf(bad.concat([a])) };
+        const sy = SY[w[1].toLowerCase() + "|" + w[2]], pick = sy[Math.floor(Math.random() * sy.length)], a = pick[0]; mean[a] = mean[a] || pick[1]; mean[w[1].toLowerCase()] = sense1(w[3]);
+        const names = sy.map(x => x[0]);
+        const bad = shuf(anyW.filter(x => x[2] === w[2] && x[1].toLowerCase() !== w[1].toLowerCase() && !names.includes(x[1].toLowerCase()))).slice(0, 3).map(x => x[1].toLowerCase());
+        return { t: ant ? "ant" : "syn", w, a, o: shuf(bad.concat([a])), mean };
       }).filter(x => x.o.length >= 3);
     }
     J = { lv, n: 0, li: 0, k: 0, chs: [], q, i: 0, hearts: 99, total: q.length, ws: [], type: kind, pr: true, kind, name, miss: 0 }; jQ();
@@ -546,21 +565,27 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   function jQ() {
     const D = J; if (!D) return; if (D.i >= D.q.length) return jEnd(true); if (D.hearts <= 0) return jEnd(false);
     const q = D.q[D.i]; if (q.t === "match") return jMatch(q);
-    const w = q.w, ans = q.a || w[1], ttl = { guess: "Kelimeyi bul", listen: "Dinle ve seç", type: "Kelimeyi yaz", gap: "Boşluğu doldur", syn: "Eş anlamlısını bul" }[q.t];
+    const w = q.w, ans = q.a || w[1], ttl = { guess: "Kelimeyi bul", ant: "Zıt anlamlısını bul", listen: "Dinle ve seç", type: "Kelimeyi yaz", gap: "Boşluğu doldur", syn: "Eş anlamlısını bul" }[q.t];
     const meaning = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:500 19px/1.4 Inter,sans-serif">${esc(sense1(w[3]))}<div class="note" style="margin-top:8px">(${POS[w[2]] || w[2]})</div></div>`;
     const opts = () => q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
     let body = "";
     if (q.t === "guess") body = meaning + opts();
     else if (q.t === "gap") body = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:600 23px/1.35 Cormorant,Georgia,serif">${esc(q.s)}<div class="note" style="margin-top:10px;font:500 13px Inter">${esc(short(w[3]))}</div></div>` + opts();
-    else if (q.t === "syn") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div><div class="note" style="margin-top:6px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div></div>` + opts();
+    else if (q.t === "syn" || q.t === "ant") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div><div class="note" style="margin-top:6px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div></div>` + opts();
     else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + opts();
     else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => i === 0 || !/[a-z]/i.test(c) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
     app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
     $("#jx").onclick = () => { J = null; D.pr ? menu() : journeyHome() };
+    const meanList = () => {
+      const M = q.mean || {}; if (!q.o) return "";
+      const rows = q.o.filter(o => M[String(o).toLowerCase()]).map(o => `<div class="mrow${o === ans ? " ok" : ""}"><b>${esc(o)}</b><span>${esc(M[String(o).toLowerCase()])}</span></div>`).join("");
+      const src = q.t === "syn" || q.t === "ant" ? `<div class="mrow src"><b>${esc(w[1])}</b><span>${esc(sense1(w[3]))}</span></div>` : "";
+      return rows ? `<div class="mlist">${src}${rows}</div>` : "";
+    };
     const done = ok => {
       const fb = $("#jfb"); if (!fb) return; if (ok) { D.i++; setTimeout(jQ, 550); return }
       D.miss = (D.miss || 0) + 1; if (!D.pr) { D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null, a: q.a, s: q.s }); D.total++ } D.i++;
-      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(ans)}</div><div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${q.t === "syn" ? "" : esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
+      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(ans)}</div>${meanList()}<div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${q.t === "syn" || q.t === "ant" ? "" : esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
       $("#jfs").onclick = () => spk1(ans); $("#jnx2").onclick = jQ; spk1(ans);
     };
     if (q.t === "type") {
