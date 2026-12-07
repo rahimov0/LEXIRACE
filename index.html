@@ -290,7 +290,7 @@ const WORDS=RAW.map(([id,word,level,def])=>({id,word,level,def,clue:CL[id]||"",l
 const cnt=lv=>WORDS.filter(w=>w.level===lv).length;
 const parse=lv=>{const o={};WORDS.filter(w=>w.level===lv).forEach(w=>(o[w.letter]=o[w.letter]||[]).push(w));return o};
 let CURPID0="";const K="lexirace:v3",KEY=()=>K+(CURPID0?":"+CURPID0:""),S={load(){try{return JSON.parse(localStorage.getItem(KEY()))||{}}catch(e){return{}}},save(d){try{localStorage.setItem(KEY(),JSON.stringify(d))}catch(e){}}};
-const DEF={mode:"voice",lv:"A1",accent:"US",sfx:true,auto:true,voice:"",theme:"auto",secs:10,rec:"",rule:"classic",ptt:false};
+const DEF={mode:"voice",lv:"A1",accent:"US",sfx:true,auto:false,voice:"",theme:"auto",secs:10,rec:"",rule:"classic",ptt:false};
 let db=Object.assign({games:[],recent:{},notebook:{},deck:[],unlocked:{},daily:{}},S.load());db.unlocked=db.unlocked||{};db.daily=db.daily||{};db.settings=Object.assign({},DEF,db.settings);
 let WGT=null,WGL="";function wgSync(){if(!NATIVE)return;clearTimeout(WGT);WGT=setTimeout(()=>{try{const j=JSON.stringify((db.deck||[]).slice(0,60).map(c=>({w:c.word,m:c.exp||""})));if(j===WGL)return;WGL=j;Capacitor.nativePromise("WidgetBridge","setDeck",{json:j}).catch(()=>{WGL=""})}catch(e){}},600)}
 const save=()=>{S.save(db);try{schedPush()}catch(e){}try{wgSync()}catch(e){}};
@@ -308,7 +308,8 @@ const UL=LEVELS.map(l=>l[0]),NEED=13;
 const isUnlocked=lv=>lv==="A1"||!!db.unlocked[lv];
 function lvStats(lv){const g=db.games.filter(x=>x.lv===lv&&!x.hard),n=g.length,c=g.reduce((a,x)=>a+x.c,0),w=g.reduce((a,x)=>a+(x.w||0)+(x.t||0),0),best=Math.max(0,...g.map(x=>x.c));return{n,c,w,best,acc:n?Math.round(c/(n*26)*100):0,bestPct:Math.round(best/26*100)}}
 function checkUnlock(lv){const nx=UL[UL.indexOf(lv)+1];if(!nx||isUnlocked(nx))return null;if(db.games.some(x=>x.lv===lv&&!x.hard&&x.c>=NEED)){db.unlocked[nx]=Date.now();return nx}return null}
-UL.forEach(l=>checkUnlock(l));if(!isUnlocked(db.settings.lv))db.settings.lv="A1";save();
+UL.forEach(l=>checkUnlock(l));if(!isUnlocked(db.settings.lv))db.settings.lv="A1";if(!db.settings.autoM){db.settings.auto=false;db.settings.autoM=1}save();
+const addCard=(word,def,level,id)=>{if(db.deck.some(x=>x.word===word))return false;db.deck.push({id:id||("c-"+word),word,level:level||"",def:def||"",clue:"",letter:String(word)[0].toUpperCase()});save();return true};
 
 const applyTheme=()=>{document.documentElement.dataset.theme="dark"};applyTheme();
 // ---- audio: sound effects (WebAudio) and voice (speechSynthesis, female voice preferred)
@@ -324,10 +325,9 @@ let UT=null,spk=0,lastSp=0;
 function speakNow(t,again,id,done){if(id!==spk){done&&done();return}const rem=again===true?2:(+again||0);const ss=speechSynthesis,u=UT=new SpeechSynthesisUtterance(t),v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=db.settings.accent==="UK"?"en-GB":"en-US";u.rate=window.SPRATE||.9;u.volume=1;let ok=false,fin=false;
  const end=()=>{if(fin)return;fin=true;lastSp=Date.now();if(UT===u)UT=null;done&&done()};u.onstart=()=>{ok=true;lastSp=Date.now()};u.onend=end;
  u.onerror=e=>{if(rem>0&&e.error!=="canceled"&&e.error!=="interrupted"){fin=true;setTimeout(()=>speak(t,rem-1,true,done),150)}else end()};
- try{ss.resume()}catch(e){}ss.speak(u);setTimeout(()=>{if(id===spk&&!ok&&rem>0&&!fin){fin=true;speak(t,rem-1,true,done)}},900);setTimeout(end,Math.min(7000,1800+t.length*200))}
-function speak(t,again=true,warm=false,done){try{const ss=speechSynthesis;if(!Mic.rec)audS("playback");ss.cancel();const id=++spk;
- if(!warm&&Date.now()-lastSp>1500){const w=new SpeechSynthesisUtterance(" ");w.volume=0;let go=false;const nx=()=>{if(go)return;go=true;setTimeout(()=>speakNow(t,again,id,done),130)};w.onend=nx;w.onerror=nx;setTimeout(()=>{if(id===spk){try{ss.speak(w)}catch(e){nx()}}},90);setTimeout(nx,500)}
- else setTimeout(()=>speakNow(t,again,id,done),110)}catch(e){done&&done()}}
+ try{ss.resume()}catch(e){}ss.speak(u);setTimeout(()=>{if(id===spk&&!ok&&rem>0&&!fin){fin=true;speak(t,rem-1,true,done)}},2200);setTimeout(end,Math.min(7000,1800+t.length*200))}
+function speak(t,again=true,warm=false,done){try{const ss=speechSynthesis;if(Mic.used&&!Mic.rec){Mic.used=false;audS("playback")}const busy=ss.speaking||ss.pending;if(busy)ss.cancel();const id=++spk;
+ if(busy)setTimeout(()=>speakNow(t,again,id,done),70);else speakNow(t,again,id,done)}catch(e){done&&done()}}
 const say=t=>new Promise(r=>speak(t,true,false,r));
 // ---- answer validator (strict, no fuzzy matching)
 const DIG=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
@@ -793,7 +793,7 @@ function judge(h0,w,conf,typed){const h=h0.map(norm).filter(Boolean);if(!h.lengt
 // ---- mikrofon servisi: tek oturum, kapanışı beklenebilir
 const audS=t=>{try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}};window.audS=audS;
 const Mic={rec:null,
- start(lang,h,once){lastSp=0;audS("play-and-record");const r=new SR();r.lang=lang;r.interimResults=true;r.maxAlternatives=5;r.continuous=!once;r.onstart=h.start;r.onspeechstart=h.speech;r.onresult=h.result;r.onerror=h.error;r.onend=()=>{if(Mic.rec===r){Mic.rec=null;h.end()}};Mic.rec=r;try{r.start()}catch(e){Mic.rec=null;h.error({error:"start"})}},
+ start(lang,h,once){lastSp=0;this.used=true;audS("play-and-record");const r=new SR();r.lang=lang;r.interimResults=true;r.maxAlternatives=5;r.continuous=!once;r.onstart=h.start;r.onspeechstart=h.speech;r.onresult=h.result;r.onerror=h.error;r.onend=()=>{if(Mic.rec===r){Mic.rec=null;h.end()}};Mic.rec=r;try{r.start()}catch(e){Mic.rec=null;h.error({error:"start"})}},
  stop(){const r=this.rec;this.rec=null;if(!r)return Promise.resolve();return new Promise(res=>{const t=setTimeout(()=>{audS("playback");res()},600),d=()=>{clearTimeout(t);audS("playback");res()};r.onend=d;r.onerror=d;r.onresult=r.onspeechstart=null;try{r.abort()}catch(e){d()}})}};
 function block(msg){const o=document.createElement("div");o.className="ov";o.id="ov";o.innerHTML=`<div class="card"><h2>Sesli mod kullanılamıyor</h2><p class="note">${msg}</p><button class="btn" id="tw">${I("pen",16)} Yazılı Modda Başla</button><button class="btn alt" id="cx" style="margin-top:8px">Vazgeç</button></div>`;document.body.appendChild(o);$("#tw").onclick=()=>{o.remove();start("type",DYF)};$("#cx").onclick=()=>o.remove()}
 let DYF=false,MICSESS=false;
@@ -841,7 +841,7 @@ function enableTyping(){if($("#tin")||!G)return;const bw=$("#bw"),i=document.cre
  const act=()=>{const g=G;return g&&!g.lock&&/^(listen|hear)$/.test(g.phase)},submit=()=>{if(!act()||!i.value.trim())return;const g=G,w=g.seq[g.i];clearTimeout(g.at);finish(judge(w.hard?[i.value]:[i.value,w.letter+i.value],w,0,true)==="ok"?"ok":"wrong",i.value)};
  i.oninput=()=>{const g=G;if(!g)return;fillBoxes(i.value);if(!act())return;clearTimeout(g.at);const w=g.seq[g.i],p=typedParts(i.value,w);if(p.ans===p.t){submit();return}if(p.r.length>=p.t.length-1)g.at=setTimeout(submit,700)};
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();submit()}};bw.onclick=()=>i.focus({preventScroll:true});i.focus({preventScroll:true})}
-function stop(){try{wmStop()}catch(e){}if(!Mic.rec)audS("playback");document.body.style.overflow="";const o=document.getElementById("ov");if(o)o.remove();if(!G)return;clearInterval(G.tm);clearTimeout(G.nx);clearTimeout(G.gt);clearTimeout(G.at);Mic.stop();G=null}
+function stop(){try{wmStop()}catch(e){}if(Mic.used&&!Mic.rec){Mic.used=false;audS("playback")}document.body.style.overflow="";const o=document.getElementById("ov");if(o)o.remove();if(!G)return;clearInterval(G.tm);clearTimeout(G.nx);clearTimeout(G.gt);clearTimeout(G.at);Mic.stop();G=null}
 function pause(){const g=G;if(!g||g.daily||g.mp||g.lock||!/^(listen|hear)$/.test(g.phase))return;g.phase="pause";g.left=Math.max(0,g.end-performance.now());clearInterval(g.tm);Mic.stop();stat("check","Duraklatıldı");const sx=$("#stat");if(sx)sx.className="stat";
  const o=document.createElement("div");o.className="ov";o.id="ov";o.innerHTML=`<div class="card"><h2>Duraklatıldı</h2><p class="note">Kalan süre: ${Math.ceil(g.left/1000)} sn</p><button class="btn" id="rs">${I("play",16)} Devam Et</button>${g.daily?"":`<button class="btn alt" id="rt" style="margin-top:8px">${I("refresh",16)} Yeniden Başla</button>`}<button class="btn alt" id="mn" style="margin-top:8px">${I("home",16)} Ana Menüye Çık</button></div>`;document.body.appendChild(o);
  $("#rs").onclick=resume;const rt=$("#rt");if(rt)rt.onclick=()=>{o.remove();AD.games++;adBetween(()=>start(g.mode,null,null,g.pool),true)};$("#mn").onclick=()=>{o.remove();menu()}}
@@ -970,7 +970,7 @@ function wmRecord(){const m=WM;if(!m||!m.matches)return;const W=WM0(),b=W.best[m
 function wmTap(b){const m=WM;if(!m||m.lock||m.over||b.classList.contains("ok"))return;const sd=b.dataset.s,id=b.dataset.id,root=app,sel=m.sel;
  if(!sel||sel.s===sd){const was=sel&&sel.id===id&&sel.s===sd;root.querySelectorAll(`#w${sd} .wmc.sel`).forEach(x=>x.classList.remove("sel"));if(was){m.sel=null}else{b.classList.add("sel");m.sel={s:sd,id}}return}
  const lid=sd==="l"?id:sel.id,rid=sd==="r"?id:sel.id,lb=root.querySelector(`#wl .wmc[data-id="${lid}"]`),rb=root.querySelector(`#wr .wmc[data-id="${rid}"]`);
- if(lid===rid){lb.classList.remove("sel");rb.classList.remove("sel");lb.classList.add("ok");rb.classList.add("ok");m.sel=null;m.done++;m.matches++;if(m.done<m.n)m.tl+=1;if(db.settings.sfx)sfx.ok();const w=m.words.find(x=>x.id===lid);try{if(w&&db.settings.auto)speak(w.word,false)}catch(e){}
+ if(lid===rid){lb.classList.remove("sel");rb.classList.remove("sel");lb.classList.add("ok");rb.classList.add("ok");m.sel=null;m.done++;m.matches++;if(m.done<m.n)m.tl+=1;if(db.settings.sfx)sfx.ok();const w=m.words.find(x=>x.id===lid);
   $("#wpt").textContent=m.done+"/"+m.n;wmPaint();if(m.done===m.n)wmStageEnd()}
  else{m.wrong++;m.sm++;m.bad[lid]=1;m.hardSet[lid]=1;m.lives--;m.lock=true;if(db.settings.sfx)sfx.bad();const W=WM0(),r=W.w[lid]||(W.w[lid]=[0,0,Date.now()]);r[1]++;r[2]=Date.now();
   lb.classList.add("bad");rb.classList.add("bad");const e=$("#wml");if(e){e.innerHTML=wmHearts();e.classList.add("shk")}
@@ -988,8 +988,8 @@ function wmOver(why){const m=WM;if(!m||m.over)return;if((why==="time"||why==="li
  const W=WM0(),b=W.best[m.g],reached=m.stage,hs=Object.keys(m.hardSet).map(id=>WORDS.find(w=>w.id===id)).filter(Boolean);
  app.innerHTML=`<div class="in"><div class="card hero"><h1 style="margin:0 0 4px">${why==="win"?"Tamamladın! 🎉":"Oyun bitti"}</h1><p class="note" style="margin:0 0 12px">${why==="win"?"5 aşamanın hepsini bitirdin.":why==="time"?"Süre doldu.":"Haklarının hepsini kullandın."}</p>
  <div class="kpis">${[["Aşama",reached],["Doğru",m.matches],["Yanlış",m.wrong],["Süre",wmTime(m.el)]].map(([t,v])=>`<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("")}</div>${b&&m.matches>0&&b[0]===reached&&b[1]===m.matches?`<p class="note" style="margin:10px 0 0;color:var(--green)"><b>Yeni rekor!</b></p>`:`<p class="note" style="margin:10px 0 0">${b?`En iyi: Aşama ${b[0]} · ${b[1]} eşleşme`:"Henüz rekorun yok"}</p>`}</div>
- ${hs.length?`<div class="card"><b style="font-size:14px">Zorlandığın kelimeler</b><p class="note" style="margin:2px 0 8px">Bunlar sonraki oyunlarda daha sık gelecek.</p>${hs.map(w=>`<div class="row2" style="padding:5px 0;border-top:1px solid var(--line)"><span>${esc(wmLabel(w))}</span><b>${esc(w.word)}</b></div>`).join("")}</div>`:""}
- <button class="btn cta" id="wag">${I("refresh",16)}Tekrar Oyna</button><button class="btn alt" id="wmn" style="margin-top:10px">Word Match Ana Sayfa</button></div>${nav("m")}`;bindNav();
+ ${hs.length?`<div class="card"><b style="font-size:14px">Zorlandığın kelimeler</b><p class="note" style="margin:2px 0 8px">Bunlar sonraki oyunlarda daha sık gelecek.</p>${hs.map(w=>`<div class="row2" style="padding:5px 0;border-top:1px solid var(--line)"><span>${esc(wmLabel(w))}</span><b>${esc(w.word)}</b><button class="wmadd" data-w="${esc(w.id)}" style="background:none;border:1px solid var(--line);color:var(--acc);border-radius:10px;padding:4px 10px;font:600 12px Inter">+ Kart</button></div>`).join("")}<button class="btn alt" id="wmall" style="margin-top:10px">Hepsini kartlara ekle</button></div>`:""}
+ <button class="btn cta" id="wag">${I("refresh",16)}Tekrar Oyna</button><button class="btn alt" id="wmn" style="margin-top:10px">Word Match Ana Sayfa</button></div>${nav("m")}`;bindNav();app.querySelectorAll(".wmadd").forEach(b=>b.onclick=()=>{const w=WORDS.find(x=>x.id===b.dataset.w);if(w){addCard(w.word,w.def,w.level,w.id);b.textContent="✓ Eklendi";b.disabled=true}});{const a=$("#wmall");if(a)a.onclick=()=>{hs.forEach(w=>addCard(w.word,w.def,w.level,w.id));a.textContent="✓ Kartlara eklendi";a.disabled=true}}
  $("#wag").onclick=()=>adBetween(()=>wmStart(m.g),true);$("#wmn").onclick=()=>{wmStop();wmHome()};WM=null}
 // ---- 1v1 Word Match (ilk eşleştiren puanı alır)
 const isWMlv=k=>/^WM[ABC]$/.test(k||"");
@@ -1018,7 +1018,7 @@ function wmdTap(b){const D=DU;if(!D||!D.wm||D.ended)return;const m=D.wm,cl=m.cl|
  const sd=b.dataset.s,id=b.dataset.id,sel=m.sel;
  if(!sel||sel.s===sd){const was=sel&&sel.id===id&&sel.s===sd;app.querySelectorAll(`#w${sd} .wmc.sel`).forEach(x=>x.classList.remove("sel"));if(was){m.sel=null}else{b.classList.add("sel");m.sel={s:sd,id}}return}
  const lid=sd==="l"?id:sel.id,rid=sd==="r"?id:sel.id,lb=app.querySelector(`#wl .wmc[data-id="${lid}"]`),rb=app.querySelector(`#wr .wmc[data-id="${rid}"]`);m.sel=null;
- if(lid===rid){lb.classList.remove("sel");rb.classList.remove("sel");try{RT.m.set(rr(`rooms/${D.code}/claims/${lid}`),D.uid).catch(()=>{})}catch(e){}if(db.settings.sfx)sfx.ok();const w=m.stages[m.st].ws.find(x=>x.id===lid);try{if(w&&db.settings.auto)speak(w.word,false)}catch(e){}}
+ if(lid===rid){lb.classList.remove("sel");rb.classList.remove("sel");try{RT.m.set(rr(`rooms/${D.code}/claims/${lid}`),D.uid).catch(()=>{})}catch(e){}if(db.settings.sfx)sfx.ok();const w=m.stages[m.st].ws.find(x=>x.id===lid);}
  else{m.wrong++;m.lockT=performance.now()+1000;if(db.settings.sfx)sfx.bad();try{RT.m.set(rr(`rooms/${D.code}/wrong/${D.uid}`),m.wrong).catch(()=>{})}catch(e){}
   lb.classList.add("bad");rb.classList.add("bad");setTimeout(()=>{lb.classList.remove("bad","sel");rb.classList.remove("bad","sel")},1000)}}
 function wmdEnd(why){const D=DU;if(!D||D.ended)return;D.ended=true;D.why=why;if(D.wm){clearTimeout(D.wm.adv);clearInterval(D.wm.cd)}document.body.style.overflow="";if(db.settings.sfx)sfx.end();wmdResults()}

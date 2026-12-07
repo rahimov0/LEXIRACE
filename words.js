@@ -97,6 +97,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .ptest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:left;color:inherit}.pta{width:64px;height:64px}.pta svg{width:100%;height:100%}.ptx{flex:1;display:flex;flex-direction:column;gap:2px}.ptx b{font:600 17px Inter}.ptx span{font:400 13px Inter;color:var(--mut)}
 .pgear{position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .shov{position:fixed;inset:0;z-index:9999;background:rgba(10,8,6,.96);display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px);gap:16px;animation:fi .2s ease}.shx{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f3ede5;font-size:18px}.shp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}.shp img{max-height:100%;max-width:min(100%,380px);border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}.shl{color:var(--mut);font:500 15px Inter}.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:420px}.sha{display:flex;flex-direction:column;align-items:center;gap:8px;color:#f3ede5;background:none;border:0;padding:0}.sha span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}.sha:first-child span{background:var(--acc);color:#1b1206;border:0}.sha b{font:500 12px Inter;text-align:center}
+.rv{display:flex;gap:12px;align-items:center;text-align:left;padding:13px 14px;margin:8px 0;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.rv.ok{border-color:#5ba680;background:rgba(91,166,128,.10)}.rv.bad{border-color:#cf6a58;background:rgba(207,106,88,.10)}.rv .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rv .rt b{font:600 17px Inter;color:var(--ink)}.rv .rt i{font:400 13px Inter;color:var(--acc);font-style:normal}.rv .rt span{font:400 13.5px/1.35 Inter;color:var(--mut)}.rsp{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--grey);color:var(--acc);display:flex;align-items:center;justify-content:center}
 .mlist{margin:12px 0 4px;text-align:left;border-top:1px solid var(--line);padding-top:8px}.mrow{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;font:400 13.5px Inter}.mrow b{font-weight:600;color:var(--ink)}.mrow span{color:var(--mut);text-align:right}.mrow.ok b{color:#6fc59a}.mrow.src{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:8px}.mrow.src b{color:var(--acc)}
 .np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -520,26 +521,27 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     const lv = LVS[Math.max(0, Math.min(5, jBase()))], lv0 = LVS[Math.max(0, LVS.indexOf(lv) - 1)];
     let rows; try { rows = (await loadLv(lv)).concat(lv0 !== lv ? await loadLv(lv0) : []) } catch (e) { app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p><button class="btn alt" id="jb">Geri</button></div>`; $("#jb").onclick = menu; return }
     const base = rows.filter(r => r[9] && r[8] <= 1 && /^[a-z]{3,14}$/i.test(r[1]) && short(r[3]).length <= 40), all = base;
-    let q = [], name = "";
-    if (kind === "guess") { name = "Kelimeyi bul"; { const mean = {}; base.forEach(r => { mean[r[1].toLowerCase()] = sense1(r[3]) }); q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])), mean })) } }
+    let q = [], name = "", extra = [];
+    if (kind === "guess") { name = "Kelimeyi bul"; { q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })) } }
     else if (kind === "gap") {
       name = "Boşluğu doldur";
       const ok = base.filter(r => r[4] && new RegExp("\\b" + r[1] + "\\w{0,3}\\b", "i").test(r[4]));
-      q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]])), mean: Object.fromEntries(base.map(r => [r[1].toLowerCase(), sense1(r[3])])) }));
+      q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]]))}));
     } else {
       const ant = kind === "ant"; name = ant ? "Zıt anlamlılar" : "Eş anlamlılar";
       let SY = {}; try { SY = await (await fetch(ant ? "data/w/ant.json" : "data/w/syn.json")).json() } catch (e) { }
       const lows = LVS.slice(0, Math.max(2, LVS.indexOf(lv) + 1)); let pool = []; try { for (const l of lows) pool = pool.concat(await loadLv(l)) } catch (e) { }
       const ok = pool.filter(r => r[9] && SY[r[1].toLowerCase() + "|" + r[2]]), anyW = pool.filter(r => r[9] && /^[a-z]{3,14}$/i.test(r[1]));
-      const mean = {}; anyW.forEach(r => { mean[r[1].toLowerCase()] = sense1(r[3]) });
+      extra = anyW.concat(pool.filter(r => r[9]));
       q = shuf(ok).slice(0, 10).map(w => {
-        const sy = SY[w[1].toLowerCase() + "|" + w[2]], pick = sy[Math.floor(Math.random() * sy.length)], a = pick[0]; mean[a] = mean[a] || pick[1]; mean[w[1].toLowerCase()] = sense1(w[3]);
+        const sy = SY[w[1].toLowerCase() + "|" + w[2]], pick = sy[Math.floor(Math.random() * sy.length)], a = pick[0]; const ex = {}; if (!extra.some(r => r[1].toLowerCase() === a)) ex[a] = [null, a, null, pick[1], null, null, ""];
         const names = sy.map(x => x[0]);
         const bad = shuf(anyW.filter(x => x[2] === w[2] && x[1].toLowerCase() !== w[1].toLowerCase() && !names.includes(x[1].toLowerCase()))).slice(0, 3).map(x => x[1].toLowerCase());
-        return { t: ant ? "ant" : "syn", w, a, o: shuf(bad.concat([a])), mean };
+        return { t: ant ? "ant" : "syn", w, a, o: shuf(bad.concat([a])), ex };
       }).filter(x => x.o.length >= 3);
     }
-    J = { lv, n: 0, li: 0, k: 0, chs: [], q, i: 0, hearts: 99, total: q.length, ws: [], type: kind, pr: true, kind, name, miss: 0 }; jQ();
+    const info = {}; base.forEach(r => { info[r[1].toLowerCase()] = r }); extra.forEach(r => { info[r[1].toLowerCase()] = info[r[1].toLowerCase()] || r }); q.forEach(x => { if (x.ex) Object.assign(info, x.ex) });
+    J = { lv, n: 0, li: 0, k: 0, chs: [], q, i: 0, hearts: 99, total: q.length, ws: [], type: kind, pr: true, kind, name, miss: 0, info }; jQ();
   }
 
   /* ---- adım oyunları ---- */
@@ -552,7 +554,8 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     else if (type === "listen") q = shuf(ws.map(w => ({ t: "listen", w, o: shuf(eng(all, w, 3).concat([w[1]])) })));
     else if (type === "type") q = shuf(ws.map(w => ({ t: "type", w })));
     else if (type === "match") { const r = shuf(ws.slice()); q = [{ t: "match", ws: r.slice(0, 4) }, { t: "match", ws: r.slice(4) }] }
-    J = { lv, n, li, k, chs, q, i: 0, hearts: 3, total: q.length, ws, type };
+    const info = {}; all.forEach(r => { info[r[1].toLowerCase()] = r }); ws.forEach(r => { info[r[1].toLowerCase()] = r });
+    J = { lv, n, li, k, chs, q, i: 0, hearts: 3, total: q.length, ws, type, info };
     if (type === "learn") return jLearn(); jQ();
   }
   const jHead = (D, prog) => `<div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${prog * 100}%;background:var(--acc);transition:width .3s"></div></div>${D.type === "learn" || D.pr ? "" : `<span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(Math.max(0, D.hearts))}</span>`}</div>`;
@@ -576,17 +579,19 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => i === 0 || !/[a-z]/i.test(c) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
     app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
     $("#jx").onclick = () => { J = null; D.pr ? menu() : journeyHome() };
-    const meanList = () => {
-      const M = q.mean || {}; if (!q.o) return "";
-      const rows = q.o.filter(o => M[String(o).toLowerCase()]).map(o => `<div class="mrow${o === ans ? " ok" : ""}"><b>${esc(o)}</b><span>${esc(M[String(o).toLowerCase()])}</span></div>`).join("");
-      const src = q.t === "syn" || q.t === "ant" ? `<div class="mrow src"><b>${esc(w[1])}</b><span>${esc(sense1(w[3]))}</span></div>` : "";
-      return rows ? `<div class="mlist">${src}${rows}</div>` : "";
-    };
-    const done = ok => {
-      const fb = $("#jfb"); if (!fb) return; if (ok) { D.i++; setTimeout(jQ, 550); return }
-      D.miss = (D.miss || 0) + 1; if (!D.pr) { D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null, a: q.a, s: q.s }); D.total++ } D.i++;
-      fb.innerHTML = `<div class="card" style="border-color:#cf6a58;margin-top:14px;text-align:center"><div class="note">Doğrusu</div><div class="wdh" style="font-size:34px">${esc(ans)}</div>${meanList()}<div class="dp"><button class="wipa" id="jfs" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${q.t === "syn" || q.t === "ant" ? "" : esc(w[6] || "")} ${ic("spk", 18)}</button></div><button class="btn cta" id="jnx2" style="margin-top:6px">Devam</button></div>`;
-      $("#jfs").onclick = () => spk1(ans); $("#jnx2").onclick = jQ; spk1(ans);
+    const INF = o => { const r = (D.info || {})[String(o).toLowerCase()]; return r };
+    const rvRow = (o, st) => { const r = INF(o); return `<div class="rv ${st || ""}"><button class="rsp" data-sp="${esc(o)}" aria-label="Dinle">${ic("spk", 20)}</button><div class="rt"><b>${esc(o)}</b>${r && r[6] ? `<i>${esc(r[6])}</i>` : ""}<span>${esc(r ? sense1(r[3]) : "")}</span></div></div>` };
+    const done = (ok, pick) => {
+      const fb = $("#jfb"); if (!fb) return;
+      if (ok) D.i++; else { D.miss = (D.miss || 0) + 1; (D.missed = D.missed || []).push(w); if (!D.pr) { D.hearts--; D.q.push({ t: q.t, w, o: q.o ? shuf(q.o.slice()) : null, a: q.a, s: q.s }); D.total++ } D.i++ }
+      if (q.o) app.querySelectorAll("[data-o]").forEach(b => { const o = q.o[+b.dataset.o]; b.outerHTML = rvRow(o, o === ans ? "ok" : o === pick ? "bad" : "") });
+      else fb.insertAdjacentHTML("beforebegin", rvRow(ans, ok ? "ok" : "bad"));
+      const srcRow = q.t === "syn" || q.t === "ant" ? `<div class="note" style="margin:10px 0 4px">Soru kelimesi</div>${rvRow(w[1], "")}` : "";
+      fb.innerHTML = `${srcRow}<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${ok ? "" : `<button class="btn alt" id="jadd">+ Kartlara ekle</button>`}<button class="btn cta" id="jnx2">${D.i >= D.q.length ? "Bitir" : "Devam"}</button></div>`;
+      app.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => spk1(b.dataset.sp));
+      const ad = $("#jadd"); if (ad) ad.onclick = () => { addCard(w[1], w[3], w[14], w[0]); ad.textContent = "✓ Eklendi"; ad.disabled = true };
+      $("#jnx2").onclick = jQ;
+      fb.scrollIntoView({ block: "end", behavior: "smooth" });
     };
     if (q.t === "type") {
       const chars = [...w[1]], need = []; chars.forEach((c, i) => { if (i > 0 && /[a-z]/i.test(c)) need.push(c.toLowerCase()) });
@@ -596,7 +601,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       const check = () => {
         if (fill.some(x => x == null)) return; fin = true; const got = chars[0].toLowerCase() + fill.map(i => bank[i].c).join(""), ok = got === w[1].toLowerCase().replace(/[^a-z]/g, m => m);
         const exp = chars.filter((c, i) => i === 0 || /[a-z]/i.test(c)).join("").toLowerCase(); const good = got === exp;
-        slots.forEach(el => el.classList.add(good ? "ok" : "bad")); app.querySelectorAll("#jbk .jk").forEach(x => x.disabled = true); if (good) spk1(w[1]); setTimeout(() => done(good), good ? 250 : 500);
+        slots.forEach(el => el.classList.add(good ? "ok" : "bad")); app.querySelectorAll("#jbk .jk").forEach(x => x.disabled = true); setTimeout(() => done(good), good ? 250 : 500);
       };
       $("#jbk").onclick = e => { const b = e.target.closest("[data-b]"); if (!b || fin) return; const j = +b.dataset.b, k = fill.indexOf(null); if (k < 0 || bank[j].used) return; fill[k] = j; bank[j].used = true; hap("tap"); draw(); check() };
       $("#jsl").onclick = e => { const b = e.target.closest("[data-s]"); if (!b || fin) return; const k = slots.indexOf(b); if (fill[k] == null) return; bank[fill[k]].used = false; fill[k] = null; draw() };
@@ -605,8 +610,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       if (q.t === "listen") { const sp = () => spk1(w[1]); $("#jsp").onclick = sp; setTimeout(sp, 350) }
       let fin = false; app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
         if (fin) return; fin = true; const ok = q.o[+b.dataset.o] === ans; b.style.borderColor = ok ? "#5ba680" : "#cf6a58";
-        if (!ok) app.querySelectorAll("[data-o]").forEach(x => { if (q.o[+x.dataset.o] === ans) x.style.borderColor = "#5ba680" });
-        if (ok && q.t !== "listen") spk1(ans); done(ok);
+        done(ok, q.o[+b.dataset.o]);
       });
     }
   }
@@ -625,7 +629,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   }
   function jEnd(win) {
     const D = J; J = null; if (!D) return;
-    if (D.pr) { const ok = Math.max(0, D.total - (D.miss || 0)); app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center"><div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(ok / D.total > .85 ? 3 : ok / D.total > .6 ? 2 : 1)}</div><div class="wdh" style="font-size:40px;margin:6px 0">${ok} / ${D.total}</div><p class="note">${D.name} tamam</p><button class="btn cta" id="jn" style="margin-top:28px">Tekrar oyna</button><button class="btn alt" id="jb" style="margin-top:10px">Pratik menüsü</button></div>`; { const W = wv(), d = istDate(); W.day[d] = (W.day[d] || 0) + D.total; save() } $("#jn").onclick = () => practice(D.kind); $("#jb").onclick = () => menu(); return } const id = D.chs.keys[D.n], M = jd(); let st = 0, chapter = false;
+    if (D.pr) { const ok = Math.max(0, D.total - (D.miss || 0)); app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center"><div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(ok / D.total > .85 ? 3 : ok / D.total > .6 ? 2 : 1)}</div><div class="wdh" style="font-size:40px;margin:6px 0">${ok} / ${D.total}</div><p class="note">${D.name} tamam</p>${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-top:22px">Yanlışlarımı kartlara ekle (${D.missed.length})</button>` : ""}<button class="btn cta" id="jn" style="margin-top:14px">Tekrar oyna</button><button class="btn alt" id="jb" style="margin-top:10px">Pratik menüsü</button></div>`; { const W = wv(), d = istDate(); W.day[d] = (W.day[d] || 0) + D.total; save() } { const a = $("#jam"); if (a) a.onclick = () => { D.missed.forEach(x => addCard(x[1], x[3], x[14], x[0])); a.textContent = "✓ Kartlara eklendi"; a.disabled = true } } $("#jn").onclick = () => practice(D.kind); $("#jb").onclick = () => menu(); return } const id = D.chs.keys[D.n], M = jd(); let st = 0, chapter = false;
     if (win) {
       M.steps[id] = Math.max(M.steps[id] || 0, D.k + 1); M.err[id] = (M.err[id] || 0) + (D.type === "learn" ? 0 : 3 - D.hearts);
       if (D.k === STEPS.length - 1) {
@@ -637,8 +641,9 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     JF = null; const stp = STEPS[D.k];
     app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center">${win ? (chapter ? `<div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><div class="wdh" style="font-size:40px;margin:6px 0">Bölüm tamam!</div><p class="note">${LGN[D.li]} · Bölüm ${D.n + 1}</p>` : `<div style="font-size:60px;color:var(--acc)">✓</div><div class="wdh" style="font-size:38px;margin:6px 0">${stp.n} tamam</div><p class="note">${LGN[D.li]} · Bölüm ${D.n + 1} · ${D.k + 1} / ${STEPS.length}</p>`) : `<div class="wdh" style="font-size:38px;margin:30px 0 6px">Canların bitti</div><p class="note">Sorun değil, tekrar dene.</p>`}
 ${chapter || !win ? `<div style="text-align:left;margin:18px 0">${D.ws.map(w => `<div class="lbr" style="margin-bottom:6px"><div class="ln"><b>${esc(w[1])}</b><small>${esc(short(w[3]))}</small></div></div>`).join("")}</div>` : ""}
-<button class="btn cta" id="jn" style="margin-top:24px">${win ? "Devam" : "Tekrar dene"}</button>${win ? "" : `<button class="btn alt" id="jb" style="margin-top:10px">Yola dön</button>`}</div>`;
+${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-top:18px">Yanlışlarımı kartlara ekle (${new Set(D.missed.map(x => x[1])).size})</button>` : ""}<button class="btn cta" id="jn" style="margin-top:14px">${win ? "Devam" : "Tekrar dene"}</button>${win ? "" : `<button class="btn alt" id="jb" style="margin-top:10px">Yola dön</button>`}</div>`;
     if (!win) $("#jb").onclick = journeyHome;
+    { const a = $("#jam"); if (a) a.onclick = () => { D.missed.forEach(x => addCard(x[1], x[3], x[14], x[0])); a.textContent = "✓ Kartlara eklendi"; a.disabled = true } }
     $("#jn").onclick = () => win ? journeyHome() : adBetween(() => jStep(D.li, D.n, D.k, D.chs), true);
   }
 
