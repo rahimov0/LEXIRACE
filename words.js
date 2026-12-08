@@ -134,7 +134,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .pmt{display:flex;flex-direction:column;gap:2px}.pmt b{font:600 15px Inter}.pmt span{font:400 13px Inter;color:var(--mut)}
 .pk{max-height:58vh;overflow:auto}.pkr.on b{color:var(--acc)}
 .pbn{margin:0 0 16px;padding:0 0 0 18px;display:grid;gap:8px;font:400 14.5px/1.4 Inter;color:var(--ink)}.pbn li::marker{color:var(--acc)}
-.mlist{margin:12px 0 4px;text-align:left;border-top:1px solid var(--line);padding-top:8px}.mrow{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;font:400 13.5px Inter}.mrow b{font-weight:600;color:var(--ink)}.mrow span{color:var(--mut);text-align:right}.mrow.ok b{color:#6fc59a}.mrow.src{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:8px}.mrow.src b{color:var(--acc)}
+.mrow.ok b{color:#6fc59a}.mrow.src{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:8px}.mrow.src b{color:var(--acc)}
 .np{padding-top:8px}.nph{font:600 38px/1.05 Cormorant,Georgia,serif;margin:6px 2px 2px}.npsub{margin:0 2px 16px;color:var(--mut);font-size:13.5px}
 .np .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .np h2{font:600 11px Inter,sans-serif;letter-spacing:1.8px;margin:22px 4px 8px}.np .btn:not(.alt){border-radius:14px}.np .btn.alt{border-radius:14px}
@@ -262,6 +262,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 .pqp{align-self:flex-start;white-space:nowrap}
 .pqch{justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin:14px 0 0!important}.pqch span{padding:6px 9px;gap:5px;font-size:11.5px;white-space:nowrap}.pqch svg{width:12px;height:12px}
 @media(prefers-reduced-motion:reduce){.pmc::after,.pqc,.pqn em{animation:none}}
+.agrid.pf{gap:9px}.agrid.pf .at{padding:8px 10px 11px;align-items:center;text-align:center}.agrid.pf .ata{width:60%;margin:0 auto 2px}.agrid.pf .at b{margin-top:4px}
 /* ---- karşılama / hesabı bağla ---- */
 .in.auth.onbx{width:100%}.onbx .onbia{display:flex;justify-content:center;margin:2px 0 6px}.onbx .onbia svg{width:104px;height:104px}
 .onbx .acard .btn{margin-top:4px}.onbx .gbtn{margin-top:10px}.onbx .skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font:600 14px Inter,sans-serif;padding:10px;cursor:pointer}
@@ -437,13 +438,14 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
   window.ambGuard = ambGuard;
   function ambSheet() {
     ambGuard();
-    const row = s => { const lk = ambLock(s); return `<button class="ambrow ${Amb.scene === s.id ? "on" : ""}${lk ? " plck" : ""}" data-s="${s.id}"><span class="sw2" style="background:linear-gradient(160deg,${s.prev[0]},${s.prev[1]})">${lk ? ic("lock", 15) : ""}</span><span>${s.name}<small>${s.sound ? "Hafif ortam sesiyle" : "Sessiz arka plan"}</small></span>${lk ? `<span class="pchip">${ic("crown", 12)}Premium</span>` : `<span class="ck">${Amb.scene === s.id ? ic("check", 20) : ""}</span>`}</button>` };
+    const row = s => { const lk = ambLock(s); return `<button class="ambrow ${Amb.scene === s.id ? "on" : ""}${lk ? " plck" : ""}" data-s="${s.id}"><span class="sw2" data-i="${s.id}" style="background:${Amb.thumb && Amb.thumb(s.id) ? `url(${Amb.thumb(s.id)}) center/cover` : `linear-gradient(160deg,${s.prev[0]},${s.prev[1]})`}">${lk ? ic("lock", 15) : ""}</span><span>${s.name}<small>${s.sound ? "Hafif ortam sesiyle" : "Sessiz arka plan"}</small></span>${lk ? `<span class="pchip">${ic("crown", 12)}Premium</span>` : `<span class="ck">${Amb.scene === s.id ? ic("check", 20) : ""}</span>`}</button>` };
     sheet("Ambiyans", `${NATIVE && !isPrem() ? `<p class="note" style="margin:2px 2px 10px">Yağmurlu Kabin ve Sessiz ücretsiz. Mum Işığı, Karlı Gece, Okyanus, Rüzgâr ve Gece Ormanı Premium'da.</p>` : ""}${Amb.SCENES.map(row).join("")}
 <div class="ambrow ${Amb.snd ? "on" : ""}" id="asn" style="margin-top:12px"><span><b>Ortam sesi</b><small>Yağmur, ateş çıtırtısı, dalga… kısık seviyede</small></span><span class="ck">${Amb.snd ? ic("check", 20) : ""}</span></div>
 <div class="ambvol"><span class="note">Ses</span><input type="range" id="avl" min="0" max="100" value="${Math.round(Amb.vol * 100)}"></div>`, close => {
       document.querySelectorAll(".ambrow[data-s]").forEach(b => b.onclick = () => { const sc = Amb.SCENES.find(x => x.id === b.dataset.s); if (sc && ambLock(sc)) { close(); noadsSheet(); return } Amb.setScene(b.dataset.s); if (Amb.snd) Amb.setSound(true); close(); ambSheet() });
       $("#asn").onclick = () => { Amb.setSound(!Amb.snd); close(); ambSheet() };
       $("#avl").oninput = e => Amb.setVol(e.target.value / 100);
+      try { Amb.makeThumbs(id => { if (!id) return; const e = document.querySelector(`.sw2[data-i="${id}"]`), u = Amb.thumb(id); if (e && u) e.style.background = `url(${u}) center/cover` }) } catch (e) { }
     });
   }
 
@@ -563,7 +565,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   }
 
   /* ---- Seri (gün gün kelime çalışma serisi) ---- */
-  const dAct = d => (wv().day[d] || 0) >= 5 || dDone(d);
+  const dAct = d => (wv().day[d] || 0) >= 5;
   function wvStreak() { let d = istDate(); if (!dAct(d)) d = dprev(d); let n = 0; while (n < 4000 && dAct(d)) { n++; d = dprev(d) } return n }
   function weekDays() { const t = new Date(istDate() + "T12:00:00Z"), wd = (t.getUTCDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => { const x = new Date(t); x.setUTCDate(t.getUTCDate() - wd + i); return x.toISOString().slice(0, 10) }) }
   const DNAMES = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"], CHK = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -588,7 +590,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     const tile = (k, a, n, s, big) => `<button class="at" data-pt="${k}"><div class="ata">${art(a)}</div><b>${n}</b><small>${s}</small></button>`;
     const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
     return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${art("seri")}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Gün sayılması için 5 kelime gör veya bir yolculuk bölümü bitir</p></div>
-    <div class="agrid two">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
+    <div class="agrid two pf">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
     ${typeof NATIVE !== "undefined" && NATIVE && !isPrem() ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>LexiRace Premium</b><span>Reklamsız · aylık abonelik</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
   };
   window.wvKpis = () => {
@@ -615,7 +617,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   const jBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return Math.max(0, LVS.indexOf(l)) };
   const jOpen = (g, n, chs) => { const D = jd().done; return n === 0 ? g <= lgi(LVS[jBase()]) : !!D[chs.keys[n - 1]] };
   const jSt = key => jd().steps[key] || 0;
-  const jGate = (chs, n) => { if (n === 0 || typeof NATIVE === "undefined" || !NATIVE || (typeof AD !== "undefined" && AD.off)) return false; const M = jd(); M.dd = M.dd || {}; M.ad = M.ad || {}; const k = chs.keys[n]; if (M.ad[k] || (M.steps[k] || 0) > 0 || M.done[k]) return false; return M.dd[chs.keys[n - 1]] === istDate() };
+  const jGate = (chs, n) => { if (n === 0 || typeof NATIVE === "undefined" || !NATIVE || (typeof AD !== "undefined" && AD.off)) return false; const M = jd(); ; M.ad = M.ad || {}; const k = chs.keys[n]; if (M.ad[k] || (M.steps[k] || 0) > 0 || M.done[k]) return false; return M.dd[chs.keys[n - 1]] === istDate() };
   async function jChaptersG(g) { const a = await jChapters(LVS[2 * g]), b = await jChapters(LVS[2 * g + 1]), out = a.concat(b); out.keys = a.map((_, i) => LVS[2 * g] + "-" + i).concat(b.map((_, i) => LVS[2 * g + 1] + "-" + i)); return out }
   const LGDESC = ["Temel kelimeler, günlük hayat", "Akıcılığa giden yol", "İnce anlamlar, güçlü ifadeler"];
 
@@ -807,7 +809,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     if (win) {
       M.steps[id] = Math.max(M.steps[id] || 0, D.k + 1); M.err[id] = (M.err[id] || 0) + (D.type === "learn" ? 0 : 3 - D.hearts);
       if (D.k === STEPS.length - 1) {
-        chapter = true; const e = M.err[id]; st = e <= 2 ? 3 : e <= 6 ? 2 : 1; M.done[id] = Math.max(M.done[id] || 0, st); M.dd = M.dd || {}; M.dd[id] = istDate(); JCm[D.li] = Math.min(D.n + 1, D.chs.length - 1);
+        chapter = true; const e = M.err[id]; st = e <= 2 ? 3 : e <= 6 ? 2 : 1; M.done[id] = Math.max(M.done[id] || 0, st); ; M.dd[id] = istDate(); JCm[D.li] = Math.min(D.n + 1, D.chs.length - 1);
         const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW; if (was < 5 && W.day[d] >= 5) setTimeout(() => { try { streakPop() } catch (e) { } }, 700);
       }
       save();

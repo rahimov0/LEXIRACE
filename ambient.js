@@ -489,6 +489,16 @@
     }
   }
 
+  /* ---- seçim listesi için küçük sahne önizlemeleri (sahnenin kendisinden üretilir) ---- */
+  const TH = {}; let thBusy = false;
+  function makeThumb(id) {
+    const sc = Object.create(SC[id]), w = 96, h = 170, cv = mk(w, h), c = cv.getContext("2d");
+    sc.init(w, h); for (let i = 0; i < 4; i++) sc.draw(c, w, h, 2 + i * .1, .033);
+    finish(c, w, h, { bloom: sc.fx && sc.fx.bloom, grain: 0 });
+    const o = mk(96, 96); o.getContext("2d").drawImage(cv, 0, 36, 96, 96, 0, 0, 96, 96);
+    return o.toDataURL("image/jpeg", .85);
+  }
+
   /* ---- Kontrol ---- */
   const Amb = {
     SCENES: ["cabin", "candle", "snow", "ocean", "wind", "night", "calm"].filter(id => SC[id]).map(id => ({ id, name: SC[id].name, prev: SC[id].prev, sound: Object.keys(SC[id].snd).length > 0, prem: !!SC[id].prem || !(id === "cabin" || id === "calm") })),
@@ -497,7 +507,7 @@
     save() { try { localStorage.setItem("lx_amb", JSON.stringify({ scene: this.scene, vol: Snd.vol, snd: this.snd ? 1 : 0 })) } catch (e) { } },
     mount(el) {
       this.unmount(); this.el = el; const cv = document.createElement("canvas"); cv.className = "ambcv"; el.prepend(cv); this.cv = cv; this.resize(); this.start();
-      this._rs = () => this.resize(); addEventListener("resize", this._rs);
+      this._rs = () => this.resize(); addEventListener("resize", this._rs); if (!this._th) { this._th = 1; setTimeout(() => Amb.makeThumbs(), 5000) }
       this._vis = () => { if (document.hidden) { this.stop(); Snd.ctx && Snd.master.gain.setTargetAtTime(0, Snd.ctx.currentTime, .2) } else if (this.cv) { this.start(); applySound() } }; document.addEventListener("visibilitychange", this._vis);
       // iOS/Safari: ses ilk dokunuşta açılabilir
       this._gest = () => { if (this.snd) this.setSound(true, true) }; el.addEventListener("pointerdown", this._gest, { passive: true });
@@ -515,6 +525,12 @@
     stop() { this.running = false; cancelAnimationFrame(this.raf) },
   };
   /* Ses uygulama genelinde sürer (sekme değişince kesilmez); oyun ekranlarında susar. iOS arka plandan dönünce bağlamı yeniden başlatır. */
+  Amb.thumb = id => TH[id] || null;
+  Amb.makeThumbs = cb => {
+    if (thBusy) return; thBusy = true; const ids = Object.keys(SC).filter(id => !TH[id]);
+    const next = () => { const id = ids.shift(); if (!id) { thBusy = false; return } try { TH[id] = makeThumb(id) } catch (e) { } cb && cb(id); setTimeout(next, 40) };
+    setTimeout(next, 120);
+  };
   Amb.mute = m => { m = !!m; if (Snd.muted === m) return; Snd.muted = m; if (Snd.ctx) applySound() };
   Amb.duck = f => { Snd.duck = f; if (Snd.ctx) applySound() };
   Amb.rebuild = () => {
