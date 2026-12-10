@@ -95,7 +95,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .js.fx{border:2px solid var(--acc);background:rgba(212,154,78,.18);color:var(--acc);text-transform:none}.js.on{border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1)}.js.ok{border-color:#5ba680!important;background:rgba(91,166,128,.2)!important}.js.bad{border-color:#cf6a58!important;background:rgba(207,106,88,.18)!important;animation:shk .35s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .jbk{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:6px 0 10px}.jk{width:48px;height:54px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#f3ede5;font:700 25px Outfit,Inter,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.4);text-transform:lowercase}.jk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}.jk:disabled{opacity:.18;box-shadow:none}
 .sset .pcard{display:none}.pfx{display:flex;align-items:center;gap:14px;padding:14px 16px!important;text-align:left}.pfx .avb{margin:0;flex:none;width:60px;height:60px;border:2px solid var(--acc);box-shadow:none}.pfx .avi{font-size:32px}.pfx .avp{width:22px;height:22px;right:-4px;bottom:-4px;border-width:2px}.pfx .avp svg{width:11px;height:11px}.pfx h3{margin:0}.pfx .note{margin:2px 0 0}.pstreak{padding:18px 16px 14px}.psh{display:flex;justify-content:space-between;align-items:center}.psn{font:700 60px/1 Outfit,Inter,sans-serif;color:var(--acc)}.psl{font:500 13px Inter;color:var(--mut);margin-top:2px}.psa{width:96px;height:96px}.psa svg{transform-origin:50% 88%;animation:fire 1.5s ease-in-out infinite}@keyframes fire{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.05,.96) rotate(-2.5deg)}50%{transform:scale(.96,1.07) rotate(1.5deg)}75%{transform:scale(1.04,.98) rotate(2.5deg)}}.psa svg{width:100%;height:100%}
-.wkr{display:flex;justify-content:space-between;margin-top:12px}.wkd{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px Inter;color:var(--mut)}.wkd i{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}.wkd.on i{background:var(--acc);border:none;box-shadow:0 3px 0 #9a6526}.wkd.fz i{border:1.5px solid rgba(159,216,255,.55);background:rgba(159,216,255,.12)}.wkd.cur span{color:var(--acc)}
+.wkr{display:flex;justify-content:space-between;margin-top:12px}.wkd{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px Inter;color:var(--mut)}.wkd i{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}.wkd.on i{background:radial-gradient(circle,rgba(232,169,58,.34),rgba(232,169,58,.1) 70%);border:none;box-shadow:0 0 14px rgba(232,169,58,.3)}.wkd.fz i{border:1.5px solid rgba(159,216,255,.55);background:rgba(159,216,255,.12)}.wkd.cur span{color:var(--acc)}
 .ptest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:left;color:inherit}.pta{width:64px;height:64px}.pta svg{width:100%;height:100%}.ptx{flex:1;display:flex;flex-direction:column;gap:2px}.ptx b{font:600 17px Inter}.ptx span{font:400 13px Inter;color:var(--mut)}
 .pgear{position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .shov{position:fixed;inset:0;z-index:9999;background:rgba(10,8,6,.96);display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px);gap:16px;animation:fi .2s ease}.shx{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f3ede5;font-size:18px}.shp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}.shp img{max-height:100%;max-width:min(100%,380px);border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}.shl{color:var(--mut);font:500 15px Inter}.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:420px}.sha{display:flex;flex-direction:column;align-items:center;gap:8px;color:#f3ede5;background:none;border:0;padding:0}.sha span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}.sha:first-child span{background:var(--acc);color:#1b1206;border:0}.sha b{font:500 12px Inter;text-align:center}
@@ -276,7 +276,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 .stkx h2{text-transform:none;letter-spacing:0;margin:22px 0 18px;font:700 28px/1.15 "Cormorant",Georgia,serif;color:var(--ink)}
 .stkx-wk{background:rgba(255,255,255,.06);border-radius:20px;padding:14px 8px 14px}
 .stkx-wk .wkr{margin:0 4px}.stkx-wk .wkd{gap:8px;font:600 13px Inter}.stkx-wk .wkd i{width:40px;height:40px;border:0;background:rgba(255,255,255,.14);box-shadow:none}
-.stkx-wk .wkd.on i{background:none;box-shadow:none}.stkx-wk .wkd.fz i{background:rgba(255,255,255,.2);border:0}
+.stkx-wk .wkd.on i{background:radial-gradient(circle,var(--fg),transparent 72%);box-shadow:none}.stkx-wk .wkd.fz i{background:rgba(255,255,255,.2);border:0}
 .stkx-wk .wkd.on svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.28));animation:stkb .5s cubic-bezier(.2,1.5,.4,1) both}.stkx-wk .wkd.on:nth-child(2) svg{animation-delay:.05s}.stkx-wk .wkd.on:nth-child(3) svg{animation-delay:.1s}.stkx-wk .wkd.on:nth-child(4) svg{animation-delay:.15s}.stkx-wk .wkd.on:nth-child(5) svg{animation-delay:.2s}.stkx-wk .wkd.on:nth-child(6) svg{animation-delay:.25s}.stkx-wk .wkd.on:nth-child(7) svg{animation-delay:.3s}
 .stkx-wk p{margin:14px 0 0;font:500 15px Inter,sans-serif;color:var(--ink)}
 .stkx .btn.cta{margin-top:18px;width:100%;min-height:56px;font-size:17px;background:var(--f1);color:#1d1812;box-shadow:0 4px 0 rgba(0,0,0,.45)}
@@ -347,6 +347,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
   const DAILY = 50, freeUser = () => !!(typeof NATIVE !== "undefined" && NATIVE && !isPrem());
   const lvBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return lgi(l) };
   const lvLocked = g => freeUser() && g > lvBase();
+  const todayIds = () => { const W = wv(), d = istDate(); if (!W.dt || W.dt.d !== d) W.dt = { d, a: [] }; return W.dt.a };
   const fdUsed = () => { const W = wv(); return (W.fd && W.fd.d === istDate()) ? W.fd.n : 0 };
   const fdAdd = () => { const W = wv(), d = istDate(); if (!W.fd || W.fd.d !== d) W.fd = { d, n: 0 }; W.fd.n++; return W.fd.n };
   const lockHtml = (mode, nx) => mode === "day"
@@ -402,7 +403,15 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
       if (!e.isIntersecting) return; const i = +e.target.dataset.i; WV.cur = i;
       if (i >= WV.n - 4) more(feed, 8);
       if (i > 0) { const h = $("#whint"); if (h) h.remove() }
-      const d = istDate(), W = wv(); if (!e.target._s) { e.target._s = 1; W.seen = (W.seen || 0) + 1; W.day[d] = (W.day[d] || 0) + 1; { const r = WV.pool[i]; if (r && r[0] && !WV.mine && !WV.seenList && !String(r[0]).startsWith("m-")) { W.sn = W.sn || {}; if (!(r[0] in W.sn)) W.sn[r[0]] = r[14] } } if (WV.lockMode === "day" && !WV.cat && !WV.topic && !WV.known) { fdAdd(); const c = $("#wcnt"); if (c) c.textContent = cntTxt() + " kelime" } if (i > 0 && i % 10 === 0) save(); if (W.day[d] === 5) { save(); setTimeout(streakPop, 600) } }
+      const d = istDate(), W = wv(); if (!e.target._s) {
+        e.target._s = 1; const r = WV.pool[i], id = r && r[0], A = todayIds(), list = WV.seenList || WV.known, fresh = !list && (!id || !A.includes(id));
+        if (fresh) {
+          if (id) A.push(id); W.day[d] = (W.day[d] || 0) + 1;
+          if (id && !WV.mine && !String(id).startsWith("m-")) { W.sn = W.sn || {}; if (!(id in W.sn)) W.sn[id] = r[14] }
+          if (WV.lockMode === "day" && !WV.cat && !WV.topic) { fdAdd(); const c = $("#wcnt"); if (c) c.textContent = cntTxt() + " kelime" }
+        }
+        if (i > 0 && i % 10 === 0) save(); if (fresh && W.day[d] === 5) { save(); setTimeout(streakPop, 600) }
+      }
     }), { root: feed, threshold: .6 });
     WV.io = io; feed.querySelectorAll(".wc").forEach(c => io.observe(c));
     feed.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const sec = b.closest(".wc"), r = WV.pool[+sec.dataset.i]; act(b.dataset.a, r, b, sec) };
@@ -630,13 +639,13 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   }
   function wvStreak() { return streakInfo().n }
   function weekDays() { const t = new Date(istDate() + "T12:00:00Z"), wd = (t.getUTCDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => { const x = new Date(t); x.setUTCDate(t.getUTCDate() - wd + i); return x.toISOString().slice(0, 10) }) }
-  const BADGE = (() => { let d = ""; for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, r = 18 + 1.9 * Math.cos(a * 10), x = 20 + r * Math.cos(a - Math.PI / 2), y = 20 + r * Math.sin(a - Math.PI / 2); d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2) } return `<svg viewBox="0 0 40 40" width="40" height="40"><path d="${d}Z" fill="var(--f1)" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/><path d="M12.5 20.5l5.5 5.5 10-11.5" fill="none" stroke="#1d1812" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` })();
-  const SNOW = '<svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.8L12 6.5l2.5-1.7M9.5 19.2L12 17.5l2.5 1.7"/></g></svg>', DNAMES = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"], CHK = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BADGE = `<svg viewBox="0 0 200 240" width="26" height="31" aria-hidden="true"><path d="M104 6C112 52 170 82 178 142C185 200 148 234 100 234C52 234 15 200 24 144C30 100 60 80 72 38C84 54 90 74 92 94C100 66 101 36 104 6Z" fill="var(--f1,#e8a93a)"/><path d="M98 74C104 112 146 134 150 174C154 208 128 230 98 230C68 230 44 208 50 174C55 148 76 134 83 106C89 116 92 126 94 136C98 116 98 96 98 74Z" fill="var(--f2,#e4684a)"/><path d="M100 118C108 150 142 160 142 196C142 220 124 232 100 232C76 232 58 220 58 196C58 160 92 150 100 118Z" fill="#f6efe2"/></svg>`;
+    const SNOW = '<svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.8L12 6.5l2.5-1.7M9.5 19.2L12 17.5l2.5 1.7"/></g></svg>', DNAMES = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"], CHK = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function streakWeek() {
     const SI = streakInfo(), st = SI.n, today = istDate(), dadd = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) };
     let first = today; if (st > 0) { const d = dAct(today) ? today : dprev(today), span = Math.round((new Date(d + "T12:00:00Z") - new Date(SI.start + "T12:00:00Z")) / 864e5) + 1; first = dadd(SI.start, 7 * Math.floor((span - 1) / 7)) }
     const wk = Array.from({ length: 7 }, (_, i) => dadd(first, i)), today_ = today;
-    const html = wk.map(d => { const on = dAct(d), cur = d === today_, fz = !on && SI.fz.has(d) && d < today_; return `<div class="wkd${on ? " on" : ""}${fz ? " fz" : ""}${cur ? " cur" : ""}"><span>${DNAMES[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? BADGE : fz ? SNOW : ""}</i></div>` }).join("");
+    const html = wk.map(d => { const on = dAct(d), cur = d === today_, fz = !on && d < today_; return `<div class="wkd${on ? " on" : ""}${fz ? " fz" : ""}${cur ? " cur" : ""}"><span>${DNAMES[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? BADGE : fz ? SNOW : ""}</i></div>` }).join("");
     const saved = [...SI.fz].some(x => x < today && x >= dadd(today, -7));
     return { st, html, saved, doneToday: dAct(today) };
   }
@@ -656,7 +665,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
 
   /* ---- Profil: kelime ilerlemesi ---- */
   window.wvProfile = () => {
-    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, st = wvStreak();
+    const W = wv(), kn = Object.keys(W.known).length, sn = Object.keys(W.sn || {}).length, st = wvStreak();
     const days = streakWeek().html;
     const tile = (k, a, n, s, big) => `<button class="at" data-pt="${k}"><div class="ata">${art(a)}</div><b>${n}</b><small>${s}</small></button>`;
     const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
@@ -665,7 +674,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     ${typeof NATIVE !== "undefined" && NATIVE && !isPrem() ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>LexiRace Premium</b><span>Reklamsız · aylık abonelik</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
   };
   window.wvKpis = () => {
-    const W = wv(), kn = Object.keys(W.known).length, sn = W.seen || 0, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
+    const W = wv(), kn = Object.keys(W.known).length, sn = Object.keys(W.sn || {}).length, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
     return `<div class="card"><div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b> · ${pl} oyun oynadın</p>` : ""}<button class="btn alt" id="rpt" style="margin-top:10px">Seviye testini yeniden yap</button></div>`;
   };
 
