@@ -6,6 +6,8 @@ private let groupId = "group.tr.rahimov.lexirace"
 struct Card: Codable {
     let w: String
     let m: String
+    var p: String? = nil
+    var t: String? = nil
 }
 
 private func loadCards() -> [Card] {
@@ -22,11 +24,11 @@ struct WordEntry: TimelineEntry {
 
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> WordEntry {
-        WordEntry(date: Date(), card: Card(w: "address", m: "Adres; bir yerin konum bilgisi"))
+        WordEntry(date: Date(), card: Card(w: "address", m: "Adres; bir yerin konum bilgisi", p: "/əˈdres/", t: "isim"))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WordEntry) -> Void) {
-        completion(WordEntry(date: Date(), card: loadCards().first ?? Card(w: "address", m: "Adres; bir yerin konum bilgisi")))
+        completion(WordEntry(date: Date(), card: loadCards().first ?? Card(w: "address", m: "Adres; bir yerin konum bilgisi", p: "/əˈdres/", t: "isim")))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
@@ -63,12 +65,21 @@ struct WordView: View {
         case .accessoryInline:
             Text(entry.card.map { "\($0.w) · \($0.m)" } ?? "LexiRace kartların boş")
         case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.card?.w ?? "Kartların boş")
-                    .font(.headline)
-                    .widgetAccentable()
+            VStack(alignment: .leading, spacing: 1) {
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text(entry.card?.w ?? "Kartların boş")
+                        .font(.system(size: 15, weight: .bold))
+                        .lineLimit(1)
+                        .widgetAccentable()
+                    if let p = entry.card?.p, !p.isEmpty {
+                        Text(p).font(.system(size: 11)).lineLimit(1).minimumScaleFactor(0.7).opacity(0.8)
+                    }
+                }
+                if let t = entry.card?.t, !t.isEmpty {
+                    Text(t).font(.system(size: 10, weight: .semibold)).opacity(0.7)
+                }
                 Text(entry.card?.m ?? "Kaçırdığın kelimeleri kartlara ekle")
-                    .font(.caption)
+                    .font(.system(size: 11))
                     .lineLimit(2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -80,6 +91,12 @@ struct WordView: View {
                     .foregroundColor(cream)
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
+                if let p = entry.card?.p, !p.isEmpty {
+                    Text(p).font(.system(size: 13)).foregroundColor(cream.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                if let t = entry.card?.t, !t.isEmpty {
+                    Text(t.uppercased()).font(.system(size: 10, weight: .bold)).foregroundColor(Color(red: 0.88, green: 0.64, blue: 0.24)).kerning(1)
+                }
                 Text(entry.card?.m ?? "Oyun sonunda kaçırdığın kelimeleri kartlara ekle, burada görünsün.")
                     .font(.system(size: 15))
                     .foregroundColor(cream.opacity(0.9))
