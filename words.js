@@ -650,7 +650,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     return { st, html, saved, doneToday: dAct(today) };
   }
   function streakPop() {
-    if (document.getElementById("ov") || !document.getElementById("wv")) return; const { st: n, html, saved, doneToday } = streakWeek();
+    if (document.getElementById("ov") || !document.getElementById("wv")) return; const { st: n, html, saved, doneToday } = streakWeek(); try { window.stkSched && window.stkSched(false) } catch (e) { }
     const o = document.createElement("div"); o.className = "ov stkov"; o.id = "ov";
     const em = [[-34, 12, 0], [-12, 8, .7], [18, 14, 1.3], [40, 9, 1.9], [4, 11, 2.3]].map(([x, l, dl]) => `<i class="stkx-e" style="left:${95 + x}px;--dx:${x > 0 ? 14 : -14}px;animation-delay:${dl}s"></i>`).join("");
     const flame = `<svg viewBox="0 0 200 240" aria-hidden="true"><g class="stkx-o"><path d="M104 6C112 52 170 82 178 142C185 200 148 234 100 234C52 234 15 200 24 144C30 100 60 80 72 38C84 54 90 74 92 94C100 66 101 36 104 6Z" fill="var(--f1)"/></g><g class="stkx-m"><path d="M98 74C104 112 146 134 150 174C154 208 128 230 98 230C68 230 44 208 50 174C55 148 76 134 83 106C89 116 92 126 94 136C98 116 98 96 98 74Z" fill="var(--f2)"/></g><g class="stkx-i"><path d="M100 118C108 150 142 160 142 196C142 220 124 232 100 232C76 232 58 220 58 196C58 160 92 150 100 118Z" fill="var(--f3)"/></g></svg>`;
@@ -658,7 +658,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     o.innerHTML = `<div class="stkx${saved ? " sv" : ""}"><button class="stkx-sh" id="stks" aria-label="Paylaş">${ic("share", 22)}</button><div class="stkx-fl"><div class="stkx-glow"></div>${flame}${em}<div class="stkx-n" id="stkn">${Math.max(n - 1, 0)}</div></div><h2>${title}</h2><div class="stkx-wk"><div class="wkr">${html}</div><p>${doneToday ? "Serini büyütmek için yarın tekrar gel" : "Bugün 5 kelime görünce serin devam eder"}</p></div><button class="btn cta" id="stk">Yarın da buradayım</button></div>`;
     document.body.appendChild(o); try { hap("tap") } catch (e) { }
     const nn = $("#stkn"); if (nn && n > 0) setTimeout(() => { nn.textContent = n }, 650);
-    const close = () => { o.remove() }; $("#stk").onclick = close; o.onclick = e => { if (e.target === o) close() };
+    const close = () => { o.remove(); try { window.stkSched && window.stkSched(true) } catch (e) { } }; $("#stk").onclick = close; o.onclick = e => { if (e.target === o) close() };
     $("#stks").onclick = () => { const t = `LexiRace'te ${n} günlük serim var! 🔥`; try { if (navigator.share) navigator.share({ text: t }); else if (navigator.clipboard) { navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } } catch (e) { } };
   }
 
@@ -939,5 +939,5 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
     return rows.slice(0, 60).map(f);
   };
   window.toastMsg = toastMsg;
-  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window._streakInfo = streakInfo; window.wordsHome = wordsHome; window.placement = placement; window.mineHome = mineHome; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window._streakInfo = streakInfo; window._stkState = () => { const SI = streakInfo(), d = istDate(), k = wkKey(d); return { n: SI.n, today: d, done: dAct(d), cnt: wv().day[d] || 0, risk: [...SI.fz].filter(x => wkKey(x) === k).length >= FREEZE } }; window.wordsHome = wordsHome; window.placement = placement; window.mineHome = mineHome; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
