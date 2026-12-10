@@ -262,6 +262,34 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 .pqp{align-self:flex-start;white-space:nowrap}
 .pqch{justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin:14px 0 0!important}.pqch span{padding:6px 9px;gap:5px;font-size:11.5px;white-space:nowrap}.pqch svg{width:12px;height:12px}
 @media(prefers-reduced-motion:reduce){.pmc::after,.pqc,.pqn em{animation:none}}
+.stkov{align-items:end;padding:0;background:rgba(8,6,4,.52);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:stkbg .35s ease both}
+.stkx{position:relative;width:100%;max-width:560px;margin:0 auto;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#26211b,#1c1814);border-top:1px solid rgba(255,255,255,.07);padding:18px 18px calc(24px + env(safe-area-inset-bottom));text-align:center;animation:stkup .5s cubic-bezier(.2,.9,.25,1) both;--f1:#e8a93a;--f2:#e4684a;--f3:#f6efe2;--fg:rgba(232,169,58,.32)}
+.stkx.sv{--f1:#8fc0c2;--f2:#f4937f;--fg:rgba(143,192,194,.30)}
+.stkx-sh{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.stkx-fl{position:relative;width:190px;height:226px;margin:10px auto 0;animation:stkpop .8s cubic-bezier(.2,1.3,.3,1) .12s both}
+.stkx-glow{position:absolute;left:50%;top:52%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:radial-gradient(circle,var(--fg),transparent 68%);animation:stkglow 2.6s ease-in-out infinite}
+.stkx-fl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stkx-fl svg g{transform-box:fill-box;transform-origin:50% 100%}
+.stkx-o{animation:stko 2.3s ease-in-out infinite}.stkx-m{animation:stkm 1.7s ease-in-out infinite}.stkx-i{animation:stki 1.3s ease-in-out infinite}
+.stkx-n{position:absolute;left:0;right:0;top:132px;font:800 54px/1 Outfit,Inter,sans-serif;color:#1d1812;letter-spacing:-1px}
+.stkx-e{position:absolute;bottom:60px;width:6px;height:6px;border-radius:50%;background:var(--f1);opacity:0;animation:stke 2.8s ease-out infinite}
+.stkx h2{text-transform:none;letter-spacing:0;margin:22px 0 18px;font:700 28px/1.15 "Cormorant",Georgia,serif;color:var(--ink)}
+.stkx-wk{background:rgba(255,255,255,.06);border-radius:20px;padding:14px 8px 14px}
+.stkx-wk .wkr{margin:0 4px}.stkx-wk .wkd{gap:8px;font:600 13px Inter}.stkx-wk .wkd i{width:40px;height:40px;border:0;background:rgba(255,255,255,.14);box-shadow:none}
+.stkx-wk .wkd.on i{background:none;box-shadow:none}.stkx-wk .wkd.fz i{background:rgba(255,255,255,.2);border:0}
+.stkx-wk .wkd.on svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.28));animation:stkb .5s cubic-bezier(.2,1.5,.4,1) both}.stkx-wk .wkd.on:nth-child(2) svg{animation-delay:.05s}.stkx-wk .wkd.on:nth-child(3) svg{animation-delay:.1s}.stkx-wk .wkd.on:nth-child(4) svg{animation-delay:.15s}.stkx-wk .wkd.on:nth-child(5) svg{animation-delay:.2s}.stkx-wk .wkd.on:nth-child(6) svg{animation-delay:.25s}.stkx-wk .wkd.on:nth-child(7) svg{animation-delay:.3s}
+.stkx-wk p{margin:14px 0 0;font:500 15px Inter,sans-serif;color:var(--ink)}
+.stkx .btn.cta{margin-top:18px;width:100%;min-height:56px;font-size:17px;background:var(--f1);color:#1d1812;box-shadow:0 4px 0 rgba(0,0,0,.45)}
+@keyframes stkbg{from{opacity:0}to{opacity:1}}@keyframes stkup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes stkpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes stkglow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes stko{0%,100%{transform:rotate(-2deg) scale(1,1)}33%{transform:rotate(1.6deg) scale(.985,1.035)}66%{transform:rotate(-.6deg) scale(1.01,.98)}}
+@keyframes stkm{0%,100%{transform:rotate(1.5deg) scale(1,1)}40%{transform:rotate(-2.2deg) scale(.97,1.07)}75%{transform:rotate(.8deg) scale(1.02,.97)}}
+@keyframes stki{0%,100%{transform:scale(1,1)}50%{transform:scale(.95,1.06)}}
+@keyframes stke{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-120px) scale(.2);opacity:0}}
+@keyframes stkb{0%{transform:scale(0)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.stkx,.stkx-fl,.stkx-glow,.stkx-o,.stkx-m,.stkx-i,.stkx-e,.stkx-wk .wkd svg,.stkov{animation:none!important}}
+
 .agrid.pf{gap:9px}.agrid.pf .at{padding:8px 10px 11px;align-items:center;text-align:center}.agrid.pf .ata{width:60%;margin:0 auto 2px}.agrid.pf .at b{margin-top:4px}
 /* ---- karşılama / hesabı bağla ---- */
 .in.auth.onbx{width:100%}.onbx .onbia{display:flex;justify-content:center;margin:2px 0 6px}.onbx .onbia svg{width:104px;height:104px}
@@ -602,20 +630,29 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   }
   function wvStreak() { return streakInfo().n }
   function weekDays() { const t = new Date(istDate() + "T12:00:00Z"), wd = (t.getUTCDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => { const x = new Date(t); x.setUTCDate(t.getUTCDate() - wd + i); return x.toISOString().slice(0, 10) }) }
-  const SNOW = '<svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="#9fd8ff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.8L12 6.5l2.5-1.7M9.5 19.2L12 17.5l2.5 1.7"/></g></svg>', DNAMES = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"], CHK = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BADGE = (() => { let d = ""; for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, r = 18 + 1.9 * Math.cos(a * 10), x = 20 + r * Math.cos(a - Math.PI / 2), y = 20 + r * Math.sin(a - Math.PI / 2); d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2) } return `<svg viewBox="0 0 40 40" width="40" height="40"><path d="${d}Z" fill="var(--f1)" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/><path d="M12.5 20.5l5.5 5.5 10-11.5" fill="none" stroke="#1d1812" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` })();
+  const SNOW = '<svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.8L12 6.5l2.5-1.7M9.5 19.2L12 17.5l2.5 1.7"/></g></svg>', DNAMES = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"], CHK = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function streakWeek() {
     const SI = streakInfo(), st = SI.n, today = istDate(), dadd = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) };
     let first = today; if (st > 0) { const d = dAct(today) ? today : dprev(today), span = Math.round((new Date(d + "T12:00:00Z") - new Date(SI.start + "T12:00:00Z")) / 864e5) + 1; first = dadd(SI.start, 7 * Math.floor((span - 1) / 7)) }
     const wk = Array.from({ length: 7 }, (_, i) => dadd(first, i)), today_ = today;
-    const html = wk.map(d => { const on = dAct(d), cur = d === today_, fz = !on && SI.fz.has(d) && d < today_; return `<div class="wkd${on ? " on" : ""}${fz ? " fz" : ""}${cur ? " cur" : ""}"><span>${DNAMES[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? CHK : fz ? SNOW : ""}</i></div>` }).join("");
-    return { st, html };
+    const html = wk.map(d => { const on = dAct(d), cur = d === today_, fz = !on && SI.fz.has(d) && d < today_; return `<div class="wkd${on ? " on" : ""}${fz ? " fz" : ""}${cur ? " cur" : ""}"><span>${DNAMES[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? BADGE : fz ? SNOW : ""}</i></div>` }).join("");
+    const saved = [...SI.fz].some(x => x < today && x >= dadd(today, -7));
+    return { st, html, saved, doneToday: dAct(today) };
   }
   function streakPop() {
-    if (document.getElementById("ov") || !document.getElementById("wv")) return; const { st: n, html } = streakWeek();
-    const o = document.createElement("div"); o.className = "ov"; o.id = "ov";
-    o.innerHTML = `<div class="card pstreak" style="text-align:center;max-width:340px;width:90%;background:#1d1812;border-color:rgba(212,154,78,.35)"><div class="psa" style="margin:0 auto">${art("seri")}</div><div class="psn" style="margin-top:4px">${n}</div><h3 style="margin:4px 0 16px;font:600 22px Cormorant,Georgia,serif">${n > 1 ? n + ". gün! Serin devam ediyor" : "Seri başladı!"}</h3><div class="wkr">${html}</div><p class="note" style="margin:14px 0">Her gün 5 kelime gör ya da bir yolculuk bölümü bitir. Haftada 3 gün kaçırsan da serin ❄ ile korunur.</p><button class="btn cta" id="stk" style="margin-top:0">Yarın da buradayım</button></div>`;
-    document.body.appendChild(o); $("#stk").onclick = () => o.remove();
+    if (document.getElementById("ov") || !document.getElementById("wv")) return; const { st: n, html, saved, doneToday } = streakWeek();
+    const o = document.createElement("div"); o.className = "ov stkov"; o.id = "ov";
+    const em = [[-34, 12, 0], [-12, 8, .7], [18, 14, 1.3], [40, 9, 1.9], [4, 11, 2.3]].map(([x, l, dl]) => `<i class="stkx-e" style="left:${95 + x}px;--dx:${x > 0 ? 14 : -14}px;animation-delay:${dl}s"></i>`).join("");
+    const flame = `<svg viewBox="0 0 200 240" aria-hidden="true"><g class="stkx-o"><path d="M104 6C112 52 170 82 178 142C185 200 148 234 100 234C52 234 15 200 24 144C30 100 60 80 72 38C84 54 90 74 92 94C100 66 101 36 104 6Z" fill="var(--f1)"/></g><g class="stkx-m"><path d="M98 74C104 112 146 134 150 174C154 208 128 230 98 230C68 230 44 208 50 174C55 148 76 134 83 106C89 116 92 126 94 136C98 116 98 96 98 74Z" fill="var(--f2)"/></g><g class="stkx-i"><path d="M100 118C108 150 142 160 142 196C142 220 124 232 100 232C76 232 58 220 58 196C58 160 92 150 100 118Z" fill="var(--f3)"/></g></svg>`;
+    const title = saved ? "Serini kurtardın!" : n > 1 ? n + ". gün! Serin devam ediyor" : "Seri başladı!";
+    o.innerHTML = `<div class="stkx${saved ? " sv" : ""}"><button class="stkx-sh" id="stks" aria-label="Paylaş">${ic("share", 22)}</button><div class="stkx-fl"><div class="stkx-glow"></div>${flame}${em}<div class="stkx-n" id="stkn">${Math.max(n - 1, 0)}</div></div><h2>${title}</h2><div class="stkx-wk"><div class="wkr">${html}</div><p>${doneToday ? "Serini büyütmek için yarın tekrar gel" : "Bugün 5 kelime görünce serin devam eder"}</p></div><button class="btn cta" id="stk">Yarın da buradayım</button></div>`;
+    document.body.appendChild(o); try { hap("tap") } catch (e) { }
+    const nn = $("#stkn"); if (nn && n > 0) setTimeout(() => { nn.textContent = n }, 650);
+    const close = () => { o.remove() }; $("#stk").onclick = close; o.onclick = e => { if (e.target === o) close() };
+    $("#stks").onclick = () => { const t = `LexiRace'te ${n} günlük serim var! 🔥`; try { if (navigator.share) navigator.share({ text: t }); else if (navigator.clipboard) { navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } } catch (e) { } };
   }
+
 
   /* ---- Profil: kelime ilerlemesi ---- */
   window.wvProfile = () => {
@@ -881,11 +918,15 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
   window.WGSRC = [["deck", "Kartlarım", "Kartlara eklediklerin"], ["seen", "Görülenler", "Akışta gördüğün kelimeler"], ["known", "Bildiklerim", "“Biliyorum” dediklerin"], ["level", "Seviyemdekiler", "Seviye testindeki seviyenin kelimeleri"]];
   window.wgBuild = async src => {
     const W = wv(); let rows = [];
-    const f = r => ({ w: r[1], m: sense1(r[3]) });
+    const f = r => ({ w: r[1], m: sense1(r[3]), p: r[6] || "", t: POS[r[2]] || "" });
     if (src === "seen") rows = await rowsByMap(W.sn || {}, true);
     else if (src === "known") rows = await rowsByMap(W.known || {}, true);
     else if (src === "level") { const lv = typeof W.placed === "string" && W.placed.length === 2 ? W.placed : "A1"; const a = await loadLv(lv); rows = a.filter(r => r[9] && r[8] <= 1 && !W.known[r[0]]).sort((x, y) => x[8] - y[8] || (x[0] < y[0] ? -1 : 1)) }
-    else return (db.deck || []).slice(0, 60).map(c => ({ w: c.word, m: c.def || c.exp || "" }));
+    else {
+      const cards = (db.deck || []).slice(0, 60), M = {}; cards.forEach(c => { if (c.id && c.level && !String(c.id).startsWith("m-")) M[c.id] = c.level });
+      const by = {}; (await rowsByMap(M)).forEach(r => { by[r[0]] = r });
+      return cards.map(c => { const r = by[c.id]; return r ? f(r) : { w: c.word, m: sense1(c.def || c.exp || ""), p: c.ipa || "", t: "" } });
+    }
     return rows.slice(0, 60).map(f);
   };
   window.toastMsg = toastMsg;
