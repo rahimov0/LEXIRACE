@@ -1,0 +1,18 @@
+# Almanca karşılıklar
+
+`data/w/<seviye>.json` ile aynı sırada; her satır: `[id, almanca, çoğul_veya_geçmiş, örnek_cümle]`
+
+- İsimler artikelle; 2. alan çoğul (ilk anlama ait).
+- Fiillerde 2. alan Perfekt (hat/ist + Partizip II).
+- Örnek cümle İngilizce örneğin anlamını verir; Türkçesi için `data/w` içindeki çeviri kullanılır.
+- Boş alanlar: İngilizceye özgü kayıt ya da o alan gerekmiyor.
+- Seviyeler İngilizce listeden gelir, Almanca CEFR seviyesi değildir.
+- Makine (Claude) çevirisi; yayından önce Almanca bilen biri örneklem kontrolü yapmalı.
+
+## Durum
+- [x] A1 (1164)
+- [ ] A2 (1411)
+- [ ] B1 (2461)
+- [ ] B2 (3137)
+- [ ] C1 (4724)
+- [ ] C2 (11522)
