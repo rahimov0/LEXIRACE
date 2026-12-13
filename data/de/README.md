@@ -23,4 +23,4 @@
 - [x] B1 (2461/2461)
 - [x] B2 (3137/3137)
 - [x] C1 (4724/4724)
-- [ ] C2 (0/11522) — yalnızca otomatik kontroller ve tekil düzeltmeler
+- [ ] C2 (530/11522)
