@@ -19,3 +19,4 @@
 
 ## Gözden geçirme (ikinci okuma)
 - [x] A1 (1164/1164)
+- [x] A2 (1411/1411)
