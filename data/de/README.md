@@ -29,3 +29,10 @@
 
 - `syn.json`: eş anlamlı oyunu, `{kimlik: [[Almanca, Türkçe], ...]}`. Türkçe karşılık ana kelimeninkidir.
 - `ant.json`: zıt anlamlı oyunu, aynı biçim. Türkçeleri tek tek yazıldı.
+
+## Kategoriler
+
+- `topics.json`: Almanca kategori listeleri (kimlikler). İngilizce `data/w/topics.json` dosyasından bağımsızdır.
+- `extra.json`: havuzda olmayan Almanca kelimeler, `[kimlik, Almanca, çoğul/Perfekt, örnek, Türkçe, örneğin Türkçesi, seviye, tür]`. Kimlikler `de-` ile başlar.
+- `topics_text.json`: kategoride tek anlam gösterilecek kelimeler, `{kategori: {kimlik: [Almanca, Türkçe]}}`.
+- Tamamlanan kategoriler: yemek, ulasim, is.
