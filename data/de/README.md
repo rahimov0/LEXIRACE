@@ -24,3 +24,8 @@
 - [x] B2 (3137/3137)
 - [x] C1 (4724/4724)
 - [x] C2 (11522)
+
+## Oyun listeleri
+
+- `syn.json`: eş anlamlı oyunu, `{kimlik: [[Almanca, Türkçe], ...]}`. Türkçe karşılık ana kelimeninkidir.
+- `ant.json`: zıt anlamlı oyunu, aynı biçim. Türkçeleri tek tek yazıldı.
