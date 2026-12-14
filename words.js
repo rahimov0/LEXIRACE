@@ -308,7 +308,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
   async function loadLv(lv) {
     if (CACHE[lv]) return CACHE[lv];
     const r = await fetch(FILE(lv)); if (!r.ok) throw new Error("data " + lv);
-    const a = await r.json(); a.forEach(x => x.push(lv)); return (CACHE[lv] = a);
+    const a = await r.json(); const b = LX.de ? await LX.level(lv, a) : a; b.forEach(x => x.push(lv)); return (CACHE[lv] = b);
   }
   // satır: [id,word,pos,tr,ex,ext,ipa,cat,fr,vf,syn,ant,fam,tags,lv]
   const R = { id: 0, w: 1, pos: 2, tr: 3, ex: 4, ext: 5, ipa: 6, cat: 7, fr: 8, vf: 9, syn: 10, ant: 11, fam: 12, tags: 13, lv: 14 };
@@ -316,7 +316,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
   const wv = () => { const w = (db.wv = db.wv || { known: {}, seen: 0, day: {} }); w.known = w.known || {}; w.day = w.day || {}; return w };
 
   const WV = { lv: null, all: false, cat: null, topic: null, title: "", known: false, pool: [], n: 0, cur: null, el: null };
-  let TOP = null; const loadTopics = async () => TOP || (TOP = await (await fetch("data/w/topics.json")).json());
+  let TOP = null; const loadTopics = async () => TOP || (TOP = LX.de ? await LX.topics() : await (await fetch("data/w/topics.json")).json());
   const spk1 = t => { window.SPRATE = .78; try { speak(t, 2) } catch (e) { } setTimeout(() => { window.SPRATE = 0 }, 4000) };
 
   /* id→seviye haritasından kelime satırlarını yükler (newest: son eklenen önce) */
@@ -336,6 +336,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
       all.forEach(a => a.forEach(r => { if (!K[r[0]] && (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1)))) rows.push(r) }));
       if (NATIVE && !isPrem()) { const st = []; all.forEach(a => a.forEach(r => { if (ids.has(r[0]) || (cats.has(r[7]) && (r[9] || r[8] <= 1))) st.push(r) })); st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); { const sn = new Set(); for (let i = st.length - 1; i >= 0; i--) { const k = st[i][1].toLowerCase(); if (sn.has(k)) st.splice(i, 1); else sn.add(k) } st.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0) } WV.lockNext = st[3] || null; WV.lockTotal = st.length; return st.slice(0, 3) }
       WV.lockNext = null;
+      if (LX.de && WV.topic) rows = await LX.topicRows(WV.topic, rows);
       const lo = rows.filter(r => r[9] || r[8] <= 1), hi = rows.filter(r => !(r[9] || r[8] <= 1)); return shuf(lo).concat(shuf(hi));
     }
     const lvs = /^G\d$/.test(WV.lv) ? [LVS[2 * +WV.lv[1]], LVS[2 * +WV.lv[1] + 1]] : WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
@@ -479,7 +480,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 <div class="dm"><span class="note">(${POS[r[2]] || r[2]})</span> ${esc(r[3])}</div>
 <div class="dsec">Örnek</div><p class="dex">${esc(r[4])}<em>${esc(r[5])}</em></p>
 ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}${r[11].length ? `<div class="dsec">Zıt anlamlılar</div>${chips(r[11])}` : ""}${r[12].length ? `<div class="dsec">Kelime ailesi</div>${chips(r[12])}` : ""}
-<div class="dsec">Bilgi</div><div class="wchips"><span class="wchip a">${lvTxt}</span><span class="wchip">${CATTR[r[7]] || r[7]}</span><span class="wchip">${FRQ[r[8]]}</span></div>`, () => { $("#dsp").onclick = () => spk1(r[1]) });
+<div class="dsec">Bilgi</div><div class="wchips"><span class="wchip a">${lvTxt}</span>${r[7] ? `<span class="wchip">${CATTR[r[7]] || r[7]}</span>` : ""}<span class="wchip">${FRQ[r[8]]}</span></div>`, () => { $("#dsp").onclick = () => spk1(r[1]) });
   }
 
   function levelSheet() {
@@ -540,7 +541,7 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     if (!ACC) return gateView(); stop(); Amb.unmount();
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
-    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Konularda ilk 3 kelime ücretsiz, devamı Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
+    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Konularda ilk 3 kelime ücretsiz, devamı Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${LX.picker()}${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
 <div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime", "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
 ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i], "", NATIVE && !isPrem())).join("")}</div>`).join("")}
 <h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LGN.map((n, i) => atile(`data-l="G${i}"`, n, ["Temel kelimeler", "Günlük konuşma", "Akademik ve ileri"][i], ["bas", "orta", "ileri"][i], "", lvLocked(i))).join("")}</div></div>${nav("t")}`;
@@ -571,7 +572,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   async function ptQ() {
     if (PT.i >= PTN) return ptEnd();
     const lv = LVS[PT.L]; let a; try { a = await loadLv(lv) } catch (e) { app.innerHTML = `<div class="in ptp" style="padding-top:80px;text-align:center"><p class="note">Sorular yüklenemedi. İnternet bağlantını kontrol et.</p><button class="btn cta" id="ptr">Tekrar dene</button></div>`; $("#ptr").onclick = ptQ; return }
-    const ok = a.filter(r => r[9] && r[8] <= 1 && !r[1].includes(" ") && !PT.used.has(r[1]) && short(r[3]).length <= 40);
+    const ok = a.filter(r => r[9] && r[8] <= 1 && (LX.de ? LX.single(r[1]) : !r[1].includes(" ")) && !PT.used.has(r[1]) && short(r[3]).length <= 40);
     const r = ok[Math.floor(Math.random() * ok.length)] || a[0]; PT.used.add(r[1]);
     const first = x => short(x[3]).toLowerCase().split(/[ ,]/)[0], key = first(r);
     let pool = a.filter(x => x[9] && x[2] === r[2] && x[1] !== r[1] && first(x) !== key && short(x[3]).length <= 40); if (pool.length < 3) pool = a.filter(x => x[1] !== r[1] && first(x) !== key && short(x[3]).length <= 40);
@@ -691,7 +692,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   const hsh = id => id.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   async function jChapters(lv) {
     if (jCache[lv]) return jCache[lv];
-    const a = (await loadLv(lv)).filter(r => r[9] && r[8] <= 1 && !r[1].includes(" ") && short(r[3]).length <= 40 && r[3].length < 140);
+    const a = (await loadLv(lv)).filter(r => r[9] && r[8] <= 1 && (LX.de ? LX.single(r[1]) : !r[1].includes(" ")) && short(r[3]).length <= 40 && r[3].length < 140);
     a.sort((x, y) => x[8] - y[8] || hsh(x[0]) - hsh(y[0])); const out = []; for (let i = 0; i + CHW <= a.length; i += CHW) out.push(a.slice(i, i + CHW)); return (jCache[lv] = out);
   }
   const jBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return Math.max(0, LVS.indexOf(l)) };
@@ -775,13 +776,24 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     stop(); Amb.unmount(); app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Hazırlanıyor…</p></div>`;
     const lv = LVS[Math.max(0, Math.min(5, jBase()))], lv0 = LVS[Math.max(0, LVS.indexOf(lv) - 1)];
     let rows; try { rows = (await loadLv(lv)).concat(lv0 !== lv ? await loadLv(lv0) : []) } catch (e) { app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p><button class="btn alt" id="jb">Geri</button></div>`; $("#jb").onclick = menu; return }
-    const base = rows.filter(r => r[9] && r[8] <= 1 && /^[a-z]{3,14}$/i.test(r[1]) && short(r[3]).length <= 40), all = base;
+    const base = rows.filter(r => r[9] && r[8] <= 1 && (LX.de ? /^\p{L}{3,16}$/u.test(LX.bare(r[1])) && LX.single(r[1]) : /^[a-z]{3,14}$/i.test(r[1])) && short(r[3]).length <= 40), all = base;
     let q = [], name = "", extra = [];
     if (kind === "guess") { name = "Kelimeyi bul"; { q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })) } }
+    else if (kind === "gap" && LX.de) {
+      name = "Boşluğu doldur";
+      q = shuf(base.filter(r => r[4] && LX.gapRe(r[1]).test(r[4]))).slice(0, 10).map(w => {
+        const hit = w[4].match(LX.gapRe(w[1]))[0], a = LX.bare(w[1]), noun = w[2] === "n";
+        const bad = shuf(base.filter(x => x[2] === w[2] && LX.bare(x[1]) !== a)).slice(0, 3); bad.concat([w]).forEach(x => { extra.push(x) });
+        return { t: "gap", w, a: hit, s: w[4].replace(LX.gapRe(w[1]), "_____"), o: shuf(bad.map(x => LX.bare(x[1])).concat([hit])) };
+      });
+    }
     else if (kind === "gap") {
       name = "Boşluğu doldur";
       const ok = base.filter(r => r[4] && new RegExp("\\b" + r[1] + "\\w{0,3}\\b", "i").test(r[4]));
       q = shuf(ok).slice(0, 10).map(w => ({ t: "gap", w, s: w[4].replace(new RegExp("\\b" + w[1] + "\\w{0,3}\\b", "i"), "_____"), o: shuf(eng(all, w, 3).concat([w[1]]))}));
+    } else if (LX.de) {
+      name = kind === "ant" ? "Zıt anlamlılar" : "Eş anlamlılar";
+      const R2 = await LX.relation(kind, LVS.slice(0, Math.max(2, LVS.indexOf(lv) + 1)), 10, shuf); q = R2.q.map(x => Object.assign(x, { ex: R2.info }));
     } else {
       const ant = kind === "ant"; name = ant ? "Zıt anlamlılar" : "Eş anlamlılar";
       let SY = {}; try { SY = await (await fetch(ant ? "data/w/ant.json" : "data/w/syn.json")).json() } catch (e) { }
@@ -795,7 +807,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
         return { t: ant ? "ant" : "syn", w, a, o: shuf(bad.concat([a])), ex };
       }).filter(x => x.o.length >= 3);
     }
-    const info = {}; base.forEach(r => { info[r[1].toLowerCase()] = r }); extra.forEach(r => { info[r[1].toLowerCase()] = info[r[1].toLowerCase()] || r }); q.forEach(x => { if (x.ex) Object.assign(info, x.ex) });
+    const info = {}; base.forEach(r => { info[r[1].toLowerCase()] = r }); if (LX.de) base.concat(extra).forEach(r => { info[LX.bare(r[1]).toLowerCase()] = r }); extra.forEach(r => { info[r[1].toLowerCase()] = info[r[1].toLowerCase()] || r }); q.forEach(x => { if (x.ex) Object.assign(info, x.ex) });
     J = { lv, n: 0, li: 0, k: 0, chs: [], q, i: 0, hearts: 99, total: q.length, ws: [], type: kind, pr: true, kind, name, miss: 0, info }; jQ();
   }
 
@@ -831,7 +843,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     else if (q.t === "gap") body = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:600 23px/1.35 Cormorant,Georgia,serif">${esc(q.s)}<div class="note" style="margin-top:10px;font:500 13px Inter">${esc(short(w[3]))}</div></div>` + opts();
     else if (q.t === "syn" || q.t === "ant") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div>${w[6] ? `<div class="note" style="margin-top:8px;color:var(--acc)">${esc(w[6])}</div>` : ""}<div class="note" style="margin-top:4px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div><button class="rsp" id="qsp" style="margin:12px auto 0" aria-label="Dinle">${ic("spk", 20)}</button></div>` + opts();
     else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + opts();
-    else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => i === 0 || !/[a-z]/i.test(c) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
+    else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => (LX.de ? LX.fixed(w[1], i) : i === 0 || !/[a-z]/i.test(c)) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
     app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
     $("#jx").onclick = () => { J = null; D.pr ? menu() : journeyHome() };
     const INF = o => { const r = (D.info || {})[String(o).toLowerCase()]; return r };
@@ -849,13 +861,13 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
       fb.scrollIntoView({ block: "end", behavior: "smooth" });
     };
     if (q.t === "type") {
-      const chars = [...w[1]], need = []; chars.forEach((c, i) => { if (i > 0 && /[a-z]/i.test(c)) need.push(c.toLowerCase()) });
-      const AB = "abcdefghijklmnopqrstuvwxyz".split("").filter(c => !need.includes(c)), bank = shuf(need.concat(shuf(AB).slice(0, Math.min(3, Math.max(2, 10 - need.length))))).map((c, i) => ({ c, used: false, id: i }));
+      const chars = [...w[1]], need = [], free = (c, i) => LX.de ? !LX.fixed(w[1], i) : i > 0 && /[a-z]/i.test(c); chars.forEach((c, i) => { if (free(c, i)) need.push(c.toLowerCase()) });
+      const AB = (LX.de ? "abcdefghijklmnopqrstuvwxyzäöüß" : "abcdefghijklmnopqrstuvwxyz").split("").filter(c => !need.includes(c)), bank = shuf(need.concat(shuf(AB).slice(0, Math.min(3, Math.max(2, 10 - need.length))))).map((c, i) => ({ c, used: false, id: i }));
       const slots = [...app.querySelectorAll("#jsl .js")].filter(x => x.dataset.s), fill = new Array(slots.length).fill(null); let fin = false;
       const draw = () => { slots.forEach((el, i) => { const b = fill[i] == null ? null : bank[fill[i]]; el.textContent = b ? b.c : ""; el.classList.toggle("on", !!b) }); $("#jbk").innerHTML = bank.map((b, j) => `<button class="jk" data-b="${j}" ${b.used ? "disabled" : ""}>${b.c}</button>`).join("") };
       const check = () => {
         if (fill.some(x => x == null)) return; fin = true; const got = chars[0].toLowerCase() + fill.map(i => bank[i].c).join(""), ok = got === w[1].toLowerCase().replace(/[^a-z]/g, m => m);
-        const exp = chars.filter((c, i) => i === 0 || /[a-z]/i.test(c)).join("").toLowerCase(); const good = got === exp;
+        const exp = chars.filter((c, i) => i === 0 || /[a-z]/i.test(c)).join("").toLowerCase(); let k = 0; const good = LX.de ? chars.map((c, i) => free(c, i) ? bank[fill[k++]].c : c).join("").toLowerCase() === w[1].toLowerCase() : got === exp;
         slots.forEach(el => el.classList.add(good ? "ok" : "bad")); app.querySelectorAll("#jbk .jk").forEach(x => x.disabled = true); setTimeout(() => done(good), good ? 250 : 500);
       };
       $("#jbk").onclick = e => { const b = e.target.closest("[data-b]"); if (!b || fin) return; const j = +b.dataset.b, k = fill.indexOf(null); if (k < 0 || bank[j].used) return; fill[k] = j; bank[j].used = true; hap("tap"); draw(); check() };
