@@ -10,5 +10,5 @@ cp ../data/vocabulary_en-tr.json www/data/
 mkdir -p www/fonts && cp ../fonts/*.woff2 www/fonts/
 mkdir -p www/data/w && cp ../data/w/*.json www/data/w/
 mkdir -p www/data/de && cp ../data/de/*.json www/data/de/
-cp ../ambient.js ../words.js ../art.js ../de.js www/
+cp ../ambient.js ../words.js ../art.js ../de.js ../gramer.js www/
 echo "www hazır: $(du -sh www | cut -f1)"
