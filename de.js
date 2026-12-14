@@ -111,7 +111,8 @@
   /* İlk açılış: öğrenilecek dil */
   const chooser = done => {
     app.innerHTML = `<div class="in intro" id="lxfirst"><div class="hdr c">${brand()}</div><div class="card" style="text-align:center"><h2>Hangi dili öğrenmek istiyorsun?</h2><p>İstediğin zaman Ayarlar’dan değiştirebilirsin. İki dilin ilerlemesi ayrı tutulur.</p></div><button class="btn cta" data-first="en">İngilizce</button><button class="btn cta" data-first="de" style="margin-top:10px">Almanca</button></div>`;
-    app.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { use(b.dataset.first); done() });
+    /* seçim sonrası yeniden yükle: kelime önbelleği ve veri düzeni seçilen dile göre baştan kurulsun */
+    app.querySelectorAll("[data-first]").forEach(b => b.onclick = () => setLang(b.dataset.first));
   };
   const intro = list => on ? list.map((x, i) => i === 0 ? [x[0], x[1], x[2].replace("İngilizce", "Almanca")] : i === 3 ? [x[0], x[1], "Kelimeyi bul, Boşluğu doldur, Word Match ve gramer alıştırmalarıyla öğrendiklerini sına."] : x) : list;
   /* Ayarlar: dil seçimi en üstte; Almancada olmayan özelliklerin ayarları gizlenir */
