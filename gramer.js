@@ -101,7 +101,7 @@
 
   function lesson(id) {
     const u = list().find(x => x.id === id); if (!u) return; stop();
-    app.innerHTML = `<div class="in tab np">${head("‹")}<h1 class="nph" style="text-align:center">${u.title}</h1><p class="npsub" style="text-align:center">${u.sub}</p>
+    app.innerHTML = `<div class="in tab np">${head("‹")}<h1 class="nph" style="text-align:center;padding:0 46px;font-size:${u.title.length > 14 ? 28 : 36}px">${u.title}</h1><p class="npsub" style="text-align:center">${u.sub}</p>
 <div class="card" style="text-align:left"><p style="margin:0 0 12px;line-height:1.5">${u.intro}</p>${u.rules.map(([a, b]) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)"><span>${a}</span><b style="font-size:${b.length > 12 ? 15 : 20}px;color:var(--acc);text-align:right">${b}</b></div>`).join("")}${u.tips.map(t => `<p class="note" style="margin:10px 0 0">${t}</p>`).join("")}</div>
 <h2 class="tsec">Örnekler</h2><div class="card plist">${u.ex.map(([a, b]) => `<button class="prow" data-say="${a}"><div class="sx"><b>${a}</b><span class="note">${b}</span></div><span class="mi sm">${I("volume", 16)}</span></button>`).join("")}</div>
 <button class="btn cta" id="grgo" style="margin-top:14px">${I("play", 17)}Alıştırma · 10 soru</button></div>`;
