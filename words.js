@@ -692,7 +692,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     { k: "listen", n: "Dinle ve seç", d: "Kelimeyi duy, yazılışını seç", g: "♪" },
     { k: "match", n: "Eşleştir", d: "Kelimeleri anlamlarıyla eşleştir", g: "⇄" },
     { k: "type", n: "Kelimeyi yaz", d: "Anlamı oku, kelimeyi kendin yaz", g: "Tt" }];
-  const jd = () => { const w = wv(); w.j = w.j || {}; w.j.done = w.j.done || {}; w.j.steps = w.j.steps || {}; w.j.err = w.j.err || {}; return w.j };
+  const jd = () => { const w = wv(); w.j = w.j || {}; w.j.done = w.j.done || {}; w.j.steps = w.j.steps || {}; w.j.err = w.j.err || {}; w.j.dd = w.j.dd || {}; return w.j };
   const hsh = id => id.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   async function jChapters(lv) {
     if (jCache[lv]) return jCache[lv];
