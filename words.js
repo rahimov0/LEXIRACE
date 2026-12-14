@@ -313,7 +313,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
   // satır: [id,word,pos,tr,ex,ext,ipa,cat,fr,vf,syn,ant,fam,tags,lv]
   const R = { id: 0, w: 1, pos: 2, tr: 3, ex: 4, ext: 5, ipa: 6, cat: 7, fr: 8, vf: 9, syn: 10, ant: 11, fam: 12, tags: 13, lv: 14 };
   const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
-  const wv = () => { const w = (db.wv = db.wv || { known: {}, seen: 0, day: {} }); w.known = w.known || {}; w.day = w.day || {}; return w };
+  const wv = () => { const w = (db.wv = db.wv || { known: {}, seen: 0, day: {} }); w.known = w.known || {}; w.day = w.day || {}; if (!w.actFrom) w.actFrom = istDate(); return w };
 
   const WV = { lv: null, all: false, cat: null, topic: null, title: "", known: false, pool: [], n: 0, cur: null, el: null };
   let TOP = null; const loadTopics = async () => TOP || (TOP = await (await fetch("data/w/topics.json")).json());
@@ -381,7 +381,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     if (!WV.cat && !WV.topic && !WV.known && !WV.mine && !WV.seenList && /^G\d$/.test(WV.lv) && lvLocked(+WV.lv[1])) WV.lv = lgKey(wv().placed || "A1");
     app.innerHTML = `<div id="wv" style="background:linear-gradient(180deg,${Amb.SCENES.find(s => s.id === Amb.scene).prev[0]},${Amb.SCENES.find(s => s.id === Amb.scene).prev[1]})">
 <div class="scrim"></div><div class="wtop">${(WV.cat || WV.topic || WV.known || WV.mine || WV.seenList) ? `<button class="glassb" id="wlv">${ic("back", 18)}<span>${esc(pillText())}</span></button>` : (freeUser() && !WV.mine ? `<span class="glassb wcnt" id="wcnt">${cntTxt()} kelime</span>` : "<span></span>")}<span style="display:flex;gap:8px">${NATIVE ? `<button class="glassb sq" id="wpr" aria-label="Premium" style="color:#f0b866">${ic("crown", 22, isPrem())}</button>` : ""}<button class="glassb sq" id="wamb" aria-label="Ambiyans">${ic("wave", 22)}</button></span></div>
-<div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`;
+<div class="wload" id="wld">Kelimeler yükleniyor…</div></div>${nav("w")}`; setTimeout(goalCheck, 1400);
     WV.el = $("#wv"); ambGuard(); Amb.mount(WV.el);
     $("#wamb").onclick = ambSheet; { const pr = $("#wpr"); if (pr) pr.onclick = noadsSheet } { const b = $("#wlv"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; WV.known = false; WV.mine = false; WV.seenList = false; topicsHome() } }
     bindNav();
@@ -410,7 +410,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
           if (id && !WV.mine && !String(id).startsWith("m-")) { W.sn = W.sn || {}; if (!(id in W.sn)) W.sn[id] = r[14] }
           if (WV.lockMode === "day" && !WV.cat && !WV.topic) { fdAdd(); const c = $("#wcnt"); if (c) c.textContent = cntTxt() + " kelime" }
         }
-        if (i > 0 && i % 10 === 0) save(); if (fresh && W.day[d] === 5) { save(); setTimeout(streakPop, 600) }
+        if (i > 0 && i % 10 === 0) save(); if (fresh && W.day[d] === 5) { save(); if (aOk(d)) setTimeout(goalCheck, 600); else { try { toastMsg("5 kelime tamam 🎉 Seriyi korumak için bir oyun ya da Yolculuk adımı daha") } catch (e) { } try { window.stkSched && window.stkSched(false) } catch (e) { } } }
       }
     }), { root: feed, threshold: .6 });
     WV.io = io; feed.querySelectorAll(".wc").forEach(c => io.observe(c));
@@ -624,7 +624,12 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
   }
 
   /* ---- Seri (gün gün kelime çalışma serisi) ---- */
-  const dAct = d => (wv().day[d] || 0) >= 5;
+  /* Günün hedefi: 5 kelime + 1 etkinlik (oyun turu / Yolculuk adımı). actFrom'dan önceki günler eski kurala göre (sadece 5 kelime) sayılır */
+  const wOk = d => (wv().day[d] || 0) >= 5, aOk = d => { const W = wv(); return !!(W.act && W.act[d]) || d < W.actFrom };
+  const dAct = d => wOk(d) && aOk(d);
+  function goalCheck() { const W = wv(), d = istDate(); if (!dAct(d) || (W.pop && W.pop[d]) || !document.getElementById("wv") || document.getElementById("ov")) return; (W.pop = W.pop || {})[d] = 1; save(); streakPop() }
+  function actDone() { const W = wv(), d = istDate(); (W.act = W.act || {}); if (W.act[d]) return; W.act[d] = 1; save(); setTimeout(goalCheck, 900); try { window.stkSched && window.stkSched(false) } catch (e) { } }
+  window.actDone = actDone;
   /* Seri: haftada (Pzt–Paz) 3 kaçırma hakkı donar, 4. kaçırma seriyi sıfırlar */
   const wkKey = d => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10) };
   const FREEZE = 3;
@@ -655,7 +660,7 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
     const em = [[-34, 12, 0], [-12, 8, .7], [18, 14, 1.3], [40, 9, 1.9], [4, 11, 2.3]].map(([x, l, dl]) => `<i class="stkx-e" style="left:${95 + x}px;--dx:${x > 0 ? 14 : -14}px;animation-delay:${dl}s"></i>`).join("");
     const flame = `<svg viewBox="0 0 200 240" aria-hidden="true"><g class="stkx-o"><path d="M104 6C112 52 170 82 178 142C185 200 148 234 100 234C52 234 15 200 24 144C30 100 60 80 72 38C84 54 90 74 92 94C100 66 101 36 104 6Z" fill="var(--f1)"/></g><g class="stkx-m"><path d="M98 74C104 112 146 134 150 174C154 208 128 230 98 230C68 230 44 208 50 174C55 148 76 134 83 106C89 116 92 126 94 136C98 116 98 96 98 74Z" fill="var(--f2)"/></g><g class="stkx-i"><path d="M100 118C108 150 142 160 142 196C142 220 124 232 100 232C76 232 58 220 58 196C58 160 92 150 100 118Z" fill="var(--f3)"/></g></svg>`;
     const title = saved ? "Serini kurtardın!" : n > 1 ? n + ". gün! Serin devam ediyor" : "Seri başladı!";
-    o.innerHTML = `<div class="stkx${saved ? " sv" : ""}"><button class="stkx-sh" id="stks" aria-label="Paylaş">${ic("share", 22)}</button><div class="stkx-fl"><div class="stkx-glow"></div>${flame}${em}<div class="stkx-n" id="stkn">${Math.max(n - 1, 0)}</div></div><h2>${title}</h2><div class="stkx-wk"><div class="wkr">${html}</div><p>${doneToday ? "Serini büyütmek için yarın tekrar gel" : "Bugün 5 kelime görünce serin devam eder"}</p></div><button class="btn cta" id="stk">Yarın da buradayım</button></div>`;
+    o.innerHTML = `<div class="stkx${saved ? " sv" : ""}"><button class="stkx-sh" id="stks" aria-label="Paylaş">${ic("share", 22)}</button><div class="stkx-fl"><div class="stkx-glow"></div>${flame}${em}<div class="stkx-n" id="stkn">${Math.max(n - 1, 0)}</div></div><h2>${title}</h2><div class="stkx-wk"><div class="wkr">${html}</div><p>${doneToday ? "Serini büyütmek için yarın tekrar gel" : wOk(istDate()) ? "Kelimeler tamam, bir oyun ya da Yolculuk adımı kaldı" : "Bugün 5 kelime ve 1 etkinlik tamamlayınca serin devam eder"}</p></div><button class="btn cta" id="stk">Yarın da buradayım</button></div>`;
     document.body.appendChild(o); try { hap("tap") } catch (e) { }
     const nn = $("#stkn"); if (nn && n > 0) setTimeout(() => { nn.textContent = n }, 650);
     const close = () => { o.remove(); try { window.stkSched && window.stkSched(true) } catch (e) { } }; $("#stk").onclick = close; o.onclick = e => { if (e.target === o) close() };
@@ -884,13 +889,13 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     });
   }
   function jEnd(win) {
-    const D = J; J = null; if (!D) return;
+    const D = J; J = null; if (!D) return; if (D.pr || win) try { actDone() } catch (e) { }
     if (D.pr) { const ok = Math.max(0, D.total - (D.miss || 0)); app.innerHTML = `<div class="in jq" style="padding-top:40px;text-align:center"><div style="font-size:54px;color:#e0a21c;letter-spacing:6px">${"★".repeat(ok / D.total > .85 ? 3 : ok / D.total > .6 ? 2 : 1)}</div><div class="wdh" style="font-size:40px;margin:6px 0">${ok} / ${D.total}</div><p class="note">${D.name} tamam</p>${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-top:22px">Yanlışlarımı kartlara ekle (${D.missed.length})</button>` : ""}<button class="btn cta" id="jn" style="margin-top:14px">Tekrar oyna</button><button class="btn alt" id="jb" style="margin-top:10px">Pratik menüsü</button></div>`; { const W = wv(), d = istDate(); W.day[d] = (W.day[d] || 0) + D.total; save() } { const a = $("#jam"); if (a) a.onclick = () => { D.missed.forEach(x => addCard(x[1], x[3], x[14], x[0], x[4], x[6])); a.textContent = "✓ Kartlara eklendi"; a.disabled = true } } $("#jn").onclick = () => practice(D.kind); $("#jb").onclick = () => menu(); return } const id = D.chs.keys[D.n], M = jd(); let st = 0, chapter = false;
     if (win) {
       M.steps[id] = Math.max(M.steps[id] || 0, D.k + 1); M.err[id] = (M.err[id] || 0) + (D.type === "learn" ? 0 : 3 - D.hearts);
       if (D.k === STEPS.length - 1) {
         chapter = true; const e = M.err[id]; st = e <= 2 ? 3 : e <= 6 ? 2 : 1; M.done[id] = Math.max(M.done[id] || 0, st); ; M.dd[id] = istDate(); JCm[D.li] = Math.min(D.n + 1, D.chs.length - 1);
-        const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW; if (was < 5 && W.day[d] >= 5) setTimeout(() => { try { streakPop() } catch (e) { } }, 700);
+        const W = wv(), d = istDate(), was = W.day[d] || 0; W.day[d] = was + CHW;
       }
       save();
     }
@@ -939,5 +944,5 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
     return rows.slice(0, 60).map(f);
   };
   window.toastMsg = toastMsg;
-  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window._streakInfo = streakInfo; window._stkState = () => { const SI = streakInfo(), d = istDate(), k = wkKey(d); return { n: SI.n, today: d, done: dAct(d), cnt: wv().day[d] || 0, risk: [...SI.fz].filter(x => wkKey(x) === k).length >= FREEZE } }; window.wordsHome = wordsHome; window.placement = placement; window.mineHome = mineHome; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
+  window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window._streakInfo = streakInfo; window._stkState = () => { const SI = streakInfo(), d = istDate(), k = wkKey(d), fzw = [...SI.fz].filter(x => wkKey(x) === k).length; return { n: SI.n, today: d, done: dAct(d), cnt: wv().day[d] || 0, act: aOk(d), left: Math.max(0, FREEZE - fzw), risk: fzw >= FREEZE } }; window.wordsHome = wordsHome; window.placement = placement; window.mineHome = mineHome; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
 })();
