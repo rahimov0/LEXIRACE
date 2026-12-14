@@ -10,8 +10,8 @@ struct Card: Codable {
     var t: String? = nil
 }
 
-private func loadCards() -> [Card] {
-    guard let s = UserDefaults(suiteName: groupId)?.string(forKey: "deck"),
+private func loadCards(_ key: String) -> [Card] {
+    guard let s = UserDefaults(suiteName: groupId)?.string(forKey: key),
           let data = s.data(using: .utf8),
           let cards = try? JSONDecoder().decode([Card].self, from: data) else { return [] }
     return cards
@@ -20,30 +20,38 @@ private func loadCards() -> [Card] {
 struct WordEntry: TimelineEntry {
     let date: Date
     let card: Card?
+    var de: Bool = false
 }
 
 struct Provider: TimelineProvider {
+    let key: String
+    var de: Bool { key == "deck_de" }
+    private var sample: Card {
+        de ? Card(w: "der Hund", m: "Köpek; evcil hayvan", p: "Pl. die Hunde", t: "isim")
+           : Card(w: "address", m: "Adres; bir yerin konum bilgisi", p: "/əˈdres/", t: "isim")
+    }
+
     func placeholder(in context: Context) -> WordEntry {
-        WordEntry(date: Date(), card: Card(w: "address", m: "Adres; bir yerin konum bilgisi", p: "/əˈdres/", t: "isim"))
+        WordEntry(date: Date(), card: sample, de: de)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WordEntry) -> Void) {
-        completion(WordEntry(date: Date(), card: loadCards().first ?? Card(w: "address", m: "Adres; bir yerin konum bilgisi", p: "/əˈdres/", t: "isim")))
+        completion(WordEntry(date: Date(), card: loadCards(key).first ?? sample, de: de))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
-        let cards = loadCards()
+        let cards = loadCards(key)
         let now = Date()
         var entries: [WordEntry] = []
         if cards.isEmpty {
-            entries.append(WordEntry(date: now, card: nil))
+            entries.append(WordEntry(date: now, card: nil, de: de))
         } else {
             let step: TimeInterval = 30 * 60
             let n = min(cards.count, 48)
             let start = Int(now.timeIntervalSince1970 / step) % cards.count
             for k in 0..<n {
                 let c = cards[(start + k) % cards.count]
-                entries.append(WordEntry(date: now.addingTimeInterval(Double(k) * step), card: c))
+                entries.append(WordEntry(date: now.addingTimeInterval(Double(k) * step), card: c, de: de))
             }
         }
         let end = now.addingTimeInterval(Double(max(entries.count, 1)) * 30 * 60)
@@ -63,11 +71,11 @@ struct WordView: View {
     @ViewBuilder var content: some View {
         switch family {
         case .accessoryInline:
-            Text(entry.card.map { "\($0.w) · \($0.m)" } ?? "LexiRace kartların boş")
+            Text(entry.card.map { "\($0.w) · \($0.m)" } ?? (entry.de ? "Almanca kartların boş" : "LexiRace kartların boş"))
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Text(entry.card?.w ?? "Kartların boş")
+                    Text(entry.card?.w ?? (entry.de ? "Almanca kartların boş" : "Kartların boş"))
                         .font(.system(size: 15, weight: .bold))
                         .lineLimit(1)
                         .widgetAccentable()
@@ -78,7 +86,7 @@ struct WordView: View {
                 if let t = entry.card?.t, !t.isEmpty {
                     Text(t).font(.system(size: 10, weight: .semibold)).opacity(0.7)
                 }
-                Text(entry.card?.m ?? "Kaçırdığın kelimeleri kartlara ekle")
+                Text(entry.card?.m ?? (entry.de ? "Almanca öğrenirken kartlara kelime ekle" : "Kaçırdığın kelimeleri kartlara ekle"))
                     .font(.system(size: 11))
                     .lineLimit(2)
             }
@@ -86,7 +94,7 @@ struct WordView: View {
         default:
             VStack(spacing: 6) {
                 Spacer(minLength: 0)
-                Text((entry.card?.w ?? "Kartların boş").uppercased())
+                Text(entry.de ? (entry.card?.w ?? "Almanca kartların boş") : (entry.card?.w ?? "Kartların boş").uppercased())
                     .font(.system(size: 22, weight: .bold))
                     .foregroundColor(cream)
                     .minimumScaleFactor(0.5)
@@ -97,7 +105,7 @@ struct WordView: View {
                 if let t = entry.card?.t, !t.isEmpty {
                     Text(t.uppercased()).font(.system(size: 10, weight: .bold)).foregroundColor(Color(red: 0.88, green: 0.64, blue: 0.24)).kerning(1)
                 }
-                Text(entry.card?.m ?? "Oyun sonunda kaçırdığın kelimeleri kartlara ekle, burada görünsün.")
+                Text(entry.card?.m ?? (entry.de ? "Almanca öğrenirken kartlara kelime ekle, burada görünsün." : "Oyun sonunda kaçırdığın kelimeleri kartlara ekle, burada görünsün."))
                     .font(.system(size: 15))
                     .foregroundColor(cream.opacity(0.9))
                     .multilineTextAlignment(.center)
@@ -123,14 +131,32 @@ struct WordView: View {
     }
 }
 
-@main
 struct LexiWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LexiWordWidget", provider: Provider()) { entry in
+        StaticConfiguration(kind: "LexiWordWidget", provider: Provider(key: "deck")) { entry in
             WordView(entry: entry)
         }
-        .configurationDisplayName("Kelime Kartı")
-        .description("Bilmediğin kelimeler sırayla görünür.")
+        .configurationDisplayName("Kelime Kartı · İngilizce")
+        .description("İngilizce kartların sırayla görünür.")
         .supportedFamilies([.accessoryInline, .accessoryRectangular, .systemSmall, .systemMedium])
+    }
+}
+
+struct LexiWidgetDE: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "LexiWordWidgetDE", provider: Provider(key: "deck_de")) { entry in
+            WordView(entry: entry)
+        }
+        .configurationDisplayName("Kelime Kartı · Almanca")
+        .description("Almanca kartların sırayla görünür.")
+        .supportedFamilies([.accessoryInline, .accessoryRectangular, .systemSmall, .systemMedium])
+    }
+}
+
+@main
+struct LexiWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        LexiWidget()
+        LexiWidgetDE()
     }
 }
