@@ -388,12 +388,12 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     let pool = [];
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
     if (!$("#wv") || WV.el !== $("#wv")) return;
-    WV.pool = pool; WV.n = 0; WV.lock = !!((WV.cat || WV.topic) && NATIVE && !isPrem()); WV.lockDone = false; WV.lockMode = "topic";
+    const pinned = !!WV.pin; if (pinned) { const pn = WV.pin; WV.pin = null; pool = pool.filter(r => r[0] !== pn[0]); pool.unshift(pn) } WV.pool = pool; WV.n = 0; WV.lock = !!((WV.cat || WV.topic) && NATIVE && !isPrem()); WV.lockDone = false; WV.lockMode = "topic";
     const plain = !WV.cat && !WV.topic && !WV.known && !WV.mine && !WV.seenList;
     if (plain && freeUser()) {
       const left = DAILY - fdUsed(); WV.lockMode = "day"; WV.lock = true; WV.lockNext = pool[Math.max(left, 0)] || null;
-      if (left <= 0) { $("#wld").remove(); const f0 = document.createElement("div"); f0.className = "wfeed"; f0.id = "wfeed"; WV.el.insertBefore(f0, $(".wtop")); WV.lockDone = true; f0.innerHTML = lockHtml("day", WV.lockNext); lockBind(f0); return }
-      pool = WV.pool = pool.slice(0, left);
+      if (left <= 0 && !pinned) { $("#wld").remove(); const f0 = document.createElement("div"); f0.className = "wfeed"; f0.id = "wfeed"; WV.el.insertBefore(f0, $(".wtop")); WV.lockDone = true; f0.innerHTML = lockHtml("day", WV.lockNext); lockBind(f0); return }
+      pool = WV.pool = pool.slice(0, Math.max(left, pinned ? 1 : 0));
     }
     const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.known ? "Henüz “Biliyorum” dediğin kelime yok." : WV.seenList ? "Henüz kelime görmedin. Kelimeleri kaydırdıkça burada listelenir." : "Bu filtrede kelime yok (ya da hepsini biliyorsun)."; return } ld.remove();
     const feed = document.createElement("div"); feed.className = "wfeed"; feed.id = "wfeed"; WV.el.insertBefore(feed, $(".wtop"));
@@ -932,7 +932,7 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
   window.WGSRC = [["deck", "Kartlarım", "Kartlara eklediklerin"], ["seen", "Görülenler", "Akışta gördüğün kelimeler"], ["known", "Bildiklerim", "“Biliyorum” dediklerin"], ["level", "Seviyemdekiler", "Seviye testindeki seviyenin kelimeleri"]];
   window.wgBuild = async src => {
     const W = wv(); let rows = [];
-    const f = r => ({ w: r[1], m: sense1(r[3]), p: r[6] || "", t: POS[r[2]] || "" });
+    const f = r => ({ w: r[1], m: sense1(r[3]), p: r[6] || "", t: POS[r[2]] || "", i: r[0], l: r[14] || "" });
     if (src === "seen") rows = await rowsByMap(W.sn || {}, true);
     else if (src === "known") rows = await rowsByMap(W.known || {}, true);
     else if (src === "level") { const lv = typeof W.placed === "string" && W.placed.length === 2 ? W.placed : "A1"; const a = await loadLv(lv); rows = a.filter(r => r[9] && r[8] <= 1 && !W.known[r[0]]).sort((x, y) => x[8] - y[8] || (x[0] < y[0] ? -1 : 1)) }
@@ -942,6 +942,29 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
       return cards.map(c => { const r = by[c.id]; return r ? f(r) : { w: c.word, m: sense1(c.def || c.exp || ""), p: c.ipa || "", t: "" } });
     }
     return rows.slice(0, 60).map(f);
+  };
+  /* Bildirimden açılan kelime / "Biliyor musun?" sorusu */
+  async function findRow(i, l, w) {
+    try { const a = await loadLv(l); const r = a.find(x => x[0] === i) || a.find(x => x[1] === w); if (r) return r } catch (e) { }
+    for (const lv of LVS) { try { const r = (await loadLv(lv)).find(x => i ? x[0] === i : x[1] === w); if (r) return r } catch (e) { } }
+    return null;
+  }
+  window.wvOpen = async (i, l, w) => { const r = await findRow(i, l, w); if (r) WV.pin = r; wordsHome({ nav: 1, lv: null }) };
+  window.wvQuiz = async (i, l, w) => {
+    const r = await findRow(i, l, w); if (!r) return wordsHome({ nav: 1, lv: null });
+    let a = []; try { a = await loadLv(r[14] || l) } catch (e) { }
+    const right = sense1(r[3]), bad = shuf(a.filter(x => x[2] === r[2] && x[1] !== r[1] && x[9]).map(x => sense1(x[3])).filter(m => m && m !== right && m.length < 70)).slice(0, 3);
+    if (bad.length < 3) return window.wvOpen(i, l, w);
+    const opts = shuf(bad.concat([right]));
+    sheet("Biliyor musun? 🤔", `<div style="text-align:center;margin:2px 0 16px"><div class="ww" style="font-size:38px;line-height:1.1">${esc(r[1])}</div><div class="note" style="margin-top:6px">${esc(r[6] || "")} · ${esc(POS[r[2]] || "")}</div></div><div id="qo">${opts.map((o, k) => `<button class="ambrow" data-o="${k}"><span><b>${esc(o)}</b></span><span class="ck"></span></button>`).join("")}</div><div id="qr"></div>`, close => {
+      let done = 0; document.querySelectorAll("#qo [data-o]").forEach(b => b.onclick = () => {
+        if (done) return; done = 1; const ok = opts[+b.dataset.o] === right;
+        document.querySelectorAll("#qo [data-o]").forEach(x => { x.disabled = true; if (opts[+x.dataset.o] === right) { x.classList.add("on"); x.querySelector(".ck").innerHTML = ic("check", 20) } });
+        if (!ok) { b.style.borderColor = "#e0715a"; b.style.opacity = ".8" } try { hap(ok ? "ok" : "bad") } catch (e) { }
+        $("#qr").innerHTML = `<p class="note" style="text-align:center;margin:12px 0 10px">${ok ? "Doğru! 👏" : "Doğrusu işaretli olan."}</p><button class="btn cta" id="qgo">Kelimeyi gör</button>`;
+        $("#qgo").onclick = () => { close(); window.wvOpen(i, l, w) };
+      })
+    });
   };
   window.toastMsg = toastMsg;
   window._wvdbg = () => ({ J, WV, short }); window.streakPop = streakPop; window._streakInfo = streakInfo; window._stkState = () => { const SI = streakInfo(), d = istDate(), k = wkKey(d), fzw = [...SI.fz].filter(x => wkKey(x) === k).length; return { n: SI.n, today: d, done: dAct(d), cnt: wv().day[d] || 0, act: aOk(d), left: Math.max(0, FREEZE - fzw), risk: fzw >= FREEZE } }; window.wordsHome = wordsHome; window.placement = placement; window.mineHome = mineHome; window.practice = practice; window.ambSheet = ambSheet; window.topicsHome = topicsHome; window.journeyHome = journeyHome;
