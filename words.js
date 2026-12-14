@@ -727,8 +727,8 @@ ${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i
 <polygon points="${diaPts(cx, cy, W, Hh)}" fill="${top}" stroke="${top}" stroke-width="16" stroke-linejoin="round"/><polygon points="${diaPts(cx, cy, W - 34, Hh - 19)}" fill="${hi}" stroke="${hi}" stroke-width="6" stroke-linejoin="round"/>
 ${state === "cur" ? `<polygon class="jring" points="${diaPts(cx, cy + 3, W + 30, Hh + 16)}" fill="rgba(212,154,78,.13)" stroke="#d49a4e" stroke-width="3" stroke-linejoin="round"/>` : ""}
 ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><rect x="-8" y="-3" width="16" height="12" rx="3" fill="#fff"/><path d="M-5 -3v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.4"/></g>` : (state === "done" ? `<path transform="translate(${cx},${cy + 2}) matrix(.866,-.5,.866,.5,0,0)" d="M-13 0l9 10 18-20" fill="none" stroke="${gc}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : `<text transform="translate(${cx},${cy + 7}) matrix(.866,-.5,.866,.5,0,0)" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="700" font-size="${st.g.length > 1 ? 26 : 30}" fill="${gc}">${gl}</text>`)}</g>`;
-      if (state === "cur") {
-        const lab = i === 0 && n === 0 && S === 0 ? "BAŞLA" : "DEVAM";
+      if (state === "cur" || (S >= STEPS.length && i === STEPS.length - 1)) {
+        const lab = state !== "cur" ? "TEKRAR" : i === 0 && n === 0 && S === 0 ? "BAŞLA" : "DEVAM";
         g += `<g class="jav" pointer-events="none"><ellipse cx="${cx}" cy="${cy + 4}" rx="22" ry="9" fill="rgba(0,0,0,.35)"/><text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="44">${avatar}</text>
 <g transform="translate(${cx},${cy - 82})"><rect x="-44" y="-17" width="88" height="34" rx="12" fill="#2f2a25" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M-7 17l7 8 7-8z" fill="#2f2a25" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M-6 16h12" stroke="#2f2a25" stroke-width="3"/><text y="5" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2" fill="#f3ede5">${lab}</text></g></g>`;
       }
