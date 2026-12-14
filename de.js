@@ -7,17 +7,25 @@
   const bare = s => String(s).split(/[,;(]/)[0].trim().replace(ART, "").trim();
   const forms = (pos, f) => f ? (pos === "n" ? (/^die |^der |^das /.test(f) ? "Pl. " + f : f) : pos === "v" ? "Perfekt: " + f : f) : "";
 
-  /* İlerleme ayrı tutulur: Almanca modda bu alanlar "_de" kopyalarıyla yer değiştirir (işlem simetriktir). */
-  const KEYS = ["wm", "wv", "deck", "mine", "notebook", "recent"], EMPTY = { wm: undefined, wv: undefined, deck: () => [], mine: () => [], notebook: () => ({}), recent: () => ({}) };
-  const swap = d => {
-    if (!on || !d) return d;
-    for (const k of KEYS) {
+  /* Her dilin verisi ayrıdır: Almanca modda bu alanlar "_de" kopyalarıyla yer değiştirir (işlem simetriktir).
+     Kayıtta asıl alanlar her zaman İngilizce, "_de" alanları Almancadır. */
+  const EMPTY = { games: () => [], recent: () => ({}), notebook: () => ({}), deck: () => [], mine: () => [], unlocked: () => ({}), wm: () => undefined, wv: () => undefined };
+  const OWN = () => ({ lv: "A1", voice: "", rec: "" }); /* dile özel ayarlar */
+  const flip = d => {
+    if (!d) return d;
+    for (const k in EMPTY) {
       const a = d[k], b = d[k + "_de"];
-      d[k] = b !== undefined ? b : (EMPTY[k] ? EMPTY[k]() : undefined);
-      d[k + "_de"] = a !== undefined ? a : (EMPTY[k] ? EMPTY[k]() : undefined);
+      d[k] = b !== undefined ? b : EMPTY[k]();
+      d[k + "_de"] = a !== undefined ? a : EMPTY[k]();
     }
+    const S = d.settings || (d.settings = {}), other = d.sx_de || OWN(), mine = OWN();
+    for (const k in mine) if (S[k] !== undefined) mine[k] = S[k];
+    Object.assign(S, other); d.sx_de = mine;
     return d;
   };
+  const swap = d => on ? flip(d) : d;
+  /* Bulut yedeği: db İngilizce düzendeyken Almanca verinin kopyası */
+  const backup = d => ({ games: (d.games_de || []).slice(-300), recent: d.recent_de || {}, notebook: d.notebook_de || {}, deck: d.deck_de || [], unlocked: d.unlocked_de || {}, wm: d.wm_de });
 
   /* Türkçe anlamlar İngilizce kelimeler için yazıldı: İngilizceye özel notları gösterme */
   const EN = /AmE|BrE|İngiliz|Amerikan İng/, USE = /["“][A-Za-z][^"”]*["”](\s*[:=]|['’]?(n[ıi]n)?\s+(kelime|fiil|yerine|yazım|gibi|ile aynı|kalıb))/;
@@ -97,9 +105,26 @@
   /* "Kelimeyi yaz": artikel ve ilk harf sabit kalır */
   const fixed = (w, i) => { const m = w.match(ART); return i <= (m ? m[0].length : 0) || !/\p{L}/u.test([...w][i]) };
 
-  const setLang = l => { try { localStorage.setItem("lexirace:lang", l) } catch (e) { } location.reload() };
-  const picker = () => `<div class="lxlang" style="display:flex;gap:8px;margin:0 0 14px">${[["en", "İngilizce"], ["de", "Almanca (deneme)"]].map(([k, t]) => `<button class="ambrow" data-lang="${k}" style="flex:1;justify-content:center;margin:0;${(k === "de") === on ? "outline:2px solid var(--acc);font-weight:600" : "opacity:.75"}">${t}</button>`).join("")}</div>`;
+  const chosen = () => { try { return !!localStorage.getItem("lexirace:lang") } catch (e) { return true } };
+  const use = l => { on = l === "de"; try { localStorage.setItem("lexirace:lang", l) } catch (e) { } };
+  const setLang = l => { use(l); location.reload() };
+  /* İlk açılış: öğrenilecek dil */
+  const chooser = done => {
+    app.innerHTML = `<div class="in intro" id="lxfirst"><div class="hdr c">${brand()}</div><div class="card" style="text-align:center"><h2>Hangi dili öğrenmek istiyorsun?</h2><p>İstediğin zaman Ayarlar’dan değiştirebilirsin. İki dilin ilerlemesi ayrı tutulur.</p></div><button class="btn cta" data-first="en">İngilizce</button><button class="btn cta" data-first="de" style="margin-top:10px">Almanca</button></div>`;
+    app.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { use(b.dataset.first); done() });
+  };
+  const intro = list => on ? list.map((x, i) => i === 0 ? [x[0], x[1], x[2].replace("İngilizce", "Almanca")] : i === 3 ? [x[0], x[1], "Kelimeyi bul, Boşluğu doldur, Word Match ve gramer alıştırmalarıyla öğrendiklerini sına."] : x) : list;
+  /* Ayarlar: dil seçimi en üstte; Almancada olmayan özelliklerin ayarları gizlenir */
+  const tuneSettings = root => {
+    const sub = root.querySelector(".sset .npsub"); if (!sub) return;
+    sub.insertAdjacentHTML("afterend", `<h2 class="sh h2">Öğrenme dili</h2>${picker()}<p class="note" style="margin:-6px 0 14px">Her dilin serisi, kartları ve ilerlemesi ayrıdır.</p>`);
+    if (!on) return;
+    root.querySelectorAll(".sset h2").forEach(h => { if (/A–Z oyunu|Ses tanıma/.test(h.textContent)) { h.nextElementSibling && h.nextElementSibling.remove(); h.remove() } });
+    const acc = root.querySelector("[data-a]"); if (acc) acc.closest(".seg").remove();
+    const au = root.querySelector("#au"); if (au) (au.closest(".prow") || au.parentElement).remove();
+  };
+  const picker = () => `<div class="lxlang" style="display:flex;gap:8px;margin:0 0 14px">${[["en", "İngilizce"], ["de", "Almanca"]].map(([k, t]) => `<button class="ambrow" data-lang="${k}" style="flex:1;justify-content:center;margin:0;${(k === "de") === on ? "outline:2px solid var(--acc);font-weight:600" : "opacity:.75"}">${t}</button>`).join("")}</div>`;
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-lang]"); if (b && (b.dataset.lang === "de") !== on) setLang(b.dataset.lang) });
 
-  window.LX = { de: on, clean, loadBank, get bank() { return bank }, swap, level, topics, topicRows, relation, bare, gapRe, single, fixed, setLang, picker };
+  window.LX = { get de() { return on }, flip, backup, chosen, chooser, intro, tuneSettings, clean, loadBank, get bank() { return bank }, swap, level, topics, topicRows, relation, bare, gapRe, single, fixed, setLang, picker };
 })();
