@@ -8,7 +8,7 @@
   const forms = (pos, f) => f ? (pos === "n" ? (/^die |^der |^das /.test(f) ? "Pl. " + f : f) : pos === "v" ? "Perfekt: " + f : f) : "";
 
   /* İlerleme ayrı tutulur: Almanca modda bu alanlar "_de" kopyalarıyla yer değiştirir (işlem simetriktir). */
-  const KEYS = ["wv", "deck", "mine", "notebook", "recent"], EMPTY = { wv: undefined, deck: () => [], mine: () => [], notebook: () => ({}), recent: () => ({}) };
+  const KEYS = ["wm", "wv", "deck", "mine", "notebook", "recent"], EMPTY = { wm: undefined, wv: undefined, deck: () => [], mine: () => [], notebook: () => ({}), recent: () => ({}) };
   const swap = d => {
     if (!on || !d) return d;
     for (const k of KEYS) {
@@ -40,6 +40,21 @@
     for (const e of extra) if (e[6] === lv) out.push([e[0], e[1], e[7], e[4], e[3], e[5], forms(e[7], e[2]), "", 0, 1, S.get(e[0]) || [], A.get(e[0]) || [], [], []]);
     return out;
   }
+
+  /* Word Match havuzu: Almanca kelime + Türkçe anlam */
+  let bank = null;
+  const loadBank = async () => {
+    const seen = new Set(), out = [];
+    for (const lv of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
+      const en = await fetch("data/w/" + lv + ".json").then(r => r.json());
+      for (const r of await level(lv, en)) {
+        const k = bare(r[1]);
+        if (!single(r[1]) || seen.has(k)) continue;
+        seen.add(k); out.push({ id: "de:" + r[0], word: r[1], def: r[3], level: lv });
+      }
+    }
+    return (bank = out);
+  };
 
   const topics = () => get("topics");
   /* Kategoride: tek anlamlı metin ve Almanca seviye */
@@ -86,5 +101,5 @@
   const picker = () => `<div class="lxlang" style="display:flex;gap:8px;margin:0 0 14px">${[["en", "İngilizce"], ["de", "Almanca (deneme)"]].map(([k, t]) => `<button class="ambrow" data-lang="${k}" style="flex:1;justify-content:center;margin:0;${(k === "de") === on ? "outline:2px solid var(--acc);font-weight:600" : "opacity:.75"}">${t}</button>`).join("")}</div>`;
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-lang]"); if (b && (b.dataset.lang === "de") !== on) setLang(b.dataset.lang) });
 
-  window.LX = { de: on, clean, swap, level, topics, topicRows, relation, bare, gapRe, single, fixed, setLang, picker };
+  window.LX = { de: on, clean, loadBank, get bank() { return bank }, swap, level, topics, topicRows, relation, bare, gapRe, single, fixed, setLang, picker };
 })();

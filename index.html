@@ -507,7 +507,7 @@ function menu(){if(!ACC)return gateView();stop();if(DU)duelDrop();else duelResum
  <h2 class="tsec">Oyunlar</h2><div class="agrid two">${tl("guess","Kelimeyi bul","Tanımdan kelimeye","guess")}${tl("gap","Boşluğu doldur","Cümleyi tamamla","gap")}${tl("syn","Eş anlamlılar","Aynı anlama gelen","syn")}${tl("ant","Zıt anlamlılar","Tam tersi olan","shuffle")}${tl("wm","Word Match","Süreye karşı eşleştir","wm")}${tl("duel","Düello","Rakibe karşı yarış","duel")}${tl("kart","Kartlar",db.deck.length?db.deck.length+" kelime · tekrar":"Kaydettiklerin","kart")}</div>
  </div>${nav("m")}`;
  bindNav()
- if(LX.de){const h=app.querySelector(".phero");if(h)h.outerHTML='<p class="note" style="margin:0 0 14px">Almanca A–Z oyunu, Düello ve Word Match henüz hazır değil.</p>';const wt=app.querySelector('[data-p="wm"]');if(wt)wt.remove();const dt=app.querySelector('[data-p="duel"]');if(dt)dt.remove()}const gb=$("#go");if(gb)gb.onclick=()=>playSheet();app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>({guess:()=>practice("guess"),gap:()=>practice("gap"),syn:()=>practice("syn"),ant:()=>practice("ant"),wm:()=>wmHome(),duel:()=>duelHome(),kart:()=>review(true)})[b.dataset.p]())}
+ if(LX.de){const h=app.querySelector(".phero");if(h)h.remove();const dt=app.querySelector('[data-p="duel"]');if(dt)dt.remove()}const gb=$("#go");if(gb)gb.onclick=()=>playSheet();app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>({guess:()=>practice("guess"),gap:()=>practice("gap"),syn:()=>practice("syn"),ant:()=>practice("ant"),wm:()=>wmHome(),duel:()=>duelHome(),kart:()=>review(true)})[b.dataset.p]())}
 const hap=t=>{if(!NATIVE||db.settings.hap===false)return;try{const C=window.Capacitor;if(!C||!C.nativePromise)return;const pr=t==="ok"?C.nativePromise("Haptics","notification",{type:"SUCCESS"}):t==="bad"?C.nativePromise("Haptics","notification",{type:"ERROR"}):C.nativePromise("Haptics","impact",{style:"LIGHT"});if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}};
 const swt=(id,on)=>`<button class="sw" id="${id}" role="switch" aria-pressed="${on}"></button>`;
 const row=(i,t,d,c)=>`<div class="set"><span class="mi sm">${I(i,18)}</span><div class="sx"><b>${t}</b><span class="note">${d}</span></div>${c}</div>`;
@@ -959,7 +959,7 @@ let WM=null;
 const wmCap=s=>s?s.charAt(0).toLocaleUpperCase("tr")+s.slice(1):s;
 function trBtn(w){const o=$("#trb");if(o)o.remove();if(!w.clue||!/^(A1|A2)$/.test(w.level))return;const d=$("#def");if(!d)return;const b=document.createElement("button");b.id="trb";b.className="trb";b.type="button";b.textContent="Çeviriyi göster";b.onclick=()=>{b.replaceWith(Object.assign(document.createElement("div"),{id:"trb",className:"trx",textContent:w.def.split(";")[0].trim()}))};d.after(b)}
 function wmLabel(w){const t=(w.def||"").split(";")[0].trim();if(!t||t.length>22||t.split(/\s+/).length>3||/[()]/.test(t))return"";const a=w.word.toLowerCase().replace(/[^a-z]/g,"");if(a&&t.toLowerCase().replace(/[^a-z]/g,"").includes(a)&&a.length>2)return"";return wmCap(t)}
-const wmPool=g=>{const L=(WMG.find(x=>x[0]===g)||WMG[0])[3];return WORDS.filter(w=>L.includes(w.level)&&w.word.length<=16&&wmLabel(w))};
+const wmPool=g=>{const L=(WMG.find(x=>x[0]===g)||WMG[0])[3];return (LX.de?LX.bank||[]:WORDS).filter(w=>L.includes(w.level)&&w.word.length<=(LX.de?20:16)&&wmLabel(w))};
 function wmWeight(w,now,rec){const r=WM0().w[w.id];let x=1.3;if(r){const[c,m,t]=r;x=m>c?3+Math.min(7,(m-c)*2):(m>0?1.5:1);x*=1+Math.min(14,(now-t)/864e5)*.1}if(rec.has(w.id))x*=.03;return x}
 function wmSample(cands,k,used,now,rec){const out=[],c=cands.slice();while(out.length<k&&c.length){let tot=0;const ws=c.map(w=>{const x=wmWeight(w,now,rec);tot+=x;return x});let r=Math.random()*tot,i=0;for(;i<c.length-1;i++){r-=ws[i];if(r<=0)break}const w=c.splice(i,1)[0],l=wmLabel(w);if(used.has(l))continue;used.add(l);out.push(w)}return out}
 function wmPick(g,n){const now=Date.now(),W=WM0(),rec=new Set(W.recent||[]),pool=wmPool(g),used=new Set(),hard=pool.filter(w=>{const r=W.w[w.id];return r&&r[1]>r[0]&&!(W.recent||[]).slice(-12).includes(w.id)}),
@@ -970,9 +970,9 @@ const wmTime=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padSta
 function wmStop(){if(WM){clearInterval(WM.tm);clearTimeout(WM.nx);clearTimeout(WM.lk);WM=null}}
 function wmFit(n,root){const h=Math.max(32,Math.min(52,Math.floor((innerHeight-(root==="d"?200:215))/n)-7)),el=app.querySelector(".wm");if(!el)return;el.style.setProperty("--wmh",h+"px");el.classList.toggle("cmp",h<40)}
 addEventListener("resize",()=>{try{if(WM&&!WM.over)wmFit(WM.n);else if(DU&&DU.wm&&!DU.ended)wmFit(DU.wm.stages[DU.wm.st].ws.length,"d")}catch(e){}});
-function wmHome(){stop();wmStop();if(!ACC)return gateView();const W=WM0(),pl=(db.wv&&db.wv.placed)||db.settings.lv||"A1",g=W.g=["A","B","C"][Math.min(2,Math.floor(Math.max(0,LEVELS.findIndex(x=>x[0]===pl))/2))],b=W.best[g];
+function wmHome(){stop();wmStop();if(!ACC)return gateView();if(LX.de&&!LX.bank){LX.loadBank().then(wmHome,()=>menu());return}const W=WM0(),pl=(db.wv&&db.wv.placed)||db.settings.lv||"A1",g=W.g=["A","B","C"][Math.min(2,Math.floor(Math.max(0,LEVELS.findIndex(x=>x[0]===pl))/2))],b=W.best[g];
  const rl=["Bir kelimeye dokun, karşı sütunda doğru karşılığını bul.","Kelime başına 3 sn süren var; her doğru eşleşme +1 sn kazandırır.","İlk turda 2 yanlış hakkın var; turu hatasız bitirirsen +1 hak kazanırsın.","Her turda bir kelime artar (en fazla 10). Zorlandıkların tekrar karşına çıkar."];
- app.innerHTML=`<div class="in tab t-wm np">${phead("Word Match","Türkçe ve İngilizce kelimeleri eşleştir")}
+ app.innerHTML=`<div class="in tab t-wm np">${phead("Word Match",`Türkçe ve ${LX.de?"Almanca":"İngilizce"} kelimeleri eşleştir`)}
  <div class="card xh"><div class="xi">${art("wm",{burst:1})}</div><div class="xht"><span>EN İYİ</span><b>${b?`Aşama ${b[0]}`:"Henüz yok"}</b><small>${b?`${b[1]} eşleşme · ${b[2]} yanlış · ${wmTime(b[3])}`:"İlk turunu oyna"}</small></div></div>
  ${SH("h2","flag","Nasıl oynanır")}<div class="card xr">${rl.map((t,i)=>`<div class="xri"><i>${i+1}</i><span>${t}</span></div>`).join("")}</div>
  <button class="btn cta" id="wgo">${I("play",17)}Başla</button>${isPrem()?"":`<p class="note" style="text-align:center;margin:10px 0 0">${freeLeft("wm")?`Bugün ${freeLeft("wm")} ücretsiz hakkın var`:"Ücretsiz hakların bitti · yeni oyun öncesi kısa reklam"}</p>`}<button class="btn alt" id="wbk" style="margin-top:10px">Geri</button></div>${nav("m")}`;bindNav();
@@ -986,7 +986,7 @@ function wmHud(){const m=WM;return `<div class="wmtop"><button class="ibtn" id="
 const wmHearts=()=>{const l=WM.lives;if(isPrem())return"";return l<=5?"♥".repeat(Math.max(0,l)):"♥ ×"+l};
 function wmDraw(){const m=WM;
  app.innerHTML=`<div class="in wm">${wmHud()}<div class="wmp"><div class="pb"><div id="wtb" style="width:${Math.min(100,m.tl/m.t0*100)}%"></div></div><span id="wpt">${m.done}/${m.n}</span></div>
- <div class="wmh"><span>TÜRKÇE</span><span>ENGLISH</span></div>
+ <div class="wmh"><span>TÜRKÇE</span><span>${LX.de?"DEUTSCH":"ENGLISH"}</span></div>
  <div class="wmg"><div class="wmcol" id="wl">${m.left.map(w=>`<button class="wmc" data-s="l" data-id="${w.id}">${esc(wmLabel(w))}</button>`).join("")}</div><div class="wmcol" id="wr">${m.right.map(w=>`<button class="wmc" data-s="r" data-id="${w.id}">${esc(w.word)}</button>`).join("")}</div></div>
  <p class="wmmsg" id="wmm"></p></div>`;
  $("#wx").onclick=wmExit;app.querySelectorAll(".wmc").forEach(b=>b.onclick=()=>wmTap(b));wmFit(m.n)}
