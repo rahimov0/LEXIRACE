@@ -27,8 +27,11 @@
 
 ## Oyun listeleri
 
-- `syn.json`: eş anlamlı oyunu, `{kimlik: [[Almanca, Türkçe], ...]}`. Türkçe karşılık ana kelimeninkidir.
-- `ant.json`: zıt anlamlı oyunu, aynı biçim. Türkçeleri tek tek yazıldı.
+Almanca tarafından kuruldu, İngilizce listelere bağlı değil. Her soruda tek anlam var.
+
+- `syn.json` ve `ant.json`: `[[kimlik, Almanca, Türkçe, seviye, [[karşılık, Türkçesi], ...]], ...]`.
+- `de-` ile başlayan kimlikler havuzda olmayan kelimelerdir.
+- Aynı kimlik farklı anlamlarla birden fazla kez geçebilir (örn. `leicht`: kolay / hafif).
 
 ## Kategoriler
 
