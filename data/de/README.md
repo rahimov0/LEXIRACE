@@ -38,4 +38,5 @@ Almanca tarafından kuruldu, İngilizce listelere bağlı değil. Her soruda tek
 - `topics.json`: Almanca kategori listeleri (kimlikler). İngilizce `data/w/topics.json` dosyasından bağımsızdır.
 - `extra.json`: havuzda olmayan Almanca kelimeler, `[kimlik, Almanca, çoğul/Perfekt, örnek, Türkçe, örneğin Türkçesi, seviye, tür]`. Kimlikler `de-` ile başlar.
 - `topics_text.json`: kategoride tek anlam gösterilecek kelimeler, `{kategori: {kimlik: [Almanca, Türkçe]}}`.
-- Tamamlanan kategoriler: yemek, ulasim, is.
+- `topics_level.json`: her kategori kelimesinin Almanca öğrenme seviyesi, `{kategori: {kimlik: seviye}}`. İngilizce seviyenin yerine bu kullanılır.
+- 16 kategorinin tamamı hazır.
