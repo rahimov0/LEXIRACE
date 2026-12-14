@@ -812,7 +812,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     let q = [];
     if (type === "guess") q = shuf(ws.map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })));
     else if (type === "listen") q = shuf(ws.map(w => ({ t: "listen", w, o: shuf(eng(all, w, 3).concat([w[1]])) })));
-    else if (type === "type") q = shuf(ws.map(w => ({ t: "type", w })));
+    else if (type === "type") q = shuf(ws.filter(w => [...w[1]].slice(1).some(c => /[a-z]/i.test(c))).map(w => ({ t: "type", w })));
     else if (type === "match") { const r = shuf(ws.slice()); q = [{ t: "match", ws: r.slice(0, 4) }, { t: "match", ws: r.slice(4) }] }
     const info = {}; all.forEach(r => { info[r[1].toLowerCase()] = r }); ws.forEach(r => { info[r[1].toLowerCase()] = r });
     J = { lv, n, li, k, chs, q, i: 0, hearts: 3, total: q.length, ws, type, info };
