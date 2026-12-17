@@ -943,7 +943,7 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
   setTimeout(extendPool, 2500);
   /* Kilit ekranı widget'ı için kelime listesi (kaynak: Ayarlar > Kilit ekranı widget'ı) */
   window.WGSRC = [["deck", "Kartlarım", "Kartlara eklediklerin"], ["seen", "Görülenler", "Akışta gördüğün kelimeler"], ["known", "Bildiklerim", "“Biliyorum” dediklerin"], ["level", "Seviyemdekiler", "Seviye testindeki seviyenin kelimeleri"]];
-  window.wgBuild = async src => {
+  window.wgBuild = async (src, cap) => {
     const W = wv(); let rows = [];
     const f = r => ({ w: r[1], m: sense1(r[3]), p: r[6] || "", t: POS[r[2]] || "", i: r[0], l: r[14] || "" });
     if (src === "seen") rows = await rowsByMap(W.sn || {}, true);
@@ -954,7 +954,7 @@ ${D.missed && D.missed.length ? `<button class="btn alt" id="jam" style="margin-
       const by = {}; (await rowsByMap(M)).forEach(r => { by[r[0]] = r });
       return cards.map(c => { const r = by[c.id]; return r ? f(r) : { w: c.word, m: sense1(c.def || c.exp || ""), p: c.ipa || "", t: "" } });
     }
-    return rows.slice(0, 60).map(f);
+    return rows.slice(0, cap || 60).map(f);
   };
   /* Bildirimden açılan kelime / "Biliyor musun?" sorusu */
   async function findRow(i, l, w) {
