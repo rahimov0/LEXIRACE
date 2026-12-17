@@ -12,6 +12,7 @@ public class LexiAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDe
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "reset", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speak", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "warm", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopSpeak", returnType: CAPPluginReturnPromise)
     ]
 
@@ -59,6 +60,21 @@ public class LexiAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDe
         }
     }
 
+    /// Seçili dilin sesini önceden yükler (ilk telaffuzdaki gecikmeyi, özellikle Almanca'da, önler). Sessiz konuşur.
+    @objc func warm(_ call: CAPPluginCall) {
+        let lang = call.getString("lang") ?? "en-US"
+        let vid = call.getString("voice")
+        DispatchQueue.main.async {
+            if !self.synth.isSpeaking && self.pending == nil {
+                let u = AVSpeechUtterance(string: "a")
+                u.voice = self.voice(id: vid, lang: lang)
+                u.volume = 0
+                self.synth.speak(u)
+            }
+            call.resolve()
+        }
+    }
+
     @objc func stopSpeak(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             self.synth.stopSpeaking(at: .immediate)
@@ -97,6 +113,6 @@ public class LexiAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDe
     private func finish(_ ok: Bool) {
         if let p = pending { pending = nil; bridge?.releaseCall(p); p.resolve(["done": ok]) }
     }
-    public func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { finish(true) }
-    public func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { finish(false) }
+    public func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { if u.volume == 0 { return }; finish(true) }
+    public func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { if u.volume == 0 { return }; finish(false) }
 }
