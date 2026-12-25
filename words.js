@@ -543,7 +543,7 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
     app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Konularda ilk 3 kelime ücretsiz, devamı Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
-<div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", dk + " kelime", "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
+<div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", (window.deckDue && deckDue() ? deckDue() + " tekrar bekliyor" : dk + " kelime"), "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
 ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i], "", NATIVE && !isPrem())).join("")}</div>`).join("")}
 <h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LGN.map((n, i) => atile(`data-l="G${i}"`, n, ["Temel kelimeler", "Günlük konuşma", "Akademik ve ileri"][i], ["bas", "orta", "ileri"][i], "", lvLocked(i))).join("")}</div></div>${nav("t")}`;
     bindNav(); $("#tsr").onclick = searchView; { const tp = $("#tpr"); if (tp) tp.onclick = noadsSheet }
@@ -666,7 +666,7 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
     document.body.appendChild(o); try { hap("tap") } catch (e) { } setTimeout(() => { try { window.alevCheer() } catch (e) { } }, 700);
     const nn = $("#stkn"); if (nn && n > 0) setTimeout(() => { nn.textContent = n }, 650);
     const close = () => { o.remove(); try { window.stkSched && window.stkSched(true) } catch (e) { } }; $("#stk").onclick = close; o.onclick = e => { if (e.target === o) close() };
-    $("#stks").onclick = () => { const t = `LexiRace'te ${n} günlük serim var! 🔥`; try { if (navigator.share) navigator.share({ text: t }); else if (navigator.clipboard) { navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } } catch (e) { } };
+    $("#stks").onclick = () => { if (window.XShare) { window.XShare(n); return } const t = `LexiRace'te ${n} günlük serim var! 🔥`; try { if (navigator.share) navigator.share({ text: t }); else if (navigator.clipboard) { navigator.clipboard.writeText(t); toastMsg("Kopyalandı") } } catch (e) { } };
   }
 
 
@@ -676,8 +676,8 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
     const days = streakWeek().html;
     const tile = (k, a, n, s, big) => `<button class="at" data-pt="${k}"><div class="ata">${art(a)}</div><b>${n}</b><small>${s}</small></button>`;
     const pl = typeof W.placed === "string" && W.placed.length === 2 ? lgn(W.placed) : null;
-    return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${window.alev(window.alevState(), { size: 62 })}</div></div><div class="wkr">${days}</div><p class="note" style="margin:10px 0 0;text-align:center">Günü saymak için 5 kelime gör ve 1 Yolculuk bölümü bitir</p></div>
-    <div class="agrid two pf">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", db.deck.length + " kelime")}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
+    return `<div class="card pstreak"><div class="psh"><div><div class="psn">${st}</div><div class="psl">günlük seri</div></div><div class="psa">${window.alev(window.alevState(), { size: 62 })}</div></div><div class="wkr">${days}</div><div id="xstk"></div><p class="note" style="margin:10px 0 0;text-align:center">Günü saymak için 5 kelime gör ve 1 Yolculuk bölümü bitir</p></div><div id="xprof"></div>
+    <div class="agrid two pf">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", (window.deckDue && deckDue() ? deckDue() + " tekrar bekliyor" : db.deck.length + " kelime"))}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div>
     ${typeof NATIVE !== "undefined" && NATIVE && !isPrem() ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>LexiRace Premium</b><span>Reklamsız · aylık abonelik</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
   };
   window.wvKpis = () => {

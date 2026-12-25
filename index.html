@@ -317,7 +317,9 @@ let WGT=null,WGL="";function wgSync(){if(!NATIVE)return;clearTimeout(WGT);WGT=se
 const save=()=>{S.save(db);try{schedPush()}catch(e){}try{wgSync()}catch(e){}};
 // ---- kişisel seviye ilerlemesi: yalnızca tamamlanmış tek oyunculu oyunlar sayılır
 // ---- günlük mücadele: tarih (Europe/Istanbul) + seviyeye göre herkes için aynı sıra
-const istDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date());
+const istDate=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};/* cihazın yerel günü (eski adı korunuyor) */
+const dayAdd=(d,k)=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)};
+const SRSI=[0,1,3,7,14,30];const deckDue=()=>{const td=istDate();return (db.deck||[]).filter(x=>!x.due||x.due<=td).length};window.deckDue=deckDue;
 function rng(seed){let a=2166136261;for(const c of seed)a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 const dprev=d=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)};
 const userSeg=()=>{for(let i=UL.length-1;i>=0;i--)if(isUnlocked(UL[i]))return UL[i][0];return"A"},SEGN={A:"Beginner",B:"Intermediate",C:"Advanced"};
@@ -423,12 +425,12 @@ async function premSched(){if(!NATIVE)return;const p=premGet();const pend=await 
 const STK0=10300,STKW=10400,STKQ=10450,STKB=10500,STKT=["18:00","19:00","20:00","20:30","21:00","22:00"];
 const stkH=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)};
 async function stkSched(ask){if(!NATIVE||!window._stkState)return;const s=db.settings;
- try{const pend=await ncall("getPending"),mine=((pend&&pend.notifications)||[]).filter(x=>+x.id>=STK0&&+x.id<STKB+10).map(x=>({id:+x.id}));if(mine.length)await ncall("cancel",{notifications:mine});
+ try{const pend=await ncall("getPending"),mine=((pend&&pend.notifications)||[]).filter(x=>+x.id>=STK0&&+x.id<STKB+100).map(x=>({id:+x.id}));if(mine.length)await ncall("cancel",{notifications:mine});
   const wantS=s.stkNoti!==false,wantW=s.wdNoti!==false;if(!wantS&&!wantW)return;
   const S=window._stkState(),st=await ncall("checkPermissions");let g=st&&st.display;
   if(g==="prompt"&&ask&&(ask==="force"||(!s.stkAsked&&S.n>=2))){s.stkAsked=1;save();g=await notiPerm(true)}
   if(g!=="granted")return;
-  const z=n=>String(n).padStart(2,"0"),mk=(d,hm)=>{const q=hm.split(":");return new Date(d+"T"+z(q[0])+":"+z(q[1])+":00+03:00")},day=k=>{const t=new Date(S.today+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)},soon=a=>+a>Date.now()+60000,list=[];
+  const z=n=>String(n).padStart(2,"0"),mk=(d,hm)=>{const q=hm.split(":"),p=d.split("-");return new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1],0)},day=k=>{const t=new Date(S.today+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)},soon=a=>+a>Date.now()+60000,list=[];
   if(wantS&&S.n>=2){const wl=Math.max(0,5-S.cnt),need=wl>0&&!S.act?wl+" kelime ve 1 Yolculuk bölümü":wl>0?wl+" kelime":"1 Yolculuk bölümü",main=s.stkTime||"20:30";
    for(let k=0;k<4;k++){if(k===0&&S.done)continue;const d=day(k),now0=k===0,known=now0||(k===1&&S.done);
     [[0,"17:30"],[1,main],[2,"22:30"]].forEach(([t,hm])=>{const at=mk(d,hm);if(!soon(at))return;let title,body;
@@ -438,16 +440,17 @@ async function stkSched(ask){if(!NATIVE||!window._stkState)return;const s=db.set
      else if(now0){title="Gece yarısına az kaldı ⏳";body="Bugün tamamlamazsan bu gece bir donma hakkın harcanır ❄️ (kalan: "+S.left+")."}
      else{title="Gece yarısına az kaldı ⏳";body="Bugünkü hedefini tamamlayıp serini koru."}
      list.push({id:STK0+k*3+t,title,body,schedule:{at}})})}}
-  if(wantS){(()=>{const de=LX.de,dl=de?"Almanca ":"";return[[2,"12:15","Seni özledik 👋","Bugün 5 "+dl+"kelimeyle kaldığın yerden devam edelim."],[4,"12:15",(de?"Almanca kelimeler seni bekliyor":"Kelimeler seni bekliyor"),"Birkaç dakikanı ayır, seriyi yeniden başlat."],[7,"12:15","Bir haftadır yoksun","Geri dön, "+(de?"Almanca ":"")+"kelimelerin hâlâ burada."]]})().forEach(([k,hm,title,body],i)=>{const t=new Date(Date.now()+k*864e5),d=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(t);list.push({id:STKB+i,title,body,schedule:{at:mk(d,hm)}})})}
+  if(wantS){(()=>{const de=LX.de,dl=de?"Almanca ":"";return[[2,"12:15","Seni özledik 👋","Bugün 5 "+dl+"kelimeyle kaldığın yerden devam edelim."],[4,"12:15",(de?"Almanca kelimeler seni bekliyor":"Kelimeler seni bekliyor"),"Birkaç dakikanı ayır, seriyi yeniden başlat."],[7,"12:15","Bir haftadır yoksun","Geri dön, "+(de?"Almanca ":"")+"kelimelerin hâlâ burada."]]})().forEach(([k,hm,title,body],i)=>{const d=dayAdd(istDate(),k);list.push({id:STKB+i,title,body,schedule:{at:mk(d,hm)}})})}
   if(wantW&&window.wgBuild){let L=await window.wgBuild(s.wgsrc||"deck");if(!L||!L.length)L=await window.wgBuild("level",600);if(L&&L.length){let c=0;const usedW=new Set(),pickW=(seed,set)=>{for(let t=0;t<14;t++){const w=L[stkH(seed+"/"+t)%L.length];if(w&&w.w&&!set.has(w.w.toLowerCase())){set.add(w.w.toLowerCase());return w}}return null};for(let k=0;k<8;k++){const d=day(k);[[600,750],[840,1020]].forEach(([a,b],i)=>{const h=stkH(d+"|"+i),m=a+h%(b-a),at=mk(d,z(Math.floor(m/60))+":"+z(m%60));if(!soon(at))return;const w=pickW(d+"#"+i,usedW);if(!w||!w.w)return;
      list.push({id:STKW+c++,title:w.w+(w.p?"  "+w.p:""),body:((w.t?w.t+" · ":"")+(w.m||"")).slice(0,140),schedule:{at},extra:{k:"w",i:w.i||"",l:w.l||"",w:w.w}})})}
     const q=L.filter(x=>x.i),usedQ=new Set(usedW);if(q.length)for(let k=0;k<8;k++){const d=day(k),m=1095+stkH(d+"?")%90,at=mk(d,z(Math.floor(m/60))+":"+z(m%60));if(!soon(at))continue;const w=(()=>{for(let t=0;t<14;t++){const x=q[stkH(d+"!"+t)%q.length];if(x&&!usedQ.has(x.w.toLowerCase())){usedQ.add(x.w.toLowerCase());return x}}return q[stkH(d+"!")%q.length]})();list.push({id:STKQ+k,title:"Biliyor musun? 🤔",body:"“"+w.w+"” kelimesinin anlamını hatırlıyor musun?",schedule:{at},extra:{k:"q",i:w.i,l:w.l,w:w.w}})}}}
+  try{if(window.XN){const xs=await window.XN({day,mk,soon,S});if(xs&&xs.length)list.push(...xs)}}catch(e){}
   if(list.length)await ncall("schedule",{notifications:list})}catch(e){}}
 window.stkSched=stkSched;
 // bildirime basınca: kelime ana ekranda açılır, "Biliyor musun?" ise soru kartı açılır
 function notiGo(x,n,r){if(!x||!x.k)return;n=n||0;/* soğuk açılışta uygulama açılış ekranını bitirip kendi ana ekranını çizer; önüne geçmemek için o bitene kadar bekle */if(!ACC||!AUTHREADY||$("#ldg")||!window.wvOpen||!window.wvQuiz){if(n<90)setTimeout(()=>notiGo(x,n+1,r),500);return}
- setTimeout(()=>{try{x.k==="q"?window.wvQuiz(x.i,x.l,x.w):window.wvOpen(x.i,x.l,x.w)}catch(e){}
-  if(!r)setTimeout(()=>{if(!$("#wv")&&!$("#ov"))notiGo(x,0,1)},2600)},700)}
+ setTimeout(()=>{try{if(x.k==="rv"){review(true);return}if(x.k==="ib"){window.XInbox&&window.XInbox();return}x.k==="q"?window.wvQuiz(x.i,x.l,x.w):window.wvOpen(x.i,x.l,x.w)}catch(e){}
+  if(!r&&(x.k==="w"||x.k==="q"))setTimeout(()=>{if(!$("#wv")&&!$("#ov"))notiGo(x,0,1)},2600)},700)}
 window.notiGo=notiGo;
 /* NATIVE const'u dosyanın ilerisinde tanımlı: dinleyiciyi açılışta (authInit) ve menüde, tanımdan sonra kur */
 let NOTIL=false;function notiListen(){if(NOTIL)return;try{if(NATIVE&&window.Capacitor&&window.Capacitor.nativeCallback){NOTIL=true;window.Capacitor.nativeCallback("LocalNotifications","addListener",{eventName:"localNotificationActionPerformed"},ev=>{try{notiGo(ev&&ev.notification&&ev.notification.extra)}catch(e){}})}}catch(e){}}
@@ -581,11 +584,11 @@ function settingsCore(){if(!ACC)return gateView();stop();const s=db.settings;loa
 // ---- tekrar kartları: dokun-çevir, sola/sağa kaydır, ilerleme çubuğu (Quizlet / Anki deseni)
 let RV={known:0,again:0,flt:"",shuf:false,flip:false};
 function review(reset){if(!ACC)return gateView();stop();const d=db.deck;if(reset){RV={known:0,again:0,flt:"",shuf:RV.shuf,flip:false};if(RV.shuf)d.sort(()=>Math.random()-.5)}
- const lvs=["Beginner","Intermediate","Advanced"].filter(g=>d.some(x=>lgn(x.level)===g));if(RV.flt&&!d.some(x=>lgn(x.level)===RV.flt))RV.flt="";const q=RV.flt?d.filter(x=>lgn(x.level)===RV.flt):d;
+ const lvs=["Beginner","Intermediate","Advanced"].filter(g=>d.some(x=>lgn(x.level)===g));if(RV.flt&&!d.some(x=>lgn(x.level)===RV.flt))RV.flt="";const td=istDate(),q=(RV.flt?d.filter(x=>lgn(x.level)===RV.flt):d).filter(x=>!x.due||x.due<=td);
  const top=sub=>`<button class="x bk" id="rbk" aria-label="Geri">‹</button><h1 class="nph" style="text-align:center">Kartlarım</h1><p class="npsub" style="text-align:center">${sub}</p>`;
- if(!q.length){const done=RV.known>0;app.innerHTML=`<div class="in tab t-rev np rvw">${top(done?"Deste tamamlandı":"Kaçırdığın kelimeleri burada tekrar et")}<div class="card empty"><div class="ia sm">${art(done?"bildik":"kart",{burst:1})}</div><h3>${done?"Harika, bu turu bitirdin":"Henüz kartın yok"}</h3><p class="note">${done?"Biliyorum dediğin kartlar desteden çıktı.":"Oyun bitince sonuç ekranından ya da kelime kartındaki ‘+’ ile kelimeleri buraya ekleyebilirsin. Kendi kelimelerin de buraya düşer."}</p>${done?`<div class="tiles" style="margin:12px 0"><div class="tile" style="border-top-color:var(--green)"><b>${RV.known}</b><span>Biliyorum</span></div><div class="tile" style="border-top-color:var(--acc)"><b>${RV.again}</b><span>Tekrar</span></div><div class="tile"><b>${d.length}</b><span>Kalan</span></div></div>`:""}<button class="btn cta" id="bk">${I("play",16)}Pratiğe dön</button></div></div>${nav("m")}`;bindNav();$("#bk").onclick=menu;$("#rbk").onclick=menu;return}
+ if(!q.length){const done=RV.known>0;app.innerHTML=`<div class="in tab t-rev np rvw">${top(done?"Bugünkü tekrar bitti":d.length?"Bugün tekrar edilecek kart yok":"Kaçırdığın kelimeleri burada tekrar et")}<div class="card empty"><div class="ia sm">${art(done?"bildik":"kart",{burst:1})}</div><h3>${done?"Harika, bu turu bitirdin":d.length?"Kartların dinleniyor":"Henüz kartın yok"}</h3><p class="note">${done||d.length?`Bildiğin kartlar 1, 3, 7, 14 ve 30 gün sonra yeniden gelir; böylece kelimeler kalıcı olur.${(()=>{const nx=d.filter(x=>x.due&&x.due>td).map(x=>x.due).sort()[0];if(!nx)return"";const c=d.filter(x=>x.due===nx).length;return" Sıradaki: "+(nx===dayAdd(td,1)?"yarın":new Date(nx+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"}))+" · "+c+" kart."})()}`:"Oyun bitince sonuç ekranından ya da kelime kartındaki ‘+’ ile kelimeleri buraya ekleyebilirsin. Kendi kelimelerin de buraya düşer."}</p>${done?`<div class="tiles" style="margin:12px 0"><div class="tile" style="border-top-color:var(--green)"><b>${RV.known}</b><span>Biliyorum</span></div><div class="tile" style="border-top-color:var(--acc)"><b>${RV.again}</b><span>Tekrar</span></div><div class="tile"><b>${d.length}</b><span>Kalan</span></div></div>`:""}<button class="btn cta" id="bk">${I("play",16)}Pratiğe dön</button></div></div>${nav("m")}`;bindNav();$("#bk").onclick=menu;$("#rbk").onclick=menu;return}
  const w=q[0],tot=RV.known+q.length,pct=Math.round(RV.known/tot*100),ipa=w.ipa||"",ex=w.ex||"";
- app.innerHTML=`<div class="in tab t-rev np rvw">${top(`${d.length} kart · ${RV.known} biliyorum`)}
+ app.innerHTML=`<div class="in tab t-rev np rvw">${top(`Bugün ${q.length} kart · toplam ${d.length}`)}
  <div class="fl lvc"><button data-f="" class="${RV.flt?"":"on"}">Tümü · ${d.length}</button>${lvs.map(l=>`<button data-f="${l}" class="${RV.flt===l?"on":""}">${l}</button>`).join("")}<button id="shf" class="${RV.shuf?"on":""}">Karıştır</button></div>
  <div class="prog"><div class="pb"><div style="width:${pct}%"></div></div><span>${q.length} kaldı</span></div>
  <div class="stage" id="stg"><span class="dl l">TEKRAR</span><span class="dl r">BİLİYORUM</span><div class="stk s2"></div><div class="stk s1"></div><div class="fc ${RV.flip?"flip":""}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face front"><span class="chip">${lgn(w.level)||"Kendi kelimem"}</span><div class="w">${esc(w.word)}</div>${ipa?`<div class="rip">${esc(ipa)}</div>`:""}<button class="ib" id="ls" aria-label="Dinle">${I("volume",20)}</button><span class="hint-t">Dokun ve anlamını gör</span></div><div class="face back"><span class="chip">${lgn(w.level)||"Kendi kelimem"}</span><div class="rw">${esc(w.word)}</div><div class="x">${esc(w.def||w.exp||"")}</div>${ex?`<div class="rex">“${esc(ex)}”</div>`:""}<button class="ib" id="ls2" aria-label="Dinle">${I("volume",20)}</button></div></div></div>
@@ -594,7 +597,7 @@ function review(reset){if(!ACC)return gateView();stop();const d=db.deck;if(reset
  <p class="note" style="text-align:center">Sola kaydır: tekrar · Sağa: biliyorum · Dokun: çevir</p></div>${nav("m")}`;
  bindNav();$("#rbk").onclick=menu;const fc=$("#fc"),stg=$("#stg"),flip=()=>{RV.flip=!RV.flip;fc.classList.toggle("flip",RV.flip)};
  app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{RV.flt=b.dataset.f;RV.flip=false;review(false)});$("#shf").onclick=()=>{RV.shuf=!RV.shuf;if(RV.shuf)d.sort(()=>Math.random()-.5);RV.flip=false;review(false)};
- const go=k=>{fc.classList.add(k?"out-r":"out-l");setTimeout(()=>{const ix=d.indexOf(w);if(k){d.splice(ix,1);RV.known++;const n=db.notebook[w.id];if(n)n.s="Öğrenildi"}else{d.push(d.splice(ix,1)[0]);RV.again++}RV.flip=false;save();review(false)},180)};
+ const go=k=>{fc.classList.add(k?"out-r":"out-l");setTimeout(()=>{const ix=d.indexOf(w);if(k){RV.known++;const b=(w.box||0)+1;if(b>=SRSI.length){d.splice(ix,1);const n=db.notebook[w.id];if(n)n.s="Öğrenildi"}else{w.box=b;w.due=dayAdd(td,SRSI[b])}}else{w.box=0;w.due=td;d.push(d.splice(ix,1)[0]);RV.again++}try{window.XRv&&window.XRv()}catch(e){}RV.flip=false;save();review(false)},180)};
  $("#rdl").onclick=()=>{const ix=d.indexOf(w);if(ix>=0)d.splice(ix,1);RV.flip=false;save();review(false)};
  fc.onclick=e=>{if(!e.target.closest(".ib")&&!fc._m)flip()};fc.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(0)};
  $("#ls").onclick=e=>{e.stopPropagation();speak(w.word)};$("#ls2").onclick=e=>{e.stopPropagation();speak(w.word)};
@@ -1098,4 +1101,4 @@ function wmdResults(){const D=DU;if(!D||!D.ended||!D.wm)return;const[me,op]=wmdS
 
 authInit();
 wordsHome();
-</script></body></html>
+</script><script src="extra.js"></script></body></html>
