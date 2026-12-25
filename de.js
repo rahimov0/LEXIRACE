@@ -25,24 +25,63 @@
   };
   const swap = d => on ? flip(d) : d;
   /* Bulut yedeği: db İngilizce düzendeyken Almanca verinin kopyası */
-  const backup = d => ({ games: (d.games_de || []).slice(-300), recent: d.recent_de || {}, notebook: d.notebook_de || {}, deck: d.deck_de || [], unlocked: d.unlocked_de || {}, wm: d.wm_de });
+  const backup = d => ({ wv: window.wvSlim ? window.wvSlim(d.wv_de) : undefined, games: (d.games_de || []).slice(-300), recent: d.recent_de || {}, notebook: d.notebook_de || {}, deck: d.deck_de || [], unlocked: d.unlocked_de || {}, wm: d.wm_de });
 
   /* Türkçe anlamlar İngilizce kelimeler için yazıldı: İngilizceye özel notları gösterme */
   const EN = /AmE|BrE|İngiliz|Amerikan İng/, USE = /["“][A-Za-z][^"”]*["”](\s*[:=]|['’]?(n[ıi]n)?\s+(kelime|fiil|yerine|yazım|gibi|ile aynı|kalıb))/;
-  const clean = t => {
+  /* Almancaya özel Türkçe anlamlar: İngilizce dilbilgisine dayanan satırlar */
+  const FIX = {
+    "m-auxiliary-verb": "sein fiilinin “ich” ile kullanılan hali: -im/-ım. Ich bin müde = Yorgunum.",
+    "re-auxiliary-verb": "sein fiilinin halleri: du bist (-sin), wir/sie/Sie sind (-iz, -ler, -siniz), ihr seid (-siniz).",
+    "are-auxiliary-verb": "sein fiilinin halleri: du bist (-sin), wir/sie/Sie sind (-iz, -ler, -siniz), ihr seid (-siniz).",
+    "s-auxiliary-verb": "ist: sein fiilinin er/sie/es hali (-dir); hat: haben fiilinin er/sie/es hali (-si var).",
+    "is-auxiliary-verb": "sein fiilinin er, sie, es ile kullanılan hali: -dir/-dır. Das ist gut = Bu iyi.",
+    "were-auxiliary-verb": "sein fiilinin geçmiş zaman (Präteritum) hali: wir/sie waren (-idik, -idiler), ihr wart (-idiniz).",
+    "was-auxiliary-verb": "sein fiilinin geçmiş zaman (Präteritum) hali: ich/er/sie/es war = -idim, -idi.",
+    "does-auxiliary-verb": "Almancada soru için ayrı bir yardımcı fiil yoktur; soru fiille başlar: Spielt er? = O oynar mı?",
+    "do-auxiliary-verb": "Almancada soru için ayrı bir yardımcı fiil yoktur; soru fiille başlar: Spielst du? = Oynar mısın?",
+    "has-auxiliary-verb": "haben fiilinin er, sie, es ile kullanılan hali: -si var. Ayrıca geçmiş zamanı (Perfekt) kurar: Er hat gegessen.",
+    "have-auxiliary-verb": "(1) Sahip olmak, -si olmak. (2) Geçmiş zamanı (Perfekt) kurmak için yardımcı fiil: Ich habe gegessen.",
+    "a-determiner": "Belirsiz tanımlık “bir”: eril ve nötr isimlerle ein, dişil isimlerle eine. Ein Hund, eine Katze.",
+    "an-determiner": "Belirsiz tanımlık “bir”: eril ve nötr isimlerle ein, dişil isimlerle eine.",
+    "the-determiner": "Belirli tanımlık: eril der, dişil die, nötr das; çoğulda die. Türkçede tam karşılığı yoktur.",
+    "best-adjective": "En iyi; gut sıfatının üstünlük derecesi (am besten).",
+    "better-adjective": "Daha iyi; gut sıfatının karşılaştırma derecesi. Ayrıca hastalıktan sonra iyileşmiş.",
+    "afraid-adjective": "Korkmuş, korkan. Angst haben = korkmak.",
+    "article-noun": "(1) Makale, yazı. (2) Dilbilgisinde tanımlık: der, die, das, ein, eine.",
+    "how-adverb": "Nasıl. wie viel = ne kadar, wie viele = kaç tane."
+  };
+  /* İkincil cümlelerde İngilizceye özel notlar (çoğul biçimi, İngilizce kalıp, tırnak içi İngilizce) */
+  const ENSEG = /Çoğulu\s|sıfatının|fiilinin|kalıb|kalıplar|kısaltılmış|present perfect|past simple|phrasal|Ünsüz|ünlüyle|["“][a-z][a-z' .\/-]*["”]/;
+  /* Cümlelere ayırır: yalnızca parantez dışındaki ". " ve "; " noktalarında (eski iOS'ta çalışmayan geriye bakış kullanmadan) */
+  const sents = t => { const out = []; let dep = 0, cur = ""; for (let i = 0; i < t.length; i++) { const c = t[i]; cur += c; if (c === "(") dep++; else if (c === ")") dep = Math.max(0, dep - 1); else if (dep === 0 && (c === "." || c === ";") && t[i + 1] === " ") { out.push(cur.trim()); cur = ""; i++ } } if (cur.trim()) out.push(cur.trim()); return out };
+  const tidy = t => t.replace(/\s+/g, " ").replace(/[;,:]\s*$/, ".").trim();
+  const post = t => {
+    t = String(t);
+    const parts = t.split(/\(\d\)\s*/).map(x => x.trim()).filter(Boolean), numbered = /\(\d\)/.test(t);
+    const senses = (numbered ? parts : [t]).map(s => { const ss = sents(s); return ss.filter((x, i) => i === 0 || !ENSEG.test(x)).join(" ") }).map(tidy).filter(s => s.length > 1 && !(ENSEG.test(s) && /^["“(]/.test(s)));
+    if (!senses.length) return t;
+    let out = senses.length > 1 ? senses.map((s, i) => "(" + (i + 1) + ") " + s).join(" ") : senses[0];
+    out = out.replace(/\s*\((?:a|an|the|to|of|do|be|is|are)(?:[ ,\/]+[a-z]+)*\)/g, "").replace(/\s+([.;,])/g, "$1");
+    return tidy(out);
+  };
+  const splitL = t => { const o = []; let last = 0; String(t).replace(/;\s+|\.\s+(?=[^a-zçğıöşü])/g, (m, off) => { o.push(t.slice(last, off + 1)); last = off + m.length; return m }); o.push(t.slice(last)); return o.filter(x => x.length) };
+  const clean0 = t => {
     const a = String(t).replace(/\s*\([^()]*(?:AmE|BrE|İngiliz|Amerikan İng|["“][A-Za-z])[^()]*\)/g, "");
-    const b = a.split(/(?<=;)\s+|(?<=\.)\s+(?=[^a-zçğıöşü])/).filter(x => !EN.test(x) && !USE.test(x)).join(" ").replace(/;$/, ".").trim().replace(/^\(\d\)\s*(?!.*\(\d\))/, "");
+    const b = splitL(a).filter(x => !EN.test(x) && !USE.test(x)).join(" ").replace(/;$/, ".").trim().replace(/^\(\d\)\s*(?!.*\(\d\))/, "");
     return b === t ? t : b.length > 3 ? b : a.trim() || t;
   };
+  const clean = t => post(clean0(t));
 
   /* data/w satırını Almancaya çevirir: [id,word,pos,tr,ex,ext,ipa,cat,fr,vf,syn,ant,fam,tags] */
   async function level(lv, enRows) {
     const [de, extra, syn, ant] = await Promise.all([get(lv), get("extra"), get("syn"), get("ant")]);
     const map = new Map(de.map(r => [r[0], r])), rel = list => { const m = new Map(); list.forEach(e => m.set(e[0], (m.get(e[0]) || []).concat(e[4].map(x => x[0])))); return m };
-    const S = rel(syn), A = rel(ant), out = [];
+    const S = rel(syn), A = rel(ant), out = [], seenH = new Set();
     for (const r of enRows) {
       const d = map.get(r[0]); if (!d) continue;
-      const x = r.slice(0, 14); x[1] = d[1]; x[3] = clean(r[3]); x[4] = d[3]; x[6] = forms(r[2], d[2]); x[10] = S.get(r[0]) || []; x[11] = A.get(r[0]) || []; x[12] = [];
+      const hk = String(d[1]).toLowerCase(), dup = seenH.has(hk); seenH.add(hk);
+      const x = r.slice(0, 14); if (dup) x.dup = 1; x[1] = d[1]; x[3] = FIX[r[0]] || clean(r[3]); x[4] = d[3]; x[6] = forms(r[2], d[2]); x[10] = S.get(r[0]) || []; x[11] = A.get(r[0]) || []; x[12] = [];
       out.push(x);
     }
     for (const e of extra) if (e[6] === lv) out.push([e[0], e[1], e[7], e[4], e[3], e[5], forms(e[7], e[2]), "", 0, 1, S.get(e[0]) || [], A.get(e[0]) || [], [], []]);
@@ -99,7 +138,7 @@
   }
 
   /* Boşluk doldurma: artikelsiz kelime */
-  const gapRe = w => new RegExp("(?<![\\p{L}])" + bare(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "u"); /* kelime cümlede aynen geçmeli */
+  const gapRe = w => { const e = bare(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); try { return new RegExp("(?<![\\p{L}])" + e + "(?![\\p{L}])", "u") } catch (x) { return new RegExp("(?:^|\\b)" + e + "(?![\\p{L}])", "u") } }; /* kelime cümlede aynen geçmeli */
 
   const single = w => !bare(w).includes(" ") && !/[,;]/.test(w);
   /* "Kelimeyi yaz": artikel ve ilk harf sabit kalır */

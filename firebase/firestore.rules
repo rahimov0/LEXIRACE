@@ -69,5 +69,75 @@ service cloud.firestore {
         && isOwner(request.resource.data.pid);
       allow delete: if signedIn() && request.auth.uid == uid;
     }
+  
+    // ---- 1.6: Yönetici. Kod uygulamadan girilir; kuralda yalnızca SHA-256 özeti (hex) durur. ----
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['code', 'at'])
+        && request.resource.data.code is string
+        && hashing.sha256(request.resource.data.code).toHexString().lower() == '6cb4fbb3bda068b85a051bd9b0b763887d588ad21f4a0fca5f849b6d2c655866';
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ---- 1.6: Duyurular (uygulama içi bildirim kutusu). Herkes okur, yalnızca yönetici yazar. ----
+    match /broadcasts/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['title', 'body', 'lang', 'act', 'url', 'at', 'by', 'created'])
+        && request.resource.data.title is string && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string && request.resource.data.body.size() <= 400
+        && request.resource.data.lang in ['all', 'en', 'de']
+        && request.resource.data.act in ['', 'journey', 'words', 'review', 'premium', 'practice', 'url']
+        && request.resource.data.url is string && request.resource.data.url.size() <= 300
+        && request.resource.data.at is timestamp
+        && request.resource.data.by == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    // ---- 1.6: Anonim günlük sayaçlar. Herkes yalnızca bir alanı 1 artırabilir; yalnızca yönetici okur. ----
+    function upBy1(k) { return request.resource.data.get(k, 0) == resource.data.get(k, 0) || request.resource.data.get(k, 0) == resource.data.get(k, 0) + 1; }
+    function oneKey(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys) && request.resource.data.diff(resource.data).affectedKeys().size() == 1; }
+    function firstOne(keys) {
+      return request.resource.data.keys().hasOnly(keys) && request.resource.data.keys().size() == 1
+        && request.resource.data[request.resource.data.keys()[0]] == 1;
+    }
+    match /stats/{day} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && day.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$') && firstOne(['a_en', 'a_de', 'n']);
+      allow update: if signedIn() && oneKey(['a_en', 'a_de', 'n']) && upBy1('a_en') && upBy1('a_de') && upBy1('n');
+      allow delete: if false;
+    }
+    match /cohorts/{day} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && day.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$') && firstOne(['n', 'd1', 'd3', 'd7', 'd14', 'd30']);
+      allow update: if signedIn() && oneKey(['n', 'd1', 'd3', 'd7', 'd14', 'd30']) && upBy1('n') && upBy1('d1') && upBy1('d3') && upBy1('d7') && upBy1('d14') && upBy1('d30');
+      allow delete: if false;
+    }
+
+    // ---- 1.6: Arkadaş serisi. İki oyuncu; 6 haneli davet koduyla katılınır. ----
+    function pairMember(m) { return (m.size() > 0 && isOwner(m[0])) || (m.size() > 1 && isOwner(m[1])); }
+    function mapOwn(f, p) { return request.resource.data.get(f, {}).diff(resource.data.get(f, {})).affectedKeys().hasOnly([p]); }
+    function ownOnly(p) { return isOwner(p) && mapOwn('d', p) && mapOwn('n', p) && mapOwn('av', p); }
+    match /pairs/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['m', 'n', 'av', 'd', 'c'])
+        && request.resource.data.m is list && request.resource.data.m.size() == 1
+        && isOwner(request.resource.data.m[0]);
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['m', 'n', 'av', 'd'])
+        && request.resource.data.m is list && request.resource.data.m.size() <= 2
+        && (
+          (request.resource.data.m == resource.data.m
+            && ((resource.data.m.size() > 0 && ownOnly(resource.data.m[0])) || (resource.data.m.size() > 1 && ownOnly(resource.data.m[1]))))
+          || (resource.data.m.size() == 1 && request.resource.data.m.size() == 2
+              && request.resource.data.m[0] == resource.data.m[0] && ownOnly(request.resource.data.m[1]))
+        );
+      allow delete: if signedIn() && pairMember(resource.data.m);
+    }
   }
 }

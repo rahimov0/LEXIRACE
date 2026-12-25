@@ -501,7 +501,7 @@
 
   /* ---- Kontrol ---- */
   const Amb = {
-    SCENES: ["cabin", "candle", "snow", "ocean", "wind", "night", "calm"].filter(id => SC[id]).map(id => ({ id, name: SC[id].name, prev: SC[id].prev, sound: Object.keys(SC[id].snd).length > 0, prem: !!SC[id].prem || !(id === "cabin" || id === "calm") })),
+    SCENES: ["cabin", "candle", "snow", "ocean", "wind", "night", "calm"].filter(id => SC[id]).map(id => ({ id, name: SC[id].name, prev: SC[id].prev, sound: Object.keys(SC[id].snd).length > 0, prem: !!SC[id].prem || !(id === "cabin" || id === "ocean" || id === "calm") })),
     scene: "cabin", cv: null, raf: 0, last: 0, t: 0, el: null, W: 0, H: 0, running: false,
     load() { try { const j = JSON.parse(localStorage.getItem("lx_amb") || "{}"); if (j.scene && SC[j.scene]) this.scene = j.scene; if (typeof j.vol === "number") Snd.vol = clamp(j.vol, 0, 1); this.snd = j.snd !== 0 } catch (e) { this.snd = true } },
     save() { try { localStorage.setItem("lx_amb", JSON.stringify({ scene: this.scene, vol: Snd.vol, snd: this.snd ? 1 : 0 })) } catch (e) { } },
