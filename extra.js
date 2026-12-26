@@ -22,7 +22,7 @@
   const streakN = () => { try { return window._streakInfo().n } catch (e) { return 0 } };
   const relT = ms => { const s = Math.max(0, (Date.now() - ms) / 1000); if (s < 60) return "az önce"; if (s < 3600) return Math.floor(s / 60) + " dk önce"; if (s < 86400) return Math.floor(s / 3600) + " saat önce"; if (s < 7 * 86400) return Math.floor(s / 86400) + " gün önce"; return new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) };
   const SVG = {
-    bell: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    bell: '<svg class="xbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v1.2"/><path d="M5.6 16.2c.9-1 1.4-2.3 1.4-3.7V10a5 5 0 0 1 10 0v2.5c0 1.4.5 2.7 1.4 3.7l.5.6c.4.5.1 1.2-.5 1.2H5.6c-.6 0-.9-.7-.5-1.2z" fill="currentColor" fill-opacity=".14"/><path d="M9.8 20.2a2.4 2.4 0 0 0 4.4 0"/></svg>',
     spark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/></svg>',
     flame: '<svg viewBox="0 0 200 240" width="22" height="26" aria-hidden="true"><path d="M104 6C112 52 170 82 178 142C185 200 148 234 100 234C52 234 15 200 24 144C30 100 60 80 72 38C84 54 90 74 92 94C100 66 101 36 104 6Z" fill="#e8a93a"/><path d="M98 74C104 112 146 134 150 174C154 208 128 230 98 230C68 230 44 208 50 174C55 148 76 134 83 106C89 116 92 126 94 136C98 116 98 96 98 74Z" fill="#e4684a"/><path d="M100 118C108 150 142 160 142 196C142 220 124 232 100 232C76 232 58 220 58 196C58 160 92 150 100 118Z" fill="#f6efe2"/></svg>',
     gift: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
@@ -31,14 +31,14 @@
 
   /* ================= Stil ================= */
   const css = `
-  .xbell{position:relative}.xbell .xdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#e4684a;box-shadow:0 0 0 2px rgba(20,17,15,.9);display:none}.xbell.on .xdot{display:block}
+  .xbell{position:relative}.xbell .xdot{position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:linear-gradient(180deg,#f07a5a,#d9533a);color:#fff;font:700 10.5px/17px Inter,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(20,17,15,.92);display:none}.xbell.on .xdot{display:block}.xbell.on .xbi{transform-origin:50% 8%;animation:xring 1.6s ease-in-out 1}.xbell .xbi{display:block}@keyframes xring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(9deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
   .pbell{position:absolute;right:64px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#2c2621);background:var(--card,#1c1815);color:var(--ink,#f3ede5);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .xin{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
   .xit{display:flex;gap:12px;padding:14px;border:1px solid var(--line,#2c2621);border-radius:16px;background:var(--card,#1c1815)}.xit.un b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:#e4684a;vertical-align:middle}
   .xit .xic{flex:0 0 38px;height:38px;border-radius:12px;background:rgba(212,154,78,.14);color:#d49a4e;display:flex;align-items:center;justify-content:center}
   .xit b{display:block;font-size:15px;line-height:1.3;color:var(--ink,#f3ede5)}.xit p{margin:4px 0 6px;font-size:14px;line-height:1.45;color:var(--mut,#a0958a);white-space:pre-line}.xit small{font-size:12px;color:var(--mut,#a0958a);opacity:.8}
   .xact{margin-top:8px;min-height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--acc,#d49a4e);color:#1a140f;font:600 13px Inter,sans-serif;cursor:pointer}
-  .xempty{text-align:center;padding:26px 8px;color:var(--mut,#a0958a)}
+  .xempty{text-align:center;padding:30px 8px 26px;color:var(--mut,#a0958a);display:flex;flex-direction:column;align-items:center;gap:6px}.xempty b{color:var(--ink,#f3ede5);font-size:16px}.xempty span{font-size:13.5px}.xei{width:56px;height:56px;border-radius:18px;background:rgba(212,154,78,.12);color:#d49a4e;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.xei svg{width:28px;height:28px}.xit{position:relative;transition:opacity .2s,transform .2s}.xit.gone{opacity:0;transform:translateX(40px)}.xdel{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--mut,#a0958a);font-size:14px;cursor:pointer}.xit .xtx{padding-right:22px}.xclr{display:block;margin:14px auto 0;min-height:40px;padding:0 18px;border-radius:12px;border:1px solid var(--line,#2c2621);background:rgba(255,255,255,.04);color:var(--mut,#c7bcb0);font:600 13.5px Inter,sans-serif;cursor:pointer}
   .xcard{margin-top:12px;padding:16px;border:1px solid var(--line,#2c2621);border-radius:var(--r,18px);background:var(--card,#1c1815)}
   .xcard h3{margin:0 0 10px;font:600 15px Inter,sans-serif;color:var(--ink,#f3ede5);display:flex;align-items:center;gap:8px}.xcard h3 i{color:#d49a4e;display:flex}
   .xq{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line,#2c2621)}.xq:first-of-type{border-top:0}
@@ -109,13 +109,14 @@
   /* ================= Bildirim kutusu ================= */
   const WELCOME = { id: "w-hosgeldin", title: "LexiRace'e hoş geldin 👋", body: "Duyurular, yenilikler ve sana özel mesajlar burada görünecek. Her gün 5 kelime ve 1 Yolculuk bölümüyle serini büyüt.", at: 0, local: 1, act: "journey" };
   const INB = { at: 0 };
-  const localMsgs = () => { const l = ls.get("inbl", []); const w = Object.assign({}, WELCOME, { at: ls.get("inst_at", 0) || (ls.set("inst_at", Date.now()), Date.now()) }); return [w].concat(l) };
+  const localMsgs = () => { const l = ls.get("inbl", []); const w = Object.assign({}, WELCOME, { at: ls.get("inst_at", 0) || (ls.set("inst_at", Date.now()), Date.now()) }); return (Date.now() - w.at < 7 * 864e5 ? [w] : []).concat(l) };
   const addLocal = (title, body, act, extra) => { const l = ls.get("inbl", []), id = "l-" + Date.now(); l.unshift(Object.assign({ id, title, body, at: Date.now(), local: 1, act: act || "" }, extra || {})); ls.set("inbl", l.slice(0, 30)); const r = ls.get("inbr", {}); r[id] = 1; ls.set("inbr", r); badge() };
-  const allMsgs = () => { const now = Date.now(), seen = new Set(), out = []; ls.get("inb", []).concat(ls.get("inbf", []).filter(m => m.at <= now), localMsgs()).forEach(m => { if (!seen.has(m.id)) { seen.add(m.id); out.push(m) } }); return out.sort((a, b) => b.at - a.at) };
+  const allMsgs = () => { const now = Date.now(), hid = ls.get("inbh", {}), seen = new Set(), out = []; ls.get("inb", []).concat(ls.get("inbf", []).filter(m => m.at <= now), localMsgs()).forEach(m => { if (!seen.has(m.id) && !hid[m.id] && now - m.at < 30 * 864e5) { seen.add(m.id); out.push(m) } }); return out.sort((a, b) => b.at - a.at) };
+  const hideMsgs = ids => { const h = ls.get("inbh", {}); ids.forEach(i => h[i] = Date.now()); Object.keys(h).forEach(k => { if (Date.now() - h[k] > 60 * 864e5) delete h[k] }); ls.set("inbh", h); badge() };
   const unread = () => { const r = ls.get("inbr", {}); return allMsgs().filter(m => !r[m.id]).length };
-  function badge() { const n = unread(); document.querySelectorAll(".xbell").forEach(b => { b.classList.toggle("on", n > 0); b.setAttribute("aria-label", n > 0 ? `Bildirimler, ${n} okunmamış` : "Bildirimler") }) }
+  function badge() { const n = unread(); document.querySelectorAll(".xbell").forEach(b => { const d = b.querySelector(".xdot"); if (d) d.textContent = n > 9 ? "9+" : String(n); b.classList.toggle("on", n > 0); b.setAttribute("aria-label", n > 0 ? `Bildirimler, ${n} okunmamış` : "Bildirimler") }) }
   async function inboxFetch(force) {
-    if (!force && Date.now() - INB.at < 10 * 60e3) return; INB.at = Date.now();
+    if (!force && Date.now() - INB.at < 60e3) return; INB.at = Date.now();
     try {
       const f = await F(), fs = f.fs;
       const snap = await fs.getDocs(fs.query(fs.collection(f.D, "broadcasts"), fs.orderBy("at", "desc"), fs.limit(40)));
@@ -137,11 +138,13 @@
   }
   function inboxOpen(again) {
     if (!again) tap(); const msgs = allMsgs(), r = ls.get("inbr", {});
-    const html = msgs.length ? `<div class="xin">${msgs.map((m, i) => `<div class="xit${r[m.id] ? "" : " un"}"><div class="xic">${m.local ? SVG.spark : SVG.bell}</div><div class="xtx"><b>${esc(m.title)}</b>${m.body ? `<p>${esc(m.body)}</p>` : ""}<small>${relT(m.at)}</small>${m.act && ACTS[m.act] ? `<br><button class="xact" data-i="${i}">${ACTS[m.act]}</button>` : ""}</div></div>`).join("")}</div>` : `<div class="xempty">Henüz bildirim yok</div>`;
+    const html = msgs.length ? `<div class="xin">${msgs.map((m, i) => `<div class="xit${r[m.id] ? "" : " un"}" data-k="${i}"><div class="xic">${m.local ? SVG.spark : SVG.bell}</div><div class="xtx"><b>${esc(m.title)}</b>${m.body ? `<p>${esc(m.body)}</p>` : ""}<small>${relT(m.at)}</small>${m.act && ACTS[m.act] ? `<br><button class="xact" data-i="${i}">${ACTS[m.act]}</button>` : ""}</div><button class="xdel" data-d="${i}" aria-label="Bildirimi sil">✕</button></div>`).join("")}</div><button class="xclr" id="xclr">Tümünü temizle</button><p class="xnote" style="text-align:center;margin-top:4px">Bildirimler 30 gün sonra kendiliğinden silinir.</p>` : `<div class="xempty"><div class="xei">${SVG.bell}</div><b>Bildirim yok</b><span>Yeni duyurular ve mesajlar burada görünecek.</span></div>`;
     const old = $1("#ov"); if (again && old) old.remove();
     sheet("Bildirimler", html, close => {
       msgs.forEach(m => r[m.id] = 1); ls.set("inbr", r); setTimeout(badge, 50);
       document.querySelectorAll(".xact[data-i]").forEach(b => b.onclick = () => { const m = msgs[+b.dataset.i]; close(); runAct(m) });
+      document.querySelectorAll(".xdel[data-d]").forEach(b => b.onclick = () => { const i = +b.dataset.d, it = b.closest(".xit"); hideMsgs([msgs[i].id]); tap(); it.classList.add("gone"); setTimeout(() => { it.remove(); if (!document.querySelector(".xin .xit")) inboxOpen(true) }, 220) });
+      const cl = $1("#xclr"); if (cl) cl.onclick = () => { hideMsgs(msgs.map(m => m.id)); tap(); inboxOpen(true) };
     });
     if (!again) { const before = JSON.stringify(msgs.map(m => m.id)); inboxFetch(true).then(() => { const o = $1("#ov"); if (o && o.querySelector(".xin, .xempty") && JSON.stringify(allMsgs().map(m => m.id)) !== before) inboxOpen(true) }) }
   }
@@ -179,7 +182,7 @@
     <input class="xin2" id="xd" type="datetime-local" style="margin-top:8px;display:none" value="${localDT(Date.now() + 864e5)}">
     <label class="xlab">Önizleme · Bildirimler kutusunda</label><div class="xit"><div class="xic">${SVG.bell}</div><div class="xtx"><b id="xpt">Başlık</b><p id="xpb">Mesaj</p><small>az önce</small></div></div>
     <button class="btn cta" id="xs" style="margin-top:16px;width:100%">Gönder</button>
-    <p class="xnote">Mesaj, kullanıcılar uygulamayı açtığında Bildirimler kutusuna düşer ve zil simgesinde kırmızı nokta görünür. İleri tarihli mesajlar, o saate kadar uygulamayı en az bir kez açmış telefonlarda o saatte bildirim olarak da çıkar.</p>`;
+    <p class="xnote">Mesaj, kullanıcılar uygulamayı açtığında Bildirimler kutusuna düşer ve zil simgesinde sayı görünür. Silersen bir sonraki açılışta kutulardan da kalkar. İleri tarihli mesajlar, o saate kadar uygulamayı en az bir kez açmış telefonlarda o saatte bildirim olarak da çıkar.</p>`;
     const seg = (id, key) => c.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { c.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); st0[key] = b.dataset.v; if (key === "when") $1("#xd").style.display = st0.when === "later" ? "block" : "none" });
     seg("xl", "lang"); seg("xa", "act"); seg("xw", "when");
     const pv = () => { $1("#xpt").textContent = $1("#xt").value || "Başlık"; $1("#xpb").textContent = $1("#xb").value || "Mesaj" }; $1("#xt").oninput = pv; $1("#xb").oninput = pv;
@@ -202,7 +205,7 @@
       if (!rows.length) { c.innerHTML = `<div class="xempty">Henüz gönderilen mesaj yok</div>`; return }
       const L = { all: "Herkes", en: "İngilizce", de: "Almanca" };
       c.innerHTML = `<div class="xin" style="max-height:none;margin-top:14px">${rows.map(r => { const at = r.at && r.at.toMillis ? r.at.toMillis() : 0, fut = at > Date.now(); return `<div class="xit"><div class="xic">${SVG.bell}</div><div class="xtx" style="flex:1"><b>${esc(r.title || "")}</b><p>${esc(r.body || "")}</p><small>${L[r.lang] || "Herkes"} · ${fut ? "Zamanlandı: " : ""}${new Date(at).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small><br><button class="xsb" data-del="${r.id}" style="margin-top:8px;color:#e4684a">Sil</button></div></div>` }).join("")}</div>`;
-      c.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("Bu mesaj silinsin mi? Kullanıcıların kutusundan da kalkar.")) return; try { await fs.deleteDoc(fs.doc(f.D, "broadcasts", b.dataset.del)); toast("Silindi"); renderList(); INB.at = 0 } catch (e) { toast("Silinemedi") } });
+      c.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("Bu mesaj silinsin mi? Kullanıcıların kutusundan da kalkar.")) return; try { const id = b.dataset.del; await fs.deleteDoc(fs.doc(f.D, "broadcasts", id)); ls.set("inb", ls.get("inb", []).filter(m => m.id !== id)); ls.set("inbf", ls.get("inbf", []).filter(m => m.id !== id)); badge(); toast("Silindi"); renderList(); INB.at = 0; inboxFetch(true) } catch (e) { toast("Silinemedi") } });
     } catch (e) { c.innerHTML = `<div class="xempty">Liste alınamadı. Yetki kurallarının yüklendiğinden emin ol.</div>` }
   }
   async function renderStats() {
@@ -428,14 +431,53 @@
     right.insertBefore(b, right.firstChild); badge();
   }
 
+  /* ================= Ayarlar: görünüm ================= */
+  const P = p => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICO = {
+    "Ses efektleri": ['<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/>', "gold"],
+    "Otomatik telaffuz": ['<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>', "blue"],
+    "Titreşim": ['<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 8v8M21 8v8"/>', "purple"],
+    "Sahne ve arka plan sesi": ['<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', "teal"],
+    "Widget'ta görünecek kelimeler": ['<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>', "blue"],
+    "Widget nasıl eklenir?": ['<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2h.01"/>', "gray"],
+    "Seri hatırlatması": ['<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.8 2.2-5.2.4 1.2 1 2 1.8 2.5C11 8.2 11.4 5.5 12 3z"/>', "orange"],
+    "Kelime bildirimleri": ['<path d="M5.6 16.2c.9-1 1.4-2.3 1.4-3.7V10a5 5 0 0 1 10 0v2.5c0 1.4.5 2.7 1.4 3.7l.5.6c.4.5.1 1.2-.5 1.2H5.6c-.6 0-.9-.7-.5-1.2z"/><path d="M9.8 20.2a2.4 2.4 0 0 0 4.4 0"/>', "red"],
+    "Hatırlatma saati": ['<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2.5 5.5M19 3l2.5 2.5"/>', "gold"],
+    "Okuyan ses": ['<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>', "purple"],
+    "Sesi dene": ['<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>', "green"],
+    "Bas-konuş modu": ['<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', "red"],
+    "Tanıma dili": ['<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', "teal"],
+    "Adını değiştir": ['<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', "gold"],
+    "Hesabı sil": ['<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>', "red"],
+    "Nasıl oynanır?": ['<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>', "gold"],
+    "Gizlilik Politikası": ['<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', "green"],
+    "Kullanım Koşulları": ['<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', "blue"],
+    "Destek": ['<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/>', "teal"],
+    "Reklam durumu": ['<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>', "gray"],
+    "Yönetim paneli": ['<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16h.01"/>', "gold"]
+  };
+  const setCss = `.sset h2.sh{font:700 12px/1.2 Inter,sans-serif!important;letter-spacing:.09em;text-transform:uppercase;color:var(--mut,#a0958a)!important;margin:26px 8px 8px!important;display:block}.sset h2.sh i{display:none!important}
+  .sset .card{border-radius:18px}.sset .set,.sset .prow{min-height:58px}.sset .set+.set,.sset .prow+.prow,.sset .set+.prow,.sset .prow+.set{border-top:1px solid rgba(255,255,255,.06)}
+  .sset .mi.sm{width:32px!important;height:32px!important;min-width:32px;border-radius:9px!important;display:flex!important;align-items:center;justify-content:center}
+  .sset .mi.sm[data-t=gold]{background:rgba(212,154,78,.18)!important;color:#e3ad62!important}.sset .mi.sm[data-t=orange]{background:rgba(232,128,74,.18)!important;color:#ef9461!important}.sset .mi.sm[data-t=red]{background:rgba(228,104,74,.17)!important;color:#ee7b62!important}
+  .sset .mi.sm[data-t=blue]{background:rgba(110,155,215,.17)!important;color:#8db4e8!important}.sset .mi.sm[data-t=purple]{background:rgba(160,130,220,.17)!important;color:#b7a0ec!important}.sset .mi.sm[data-t=teal]{background:rgba(90,180,170,.17)!important;color:#7ccfc4!important}
+  .sset .mi.sm[data-t=green]{background:rgba(91,166,128,.18)!important;color:#79c49c!important}.sset .mi.sm[data-t=gray]{background:rgba(255,255,255,.08)!important;color:#c7bcb0!important}
+  .sset .seg .btn.on{background:var(--acc,#d49a4e)!important;border-color:var(--acc,#d49a4e)!important;color:#1a140f!important}
+  .sset .prow.dg b{color:#ee7b62}`;
+  function styleSettings(s) {
+    if (!document.getElementById("xsetcss")) { const t = document.createElement("style"); t.id = "xsetcss"; t.textContent = setCss; document.head.appendChild(t) }
+    s.querySelectorAll(".set, .prow").forEach(r => { const b = r.querySelector(".sx b, b"), mi = r.querySelector(".mi.sm"); if (!b || !mi || mi.dataset.t) return; const k = ICO[b.textContent.trim()]; if (!k) return; mi.innerHTML = P(k[0]); mi.dataset.t = k[1] });
+    if (!ADM.ok) { const h = [...s.querySelectorAll("h2.sh")].find(e => /Gelişmiş/.test(e.textContent)); if (h) { h.style.display = "none"; const n = h.nextElementSibling; if (n && n.querySelector("#pad")) n.style.display = "none" } }
+  }
+
   /* ================= Ayarlar: yönetim girişi ================= */
   function decorateSettings() {
-    const s = $1(".sset"); if (!s || s.querySelector(".xver")) return;
+    const s = $1(".sset"); if (s) { try { styleSettings(s) } catch (e) { } } if (!s || s.querySelector(".xver")) return;
     let v = ""; try { v = /^\d/.test(APPV) ? APPV : "" } catch (e) { }
     const box = document.createElement("div");
-    box.innerHTML = `${ADM.ok ? `<div class="card" style="margin-top:14px"><button class="prow" id="xadmb"><span class="mi sm">${SVG.bell}</span><div class="sx"><b>Yönetim paneli</b><span class="note">Bildirim gönder · istatistikler</span></div><span class="chev">›</span></button></div>` : ""}<span class="xver" id="xver">LexiRace ${esc(v)}</span>`;
+    box.innerHTML = `${ADM.ok ? `<div class="card" style="margin-top:14px"><button class="prow" id="xadmb"><span class="mi sm"></span><div class="sx"><b>Yönetim paneli</b><span class="note">Bildirim gönder · istatistikler</span></div><span class="chev">›</span></button></div>` : ""}<span class="xver" id="xver">LexiRace ${esc(v)}</span>`;
     const navEl = s.querySelector(".nav"); if (navEl) s.insertBefore(box, navEl); else s.appendChild(box);
-    const ab = $1("#xadmb"); if (ab) ab.onclick = adminOpen;
+    const ab = $1("#xadmb"); if (ab) ab.onclick = adminOpen; try { styleSettings(s) } catch (e) { }
     let taps = 0, t0 = 0; $1("#xver").onclick = () => { const n = Date.now(); if (n - t0 > 1500) taps = 0; t0 = n; if (++taps >= 7) { taps = 0; ADM.ok ? adminOpen() : adminLogin() } };
   }
 
