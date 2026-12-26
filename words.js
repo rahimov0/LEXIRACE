@@ -500,7 +500,7 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
   function ambSheet() {
     ambGuard();
     const row = s => { const lk = ambLock(s); return `<button class="ambrow ${Amb.scene === s.id ? "on" : ""}${lk ? " plck" : ""}" data-s="${s.id}"><span class="sw2" data-i="${s.id}" style="background:${Amb.thumb && Amb.thumb(s.id) ? `url(${Amb.thumb(s.id)}) center/cover` : `linear-gradient(160deg,${s.prev[0]},${s.prev[1]})`}">${lk ? ic("lock", 15) : ""}</span><span>${s.name}<small>${s.sound ? "Hafif ortam sesiyle" : "Sessiz arka plan"}</small></span>${lk ? `<span class="pchip">${ic("crown", 12)}Premium</span>` : `<span class="ck">${Amb.scene === s.id ? ic("check", 20) : ""}</span>`}</button>` };
-    sheet("Ambiyans", `${NATIVE && !isPrem() ? `<p class="note" style="margin:2px 2px 10px">Yağmurlu Kabin ve Sessiz ücretsiz. Mum Işığı, Karlı Gece, Okyanus, Rüzgâr ve Gece Ormanı Premium'da.</p>` : ""}${Amb.SCENES.map(row).join("")}
+    sheet("Ambiyans", `${Amb.SCENES.map(row).join("")}
 <div class="ambrow ${Amb.snd ? "on" : ""}" id="asn" style="margin-top:12px"><span><b>Ortam sesi</b><small>Yağmur, ateş çıtırtısı, dalga… kısık seviyede</small></span><span class="ck">${Amb.snd ? ic("check", 20) : ""}</span></div>
 <div class="ambvol"><span class="note">Ses</span><input type="range" id="avl" min="0" max="100" value="${Math.round(Amb.vol * 100)}"></div>`, close => {
       document.querySelectorAll(".ambrow[data-s]").forEach(b => b.onclick = () => { const sc = Amb.SCENES.find(x => x.id === b.dataset.s); if (sc && ambLock(sc)) { close(); noadsSheet(); return } Amb.setScene(b.dataset.s); if (Amb.snd) Amb.setSound(true); close(); ambSheet() });
