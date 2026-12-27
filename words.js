@@ -103,8 +103,8 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2a2520 0,#1b1815 62%) fixed,
 .at .fr{display:block;margin-top:8px;font:600 11px Inter;color:var(--acc);font-style:normal;letter-spacing:.02em}.at .fr.z{color:var(--mut)}
 .rvw{position:relative}.rvw .bk{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .rvw .stage{height:340px}.rvw .face{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#1d1812;border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 22px;text-align:center}
-.rvw .face .w,.rvw .face .rw{font:500 46px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink)}.rvw .face .rw{font-size:26px;color:var(--acc)}.rvw .rip{font:400 16px Inter;color:var(--acc)}
-.rvw .face .x{font:500 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}.rvw .rex{font:italic 400 14.5px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--mut);max-width:290px}
+.rvw .face .w,.rvw .face .rw{font:500 46px/1.05 Cormorant,Georgia,serif;color:var(--ink)}.rvw .face .rw{font-size:26px;color:var(--acc)}.rvw .rip{font:400 16px Inter;color:var(--acc)}
+.rvw .face .x{font:500 24px/1.3 Cormorant,Georgia,serif;color:var(--ink)}.rvw .rex{font:italic 400 14.5px/1.45 Cormorant,Georgia,serif;color:var(--mut);max-width:290px}
 .rvw .face .chip{position:absolute;top:16px;left:16px}.rvw .face .ib{margin-top:6px}.rdel{display:flex;align-items:center;gap:6px;margin:2px auto 10px;background:none;border:0;color:var(--mut);font:500 12.5px Inter}
 .sheet .note a{color:var(--acc)}
 .in>.x.bk{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);z-index:2}
@@ -298,7 +298,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 .abtn{background:#f5f1ea;color:#14110f;border-color:transparent}.abtn svg{fill:#14110f}
 .dgg.abtn{background:var(--card);color:var(--ink);border:1px solid var(--line)}.dgg.abtn svg{fill:currentColor}
 .bkc{margin:0 0 12px;padding:16px;border:1px solid color-mix(in srgb,var(--amber,#e0a458) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--amber,#e0a458) 14%,var(--card)),var(--card))}
-.bkh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.bkh b{font:600 19px "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:2px}.bkh .note{margin:0;font-size:13px;line-height:1.4}
+.bkh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.bkh b{font:600 19px Cormorant,Georgia,serif;display:block;margin-bottom:2px}.bkh .note{margin:0;font-size:13px;line-height:1.4}
 .bki{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--amber,#e0a458) 22%,transparent);color:var(--amber,#e0a458)}
 .bkb{display:grid;gap:8px}
 `;
@@ -342,7 +342,12 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     }
     const lvs = /^G\d$/.test(WV.lv) ? [LVS[2 * +WV.lv[1]], LVS[2 * +WV.lv[1] + 1]] : WV.lv === "MIX" ? ["A1", "A2", "B1", "B2"] : [WV.lv];
     for (const l of lvs) { const a = await loadLv(l); rows = rows.concat((WV.all ? a : a.filter(r => r[9])).filter(r => !K[r[0]] && !r.dup)) }
-    return shuf(rows);
+    /* Bugün en son bakılan kelime başa gelir (tekrar sayılmaz); önce yeni, sonra daha önce görülen, en sonda bugün görülen kelimeler */
+    const W = wv(), T = new Set(todayIds()), SN = W.sn || {}; shuf(rows);
+    const nw = [], old = [], tdy = []; rows.forEach(r => (T.has(r[0]) ? tdy : SN[r[0]] ? old : nw).push(r));
+    const mix = []; while (nw.length) { mix.push(...nw.splice(0, 4)); if (old.length) mix.push(old.shift()) }
+    const out = mix.concat(old, tdy), li = W.lw && T.has(W.lw) ? out.findIndex(r => r[0] === W.lw) : -1; if (li > 0) out.unshift(out.splice(li, 1)[0]);
+    WV.resumed = li >= 0; return out;
   }
 
   /* ---- Ücretsiz hesap sınırları ---- */
@@ -353,8 +358,8 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
   const fdUsed = () => { const W = wv(); return (W.fd && W.fd.d === istDate()) ? W.fd.n : 0 };
   const fdAdd = () => { const W = wv(), d = istDate(); if (!W.fd || W.fd.d !== d) W.fd = { d, n: 0 }; W.fd.n++; return W.fd.n };
   const lockHtml = (mode, nx) => mode === "day"
-    ? `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i class="wlc">${ic("crown", 30)}</i><h2>Bugünlük bu kadar</h2><p class="wln">Ücretsiz hesapta günde <b>${DAILY}</b> yeni kelime görebilirsin. Yarın yeni kelimelerin seni bekliyor.</p><ul class="wlu"><li>${ic("check", 16)}Sınırsız kelime akışı</li><li>${ic("check", 16)}Tüm konular ve seviyeler</li><li>${ic("check", 16)}Reklamsız oyun ve Yolculuk</li></ul><button class="btn cta" id="wlgo">3 gün ücretsiz dene</button><small id="wlpr">Deneme sonrası aylık otomatik yenilenir. İstediğin zaman iptal et.</small><button class="wlbk" id="wlbk">Yarın devam ederim</button></div></section>`
-    : `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i class="wlc">${ic("crown", 30)}</i><h2>Devamı Premium'da</h2><p class="wln"><b>${WV.lockTotal || ""}</b> kelimelik bu konunun ilk 3 kelimesini gördün.</p><ul class="wlu"><li>${ic("check", 16)}Tüm konular, sınırsız kelime akışı</li><li>${ic("check", 16)}Reklamsız oyun ve Yolculuk</li><li>${ic("check", 16)}Oyunlarda günlük hak sınırı yok</li></ul><button class="btn cta" id="wlgo">3 gün ücretsiz dene</button><small id="wlpr">Deneme sonrası aylık otomatik yenilenir. İstediğin zaman iptal et.</small><button class="wlbk" id="wlbk">Konulara dön</button></div></section>`;
+    ? `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i class="wlc">${ic("crown", 30)}</i><h2>Bugünlük bu kadar</h2><p class="wln">Ücretsiz hesapta günde <b>${DAILY}</b> yeni kelime görebilirsin. Yarın yeni kelimelerin seni bekliyor.</p><ul class="wlu"><li>${ic("check", 16)}Sınırsız kelime akışı</li><li>${ic("check", 16)}Tüm konular ve seviyeler</li><li>${ic("check", 16)}Reklamsız oyun ve Yolculuk</li></ul><button class="btn cta" id="wlgo">${trialOk() ? "3 gün ücretsiz dene" : "Premium'a geç"}</button><small id="wlpr">${trialOk() ? "Deneme sonrası aylık" : "Aylık"} otomatik yenilenir. İstediğin zaman iptal et.</small><button class="wlbk" id="wlbk">Yarın devam ederim</button></div></section>`
+    : `<section class="wlk"><div class="wlb">${nx ? `<h1 class="ww">${esc(nx[1])}</h1><p class="wmean">${esc(sense1(nx[3]))}</p>` : ""}</div><div class="wlo"><i class="wlc">${ic("crown", 30)}</i><h2>Devamı Premium'da</h2><p class="wln"><b>${WV.lockTotal || ""}</b> kelimelik bu konunun ilk 3 kelimesini gördün.</p><ul class="wlu"><li>${ic("check", 16)}Tüm konular, sınırsız kelime akışı</li><li>${ic("check", 16)}Reklamsız oyun ve Yolculuk</li><li>${ic("check", 16)}Oyunlarda günlük hak sınırı yok</li></ul><button class="btn cta" id="wlgo">${trialOk() ? "3 gün ücretsiz dene" : "Premium'a geç"}</button><small id="wlpr">${trialOk() ? "Deneme sonrası aylık" : "Aylık"} otomatik yenilenir. İstediğin zaman iptal et.</small><button class="wlbk" id="wlbk">Konulara dön</button></div></section>`;
   const cntTxt = () => `${Math.min(fdUsed(), DAILY)}/${DAILY}`;
 
   /* ---- Kelimeler ekranı ---- */
@@ -375,8 +380,12 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
   }
 
   async function wordsHome(opts) {
-    if (!ACC) return gateView(); stop();
-    if ((!opts || opts.nav) && !wv().placed) return placement();
+    if (!ACC) return gateView(); stop(); try { bootTasks() } catch (e) { }
+    if ((!opts || opts.nav) && !wv().placed) {
+      const p = window.syncWait && window.syncWait();
+      if (p) { const at = ACC.pid; if (!$("#ldg")) app.innerHTML = `<div class="in jq"><p class="note" id="syw" style="text-align:center;padding-top:40vh">Hazırlanıyor…</p></div>`; await p; if (!ACC || ACC.pid !== at || !($("#syw") || $("#ldg"))) return }
+      if (!wv().placed) return placement();
+    }
     if (opts) { Object.assign(WV, { cat: null, topic: null, title: "", known: false, mine: false, seenList: false }, opts) }
     else if (!WV.lv) { Object.assign(WV, { cat: null, topic: null, known: false, seenList: false }) }
     if (!WV.lv || !/^G\d$/.test(WV.lv)) WV.lv = lgKey(wv().placed || (db.settings && db.settings.lv) || "A1");
@@ -391,18 +400,18 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     try { pool = await buildPool() } catch (e) { const l = $("#wld"); if (l) l.textContent = "Kelimeler yüklenemedi. Bağlantını kontrol et."; return }
     if (!$("#wv") || WV.el !== $("#wv")) return;
     const pinned = !!WV.pin; if (pinned) { const pn = WV.pin; WV.pin = null; pool = pool.filter(r => r[0] !== pn[0]); pool.unshift(pn) } WV.pool = pool; WV.n = 0; WV.lock = !!((WV.cat || WV.topic) && NATIVE && !isPrem()); WV.lockDone = false; WV.lockMode = "topic";
-    const plain = !WV.cat && !WV.topic && !WV.known && !WV.mine && !WV.seenList;
+    const plain = WV.plain = !WV.cat && !WV.topic && !WV.known && !WV.mine && !WV.seenList;
     if (plain && freeUser()) {
-      const left = DAILY - fdUsed(); WV.lockMode = "day"; WV.lock = true; WV.lockNext = pool[Math.max(left, 0)] || null;
-      if (left <= 0 && !pinned) { $("#wld").remove(); const f0 = document.createElement("div"); f0.className = "wfeed"; f0.id = "wfeed"; WV.el.insertBefore(f0, $(".wtop")); WV.lockDone = true; f0.innerHTML = lockHtml("day", WV.lockNext); lockBind(f0); return }
-      pool = WV.pool = pool.slice(0, Math.max(left, pinned ? 1 : 0));
+      const left = DAILY - fdUsed(); WV.lockMode = "day"; WV.lock = true; const rs = WV.resumed && !pinned ? 1 : 0; WV.lockNext = pool[Math.max(left, 0) + rs] || null;
+      if (left <= 0 && !pinned && !rs) { $("#wld").remove(); const f0 = document.createElement("div"); f0.className = "wfeed"; f0.id = "wfeed"; WV.el.insertBefore(f0, $(".wtop")); WV.lockDone = true; f0.innerHTML = lockHtml("day", WV.lockNext); lockBind(f0); return }
+      pool = WV.pool = pool.slice(0, Math.max(left + rs, pinned ? 1 : 0));
     }
     const ld = $("#wld"); if (!pool.length) { ld.innerHTML = WV.known ? "Henüz “Biliyorum” dediğin kelime yok." : WV.seenList ? "Henüz kelime görmedin. Kelimeleri kaydırdıkça burada listelenir." : "Bu filtrede kelime yok (ya da hepsini biliyorsun)."; return } ld.remove();
     const feed = document.createElement("div"); feed.className = "wfeed"; feed.id = "wfeed"; WV.el.insertBefore(feed, $(".wtop"));
     more(feed, 8);
     const hint = document.createElement("div"); hint.className = "whint"; hint.id = "whint"; hint.textContent = "yukarı kaydır"; if (!WV.lock || pool.length > 1) WV.el.appendChild(hint);
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; const i = +e.target.dataset.i; WV.cur = i;
+      if (!e.isIntersecting) return; const i = +e.target.dataset.i; WV.cur = i; if (WV.plain && WV.pool[i]) wv().lw = WV.pool[i][0];
       if (i >= WV.n - 4) more(feed, 8);
       if (i > 0) { const h = $("#whint"); if (h) h.remove() }
       const d = istDate(), W = wv(); if (!e.target._s) {
@@ -412,7 +421,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
           if (id && !WV.mine && !String(id).startsWith("m-")) { W.sn = W.sn || {}; if (!(id in W.sn)) W.sn[id] = r[14] }
           if (WV.lockMode === "day" && !WV.cat && !WV.topic) { fdAdd(); const c = $("#wcnt"); if (c) c.textContent = cntTxt() + " kelime" }
         }
-        if (i > 0 && i % 10 === 0) save(); if (fresh && W.day[d] === 5) { save(); if (aOk(d)) setTimeout(goalCheck, 600); else { try { toastMsg("5 kelime tamam 🎉 Seriyi korumak için bir Yolculuk bölümü daha") } catch (e) { } try { window.stkSched && window.stkSched(false) } catch (e) { } } }
+        clearTimeout(WV.sv); WV.sv = setTimeout(save, 700); if (fresh && W.day[d] === 5) { save(); if (aOk(d)) setTimeout(goalCheck, 600); else { try { toastMsg("5 kelime tamam 🎉 Seriyi korumak için bir Yolculuk bölümü daha") } catch (e) { } try { window.stkSched && window.stkSched(false) } catch (e) { } } }
       }
     }), { root: feed, threshold: .6 });
     WV.io = io; feed.querySelectorAll(".wc").forEach(c => io.observe(c));
@@ -422,7 +431,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     let h = ""; const s = WV.n; for (let i = s; i < Math.min(WV.pool.length, s + k); i++)h += cardHtml(WV.pool[i], i);
     if (WV.lock && !WV.lockDone && s + k >= WV.pool.length) { WV.lockDone = true; h += lockHtml(WV.lockMode, WV.lockNext) }
     if (!h) return; feed.insertAdjacentHTML("beforeend", h); WV.n = Math.min(WV.pool.length, s + k);
-    lockBind(feed); { const pr = $("#wlpr"); if (pr && !pr._p) { pr._p = 1; try { iap("getProducts", { productIdentifiers: [IAPID], productType: "subs" }).then(r => { const p = r && r.products && r.products[0]; if (p && p.priceString) pr.textContent = "Deneme sonrası " + p.priceString + " / ay, otomatik yenilenir. İstediğin zaman iptal et." }).catch(() => { }) } catch (e) { } } }
+    lockBind(feed); { const pr = $("#wlpr"); if (pr && !pr._p) { pr._p = 1; try { iap("getProducts", { productIdentifiers: [IAPID], productType: "subs" }).then(r => { const p = r && r.products && r.products[0]; if (p && p.priceString) pr.textContent = (trialOk() ? "Deneme sonrası " : "") + p.priceString + " / ay, otomatik yenilenir. İstediğin zaman iptal et." }).catch(() => { }) } catch (e) { } } }
     if (WV.io) feed.querySelectorAll(".wc").forEach(c => { if (!c._o) { c._o = 1; WV.io.observe(c) } });
   }
   function lockBind(root) { const g = $("#wlgo"); if (g) g.onclick = () => noadsSheet(); const b = $("#wlbk"); if (b) b.onclick = () => { WV.cat = null; WV.topic = null; topicsHome() } }
@@ -440,21 +449,21 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     try { const cv = window.Amb && Amb.cv; if (cv && cv.width > 10 && cv.height > 10) { const k = Math.max(W / cv.width, H / cv.height), w = cv.width * k, h = cv.height * k; x.drawImage(cv, (W - w) / 2, (H - h) / 2, w, h) } } catch (e) { }
     const v = x.createLinearGradient(0, 0, 0, H); v.addColorStop(0, "rgba(10,8,6,.35)"); v.addColorStop(.5, "rgba(10,8,6,.25)"); v.addColorStop(1, "rgba(10,8,6,.6)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
     x.textAlign = "center"; x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 24;
-    let sz = 210; do { x.font = `600 ${sz}px Corm, Georgia, serif`; sz -= 6 } while (x.measureText(r[1]).width > 900 && sz > 70);
+    let sz = 210; do { x.font = `600 ${sz}px Cormorant, Georgia, serif`; sz -= 6 } while (x.measureText(r[1]).width > 900 && sz > 70);
     x.fillStyle = "#f8f1e4"; x.fillText(r[1], W / 2, 720);
     x.fillStyle = "#e9b86f"; x.font = "500 50px Inter, sans-serif"; x.fillText(r[6] || "", W / 2, 810);
     const wrap = (t, font, max, lh, y, col) => { x.font = font; x.fillStyle = col; const ws = String(t).split(" "); let l = "", n = 0; for (const w of ws) { const q = l ? l + " " + w : w; if (x.measureText(q).width > max && l) { x.fillText(l, W / 2, y + n * lh); l = w; n++ } else l = q } x.fillText(l, W / 2, y + n * lh); return y + n * lh };
     let y = wrap(`(${POS[r[2]] || r[2]}) ${sense1(r[3])}`, "500 58px Inter, sans-serif", 900, 76, 950, "#f8f1e4");
-    if (r[4]) wrap(r[4], "italic 600 54px Corm, Georgia, serif", 880, 70, y + 130, "rgba(248,241,228,.85)");
+    if (r[4]) wrap(r[4], "italic 600 54px Cormorant, Georgia, serif", 880, 70, y + 130, "rgba(248,241,228,.85)");
     x.shadowBlur = 0; const pw = 600, ph = 130, px = (W - pw) / 2, py = 1560;
     x.fillStyle = "rgba(20,16,12,.62)"; x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 2; x.beginPath(); x.roundRect(px, py, pw, ph, 36); x.fill(); x.stroke();
     await new Promise(res => { const im = new Image(); im.onload = () => { x.save(); x.beginPath(); x.roundRect(px + 22, py + 22, 86, 86, 22); x.clip(); x.drawImage(im, px + 22, py + 22, 86, 86); x.restore(); res() }; im.onerror = res; im.src = LOGO.mk });
-    x.textAlign = "left"; x.fillStyle = "#f8f1e4"; x.font = "600 54px Corm, Georgia, serif"; x.fillText("Lexi", px + 134, py + 66); const lw = x.measureText("Lexi").width; x.fillStyle = "#e9b86f"; x.fillText("Race", px + 134 + lw, py + 66);
-    x.fillStyle = "rgba(248,241,228,.7)"; x.font = "500 30px Inter, sans-serif"; x.fillText("lexirace.rahimov.tr", px + 134, py + 106);
+    x.textAlign = "left"; x.fillStyle = "#f8f1e4"; x.font = "600 54px Cormorant, Georgia, serif"; x.fillText("Lexi", px + 134, py + 66); const lw = x.measureText("Lexi").width; x.fillStyle = "#e9b86f"; x.fillText("Race", px + 134 + lw, py + 66);
+    x.fillStyle = "rgba(248,241,228,.7)"; x.font = "500 30px Inter, sans-serif"; x.fillText("App Store'da ücretsiz", px + 134, py + 106);
     return new Promise(res => c.toBlob(res, "image/png"));
   }
   async function share(r) {
-    const T = `${r[1]} ${r[6] || ""}\n(${POS[r[2]] || r[2]}) ${r[3]}\n“${r[4]}”\n\nLexiRace · https://lexirace.rahimov.tr`;
+    const T = `${r[1]} ${r[6] || ""}\n(${POS[r[2]] || r[2]}) ${r[3]}\n“${r[4]}”\n\nLexiRace · https://apps.apple.com/app/id6832457367`;
     const ov = document.createElement("div"); ov.className = "shov"; ov.innerHTML = `<button class="shx" aria-label="Kapat">✕</button><div class="shp"><div class="shl">Hazırlanıyor…</div></div><div class="shg"></div>`; document.body.appendChild(ov);
     const close = () => { try { URL.revokeObjectURL(ov._u) } catch (e) { } ov.remove() }; ov.querySelector(".shx").onclick = close;
     let bl = null; try { bl = await shareCard(r) } catch (e) { }
@@ -464,7 +473,7 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
     const acts = [["send", "Paylaş", I_('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')], ["save", "Görseli kaydet", I_('<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>')], ["copy", "Metni kopyala", I_('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')], ["msg", "Mesajlar", I_('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>')]];
     ov.querySelector(".shg").innerHTML = acts.map(([k, t, ic_]) => `<button class="sha" data-a="${k}"><span>${ic_}</span><b>${t}</b></button>`).join("");
     const file = () => new File([bl], r[1] + ".png", { type: "image/png" });
-    const sendFile = async () => { try { const f = file(); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: "LexiRace · lexirace.rahimov.tr" }); return true } } catch (e) { if (e && e.name === "AbortError") return true } return false };
+    const sendFile = async () => { try { const f = file(); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: "LexiRace · https://apps.apple.com/app/id6832457367" }); return true } } catch (e) { if (e && e.name === "AbortError") return true } return false };
     ov.querySelector(".shg").onclick = async e => {
       const b = e.target.closest("[data-a]"); if (!b) return; const k = b.dataset.a;
       if (k === "send" || k === "save") { if (!await sendFile()) { try { await navigator.share({ text: T }) } catch (e2) { try { await navigator.clipboard.writeText(T); toastMsg("Kopyalandı") } catch (e3) { } } } }
@@ -476,22 +485,12 @@ h2.h1,.sset h2.h1+.card{--h:#8fb3a3}h2.h2,.sset h2.h2+.card{--h:#d49a4e}h2.h3,.s
 
   function infoSheet(r) {
     const chips = a => a && a.length ? `<div class="wchips">${a.map(x => `<span class="wchip">${esc(x)}</span>`).join("")}</div>` : "";
-    const lvTxt = r[14] + (r[9] ? " · yayımlı CEFR listesinde" : " · tahmini seviye");
+    const lvTxt = lgn(r[14]);
     sheet("Ayrıntı", `<div class="wdh">${esc(r[1])}</div><div class="dp"><button class="wipa" id="dsp" style="background:var(--grey);color:var(--ink);border-color:var(--line)">${esc(r[6] || "")} ${ic("spk", 18)}</button></div>
 <div class="dm"><span class="note">(${POS[r[2]] || r[2]})</span> ${esc(r[3])}</div>
 <div class="dsec">Örnek</div><p class="dex">${esc(r[4])}<em>${esc(r[5])}</em></p>
 ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}${r[11].length ? `<div class="dsec">Zıt anlamlılar</div>${chips(r[11])}` : ""}${r[12].length ? `<div class="dsec">Kelime ailesi</div>${chips(r[12])}` : ""}
 <div class="dsec">Bilgi</div><div class="wchips"><span class="wchip a">${lvTxt}</span>${r[7] ? `<span class="wchip">${CATTR[r[7]] || r[7]}</span>` : ""}<span class="wchip">${FRQ[r[8]]}</span></div>`, () => { $("#dsp").onclick = () => spk1(r[1]) });
-  }
-
-  function levelSheet() {
-    sheet("Seviye", `<div class="wchips" id="lvc" style="gap:8px">${["MIX", ...LVS].map(l => `<button class="wchip ${WV.lv === l ? "a" : ""}" data-l="${l}" style="font-size:14px;padding:9px 15px">${l === "MIX" ? "Karışık A1–B2" : l}${lvLocked(l === "MIX" ? 1 : lgi(l)) ? " 🔒" : ""}</button>`).join("")}</div>
-<div class="ambrow ${WV.all ? "on" : ""}" id="lvall" style="margin-top:10px"><span><b>Nadir ve tahmini kelimeleri de göster</b><small>Yayımlı CEFR listesinde olmayan ileri düzey kelimeler (özellikle C1–C2)</small></span><span class="ck">${WV.all ? ic("check", 20) : ""}</span></div>
-<p class="note" style="margin:6px 2px 0">Varsayılan: yalnızca yayımlı CEFR listelerinde yer alan kelimeler.</p><button class="btn alt" id="lvt" style="margin-top:12px">Seviye tespit testini yap</button>`, close => {
-      $("#lvc").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; if (lvLocked(b.dataset.l === "MIX" ? 1 : lgi(b.dataset.l))) { close(); return noadsSheet() } WV.lv = b.dataset.l; WV.cat = null; WV.topic = null; WV.known = false; close(); wordsHome() };
-      $("#lvall").onclick = () => { WV.all = !WV.all; close(); wordsHome() };
-      $("#lvt").onclick = () => { close(); placement() };
-    });
   }
 
   const ambLock = s => !!(typeof NATIVE !== "undefined" && NATIVE && !isPrem() && s.prem);
@@ -515,12 +514,12 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
   function mineHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount(); db.mine = db.mine || [];
     const L = db.mine;
-    app.innerHTML = `<div class="in tpg np"><h1 class="nph">Kendi kelimelerim</h1><p class="npsub">Eklediğin kelimeler akışta ve kartlarda da çıkar</p>
+    app.innerHTML = `<div class="in tab tpg np">${phead("Kendi kelimelerim", "Eklediklerin Kartlarım'a da düşer", "mbk")}
 <div class="phero" style="padding:16px"><div class="pht"><div class="phh" style="font:700 22px Outfit,Inter,sans-serif">${L.length} kelime</div></div><button class="btn cta" id="madd" style="margin-top:12px">+ Kelime ekle</button>${L.length ? `<button class="btn alt" id="mplay" style="margin-top:8px">Akışta aç</button>` : ""}</div>
 <div class="card plist" style="margin-top:14px">${L.length ? L.map((m, i) => `<div class="prow"><div class="sx"><b>${esc(m.w)}</b><span class="note">${esc(m.tr)}</span></div><button class="ibtn" data-del="${i}" aria-label="Sil">✕</button></div>`).join("") : `<div class="ia sm">${art("kendi", { burst: 1 })}</div><p class="note" style="padding:0 14px 14px;text-align:center">Henüz kelime eklemedin. Öğrenmek istediğin bir kelimeyi anlamıyla birlikte ekle.</p>`}</div></div>${nav("t")}`;
     bindNav();
-    const bk = document.createElement("button"); bk.className = "pgear"; bk.style.left = "14px"; bk.style.right = "auto"; bk.innerHTML = ic("back", 20); bk.onclick = topicsHome; app.querySelector(".tpg").style.position = "relative"; app.querySelector(".tpg").appendChild(bk); app.querySelector(".nph").style.marginLeft = "60px"; app.querySelector(".npsub").style.marginLeft = "60px"; app.querySelector(".nph").style.fontSize = "30px";
-    $("#madd").onclick = () => sheet("Kelime ekle", `<div class="field"><label for="mw">İngilizce kelime</label><input id="mw" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"></div><div class="field"><label for="mt">Türkçe anlamı</label><input id="mt" maxlength="80"></div><div class="field"><label for="me">Örnek cümle (isteğe bağlı)</label><input id="me" autocapitalize="off" maxlength="140"></div><button class="btn cta" id="msv" style="margin-top:8px">Kaydet</button><p class="note" id="mer" style="color:var(--red);min-height:18px"></p>`, close => {
+    $("#mbk").onclick = topicsHome;
+    $("#madd").onclick = () => sheet("Kelime ekle", `<div class="field" style="margin-top:4px"><label for="mw">${LX.de ? "Almanca" : "İngilizce"} kelime</label><input type="text" id="mw" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"></div><div class="field"><label for="mt">Türkçe anlamı</label><input type="text" id="mt" maxlength="80"></div><div class="field"><label for="me">Örnek cümle (isteğe bağlı)</label><input type="text" id="me" autocapitalize="off" maxlength="140"></div><button class="btn cta" id="msv" style="margin-top:8px">Kaydet</button><p class="note" id="mer" style="color:var(--red);min-height:18px"></p>`, close => {
       $("#msv").onclick = () => {
         const w = $("#mw").value.trim(), t = $("#mt").value.trim(), e = $("#me").value.trim();
         if (!w || !t) { $("#mer").textContent = "Kelime ve anlamı yaz"; return }
@@ -536,15 +535,16 @@ ${r[10].length ? `<div class="dsec">Eş anlamlılar</div>${chips(r[10])}` : ""}$
   /* ---- Konular ---- */
   const TART = ["aile", "vucut", "yemek", "ev", "giyim", "okul", "is", "ulasim", "doga", "hayvan", "alisveris", "teknoloji", "spor", "duygu", "toplum", "zaman", "bilim", "sanat", "eylemler", "sifat"];
   const TGRP = [["Günlük hayat", [0, 1, 2, 3, 4, 10, 15]], ["Okul, iş ve dünya", [5, 6, 7, 11, 14, 16]], ["Doğa ve eğlence", [8, 9, 12, 17, 13]], ["Dil", [18, 19]]];
+  const TCNT = { 16: 88, 17: 51, 18: 783, 19: 2605 }; /* kategoriye dayanan konuların kelime sayısı */
   const LVD = { A1: "Başlangıç", A2: "Temel", B1: "Orta", B2: "Üst orta", C1: "İleri", C2: "Usta" };
   const atile = (d, name, sub, art, extra, lk) => `<button class="at${lk ? " plk" : ""}" ${d} ${extra || ""}><span class="ata">${window.art(art, { burst: 1 })}</span><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ""}${lk ? `<i class="lkb">${ic("lock", 18)}</i>` : ""}</button>`;
   async function topicsHome() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
     let T = {}; try { T = await loadTopics() } catch (e) { }
     const kn = Object.keys(wv().known).length, dk = db.deck.length;
-    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Konularda ilk 3 kelime ücretsiz, devamı Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk · 3 gün ücretsiz</span></div><i>${ic("crown", 38)}</i></button>` : ""}
+    app.innerHTML = `<div class="in tpg np" style="position:relative"><button class="pgear" id="tsr" aria-label="Kelime ara">${ic("search", 20)}</button><h1 class="nph">Konuları keşfet</h1><p class="npsub">${(NATIVE && !isPrem()) ? "Konularda ilk 3 kelime ücretsiz, devamı Premium" : "Bir konu seç, o konunun kelimeleri aksın"}</p>${(NATIVE && !isPrem()) ? `<button class="pwban" id="tpr"><div><b>Her şeyin kilidini aç</b><span>Reklamsız, sınırsız oyun ve Yolculuk${trialOk() ? " · 3 gün ücretsiz" : ""}</span></div><i>${ic("crown", 38)}</i></button>` : ""}
 <div class="agrid">${atile('data-t="known"', "Bildiklerim", kn + " kelime", "bildik")}${atile('data-t="deck"', "Kartlarım", (window.deckDue && deckDue() ? deckDue() + " tekrar bekliyor" : dk + " kelime"), "kart")}${atile('data-t="mine"', "Kendi kelimelerim", (db.mine || []).length + " kelime", "kendi")}</div>
-${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : "", TART[i], "", NATIVE && !isPrem())).join("")}</div>`).join("")}
+${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="agrid">${ix.map(i => atile(`data-t="${i}"`, THEMES[i][0], THEMES[i][2] && T[THEMES[i][2]] ? T[THEMES[i][2]].length + "+ kelime" : TCNT[i] ? TCNT[i] + "+ kelime" : "", TART[i], "", NATIVE && !isPrem())).join("")}</div>`).join("")}
 <h2 class="tsec">Seviyeye göre</h2><div class="agrid">${LGN.map((n, i) => atile(`data-l="G${i}"`, n, ["Temel kelimeler", "Günlük konuşma", "Akademik ve ileri"][i], ["bas", "orta", "ileri"][i], "", lvLocked(i))).join("")}</div></div>${nav("t")}`;
     bindNav(); $("#tsr").onclick = searchView; { const tp = $("#tpr"); if (tp) tp.onclick = noadsSheet }
     app.querySelector(".tpg").onclick = e => {
@@ -552,7 +552,7 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
       if (b.dataset.l) { if (lvLocked(+b.dataset.l[1])) return noadsSheet(); return wordsHome({ lv: b.dataset.l, title: "" }) }
       const k = b.dataset.t;
       if (k === "mine") return mineHome();
-      if (k === "known") { if (!kn) return toastMsg("Kartlarda “Biliyorum” de, burada görünsün"); wordsHome({ known: true }) }
+      if (k === "known") { if (!kn) return toastMsg("Kelimelerde ✓ simgesine dokun, burada görünsün"); wordsHome({ known: true }) }
       else if (k === "deck") review(true);
       else { const t = THEMES[+k]; wordsHome({ topic: t[2] || null, cat: t[3] || null, title: t[0] }) }
     };
@@ -560,7 +560,10 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
 
 
   /* ---- Seviye tespit testi: 15 soru, uyarlanır ---- */
-  const short = t => { let s = String(t).replace(/^\(1\)\s*/, "").split(/\s*\(2\)|;/)[0].trim(); if (s.length > 44) { const c = s.lastIndexOf(",", 44); s = s.slice(0, c > 10 ? c : 44) } return s.replace(/[.\s]+$/, "") };
+  const REG = /^\((?=[^)]*(?:AmE|BrE|dil|resm|argo|eski|mecaz|konuşma))[^)]*\)\s*(?=\S)/i;
+  /* Yolculuk bölümlerini seçen eski ölçü: değişirse bölümler kayar, dokunma */
+  const shortJ = t => { let s = String(t).replace(/^\(1\)\s*/, "").split(/\s*\(2\)|;/)[0].trim(); if (s.length > 44) { const c = s.lastIndexOf(",", 44); s = s.slice(0, c > 10 ? c : 44) } return s.replace(/[.\s]+$/, "") };
+  const short = t => { let s = String(t).replace(/^\(1\)\s*/, "").split(/\s*\(2\)|;/)[0].trim(); if (REG.test(s)) { s = s.replace(REG, ""); s = s.charAt(0).toLocaleUpperCase("tr") + s.slice(1) } if (s.length > 44) { const c = s.lastIndexOf(",", 44); s = s.slice(0, c > 10 ? c : 44) } return s.replace(/[.\s]+$/, "") };
   const PT = { i: 0, L: 2, hist: [], ok: 0, used: new Set() }, PTN = 15;
   function placement() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
@@ -610,7 +613,7 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
   let ALLR = null;
   async function searchView() {
     if (!ACC) return gateView(); stop(); Amb.unmount();
-    app.innerHTML = `<div class="in srp"><div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><button class="ibtn" id="sbk" aria-label="Geri">${ic("back", 18)}</button><input type="text" id="sq" placeholder="Kelime ara (İngilizce ya da Türkçe)" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0"></div><div id="sres"><p class="note" style="text-align:center;margin-top:30px">Sözlük yükleniyor…</p></div></div>${nav("w")}`;
+    app.innerHTML = `<div class="in srp"><div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><button class="ibtn" id="sbk" aria-label="Geri">${ic("back", 18)}</button><input type="text" id="sq" placeholder="Kelime ara (${LX.de ? "Almanca" : "İngilizce"} ya da Türkçe)" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0"></div><div id="sres"><p class="note" style="text-align:center;margin-top:30px">Sözlük yükleniyor…</p></div></div>${nav("w")}`;
     bindNav(); $("#sbk").onclick = () => wordsHome();
     try { if (!ALLR) ALLR = (await Promise.all(LVS.map(l => loadLv(l)))).flat() } catch (e) { $("#sres").innerHTML = '<p class="note" style="text-align:center">Yüklenemedi.</p>'; return }
     const inp = $("#sq"); if (!inp) return; $("#sres").innerHTML = `<p class="note" style="text-align:center;margin-top:30px">${ALLR.length.toLocaleString("tr")} kelimede ara.</p>`; inp.focus();
@@ -618,10 +621,10 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
   }
   function doSearch(v) {
     const q = v.trim().toLocaleLowerCase("tr"), el = $("#sres"); if (!el) return; if (q.length < 2) { el.innerHTML = '<p class="note" style="text-align:center;margin-top:30px">En az 2 harf yaz.</p>'; return }
-    const e = [], st = [], ct = [], tr = [];
-    for (const r of ALLR) { const w = r[1].toLowerCase(); if (w === q) e.push(r); else if (w.startsWith(q)) st.push(r); else if (w.includes(q)) ct.push(r); else if (r[3].toLocaleLowerCase("tr").includes(q)) tr.push(r); if (e.length + st.length > 120) break }
-    const rows = e.concat(st.sort((a, b) => a[8] - b[8] || a[1].length - b[1].length), ct, tr).slice(0, 50);
-    el.innerHTML = rows.length ? rows.map((r, i) => `<button class="ambrow" data-r="${i}"><span style="min-width:0"><b>${esc(r[1])}</b> <span class="note">(${POS[r[2]] || r[2]})</span><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(short(r[3]))}</small></span><span class="note" style="margin-left:auto">${r[14]}</span></button>`).join("") : '<p class="note" style="text-align:center;margin-top:30px">Sonuç yok.</p>';
+    const e = [], st = [], ct = [], tr = [], te = [], tks = t => short(t).toLocaleLowerCase("tr").split(",").map(x => x.trim());
+    for (const r of ALLR) { const w = r[1].toLowerCase(); if (w === q) e.push(r); else if (tks(r[3]).includes(q)) te.push(r); else if (w.startsWith(q)) st.push(r); else if (w.includes(q)) ct.push(r); else if (r[3].toLocaleLowerCase("tr").includes(q)) tr.push(r); }
+    const rows = e.concat(te.sort((a, b) => a[8] - b[8]).slice(0, 12), st.sort((a, b) => a[8] - b[8] || a[1].length - b[1].length), ct, tr).slice(0, 50);
+    el.innerHTML = rows.length ? rows.map((r, i) => `<button class="ambrow" data-r="${i}"><span style="min-width:0"><b>${esc(r[1])}</b> <span class="note">(${POS[r[2]] || r[2]})</span><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(short(r[3]))}</small></span><span class="note" style="margin-left:auto;font-size:12px">${lgn(r[14])}</span></button>`).join("") : '<p class="note" style="text-align:center;margin-top:30px">Sonuç yok.</p>';
     el.onclick = ev => { const b = ev.target.closest("[data-r]"); if (b) infoSheet(rows[+b.dataset.r]) };
   }
 
@@ -653,7 +656,7 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
     let first = today; if (st > 0) { const d = dAct(today) ? today : dprev(today), span = Math.round((new Date(d + "T12:00:00Z") - new Date(SI.start + "T12:00:00Z")) / 864e5) + 1; first = dadd(SI.start, 7 * Math.floor((span - 1) / 7)) }
     const wk = Array.from({ length: 7 }, (_, i) => dadd(first, i)), today_ = today;
     const html = wk.map(d => { const on = dAct(d), cur = d === today_, fz = !on && d < today_; return `<div class="wkd${on ? " on" : ""}${fz ? " fz" : ""}${cur ? " cur" : ""}" data-d="${d}"><span>${DNAMES[new Date(d + "T12:00:00Z").getUTCDay()]}</span><i>${on ? BADGE : fz ? SNOW : ""}</i></div>` }).join("");
-    const saved = [...SI.fz].some(x => x < today && x >= dadd(today, -7));
+    const saved = SI.fz.has(dadd(today, -1));
     return { st, html, saved, doneToday: dAct(today) };
   }
   function streakPop() {
@@ -680,11 +683,6 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
     <div class="agrid two pf">${tile("kn", "bildik", "Bildiklerim", kn + " kelime")}${tile("dk", "kart", "Kartlarım", (window.deckDue && deckDue() ? deckDue() + " tekrar bekliyor" : db.deck.length + " kelime"))}${tile("sn", "gorulen", "Görülenler", sn + " kelime")}${tile("gm", "genel", "Oyunlar", db.games.length + " oyun")}</div><div id="xprof2"></div>
     ${typeof NATIVE !== "undefined" && NATIVE && !isPrem() ? `<button class="card ptest" id="pna"><div class="pta">${art("genel")}</div><div class="ptx"><b>LexiRace Premium</b><span>Reklamsız · aylık abonelik</span></div><span class="chev">›</span></button>` : ""}<button class="card ptest" id="rpt"><div class="pta">${art("test")}</div><div class="ptx"><b>Seviye testi</b><span>${pl ? "Şu an: " + pl + " · yeniden çöz" : "Seviyeni öğren"}</span></div><span class="chev">›</span></button>`;
   };
-  window.wvKpis = () => {
-    const W = wv(), kn = Object.keys(W.known).length, sn = Object.keys(W.sn || {}).length, td = W.day[istDate()] || 0, g = db.games, pl = g.length;
-    return `<div class="card"><div class="kpis"><div class="kpi"><b>${wvStreak()}</b>gün seri</div><div class="kpi"><b>${kn}</b>bildiğin</div><div class="kpi"><b>${td}</b>bugün</div><div class="kpi"><b>${sn}</b>görülen</div></div>${typeof W.placed === "string" && W.placed.length === 2 ? `<p class="note" style="margin:10px 0 0;text-align:center">Seviye testi sonucu: <b>${W.placed}</b> · ${pl} oyun oynadın</p>` : ""}<button class="btn alt" id="rpt" style="margin-top:10px">Seviye testini yeniden yap</button></div>`;
-  };
-
   /* ---- Yolculuk: bölüm bölüm, adım adım (izometrik yol) ---- */
   const CHW = 8, jCache = {}, JCm = {}; let JL = null;
   const LVN = { A1: "Herkesin bilmesi gereken kelimeler", A2: "Günlük hayatın kelimeleri", B1: "Akıcılığa giden yol", B2: "Daha net anlatmak için", C1: "İnce anlamlar, güçlü ifadeler", C2: "Ustalık" };
@@ -698,7 +696,7 @@ ${GR.section()}${TGRP.map(([g, ix]) => `<h2 class="tsec">${g}</h2><div class="ag
   const hsh = id => id.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   async function jChapters(lv) {
     if (jCache[lv]) return jCache[lv];
-    const a = (await loadLv(lv)).filter(r => r[9] && r[8] <= 1 && (LX.de ? LX.single(r[1]) : !r[1].includes(" ")) && short(r[3]).length <= 40 && r[3].length < 140);
+    const a = (await loadLv(lv)).filter(r => r[9] && r[8] <= 1 && (LX.de ? LX.single(r[1]) : !r[1].includes(" ")) && shortJ(r[3]).length <= 40 && r[3].length < 140);
     a.sort((x, y) => x[8] - y[8] || hsh(x[0]) - hsh(y[0])); const out = []; for (let i = 0; i + CHW <= a.length; i += CHW) out.push(a.slice(i, i + CHW)); return (jCache[lv] = out);
   }
   const jBase = () => { const p = wv().placed, l = typeof p === "string" && p.length === 2 ? p : (db.settings && db.settings.lv) || "A1"; return Math.max(0, LVS.indexOf(l)) };
@@ -784,12 +782,12 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     let rows; try { rows = (await loadLv(lv)).concat(lv0 !== lv ? await loadLv(lv0) : []) } catch (e) { app.innerHTML = `<div class="in jq"><p class="note" style="text-align:center;padding-top:40vh">Yüklenemedi. Bağlantını kontrol et.</p><button class="btn alt" id="jb">Geri</button></div>`; $("#jb").onclick = menu; return }
     const base = rows.filter(r => r[9] && r[8] <= 1 && (LX.de ? /^\p{L}{3,16}$/u.test(LX.bare(r[1])) && LX.single(r[1]) : /^[a-z]{3,14}$/i.test(r[1])) && short(r[3]).length <= 40), all = base;
     let q = [], name = "", extra = [];
-    if (kind === "guess") { name = "Kelimeyi bul"; { q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 2).concat([w[1]])) })) } }
+    if (kind === "guess") { name = "Kelimeyi bul"; { q = shuf(base).slice(0, 10).map(w => ({ t: "guess", w, o: shuf(eng(all, w, 3).concat([w[1]])) })) } }
     else if (kind === "gap" && LX.de) {
       name = "Boşluğu doldur";
       q = shuf(base.filter(r => r[4] && LX.gapRe(r[1]).test(r[4]))).slice(0, 10).map(w => {
         const hit = w[4].match(LX.gapRe(w[1]))[0], a = LX.bare(w[1]), noun = w[2] === "n";
-        const bad = shuf(base.filter(x => x[2] === w[2] && LX.bare(x[1]) !== a)).slice(0, 3); bad.concat([w]).forEach(x => { extra.push(x) });
+        const bad = shuf(base.filter(x => x[2] === w[2] && LX.bare(x[1]) !== a && !clash(x, w))).slice(0, 3); bad.concat([w]).forEach(x => { extra.push(x) });
         return { t: "gap", w, a: hit, s: w[4].replace(LX.gapRe(w[1]), "_____"), o: shuf(bad.map(x => LX.bare(x[1])).concat([hit])) };
       });
     }
@@ -819,7 +817,12 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
 
   /* ---- adım oyunları ---- */
   let J = null;
-  const eng = (all, w, k) => shuf(shuf(all.filter(x => x[1] !== w[1] && x[2] === w[2]).concat(all.filter(x => x[1] !== w[1])).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 30)).slice(0, k).map(x => x[1]));
+  /* Soru metni cevabı ele vermesin: okunuş ve kelimenin kendisi gizlenir */
+  const hideAns = (t, w) => { let s = String(t).replace(/\s*\(?\/[^\/()]{2,}\/\)?/g, ""); const b = (LX.de ? LX.bare(w) : String(w)).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); if (b.length > 2) s = s.replace(new RegExp("(^|[^\\p{L}])" + b + "(?![\\p{L}])", "giu"), "$1…"); return s.replace(/\s+([.,;])/g, "$1").trim() };
+  /* İki kelimenin Türkçesi çakışıyorsa ikisi birden şık olamaz */
+  const mset = r => new Set(short(r[3]).toLocaleLowerCase("tr").replace(/\([^)]*\)/g, "").split(/[,/]/).map(x => x.trim()).filter(Boolean));
+  const clash = (a, b) => { const A = mset(a); for (const x of mset(b)) if (A.has(x)) return true; return false };
+  const eng = (all, w, k) => { const s = shuf(all.slice()), out = [], seen = new Set([w[1].toLowerCase()]); for (const same of [true, false]) for (const x of s) { if (out.length >= k) break; const key = x[1].toLowerCase(); if ((x[2] === w[2]) !== same || seen.has(key) || clash(x, w)) continue; seen.add(key); out.push(x[1]) } return out };
   function jStep(li, n, k, chs) {
     stop(); Amb.unmount(); const lv = chs.keys[n], ws = chs[n], all = chs.flat(), type = STEPS[k].k;
     let q = [];
@@ -834,7 +837,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
   const jHead = (D, prog) => `<div style="display:flex;align-items:center;gap:10px"><button class="ibtn" id="jx" aria-label="Çık">✕</button><div style="flex:1;height:8px;border-radius:4px;background:var(--grey);overflow:hidden"><div style="height:100%;width:${prog * 100}%;background:var(--acc);transition:width .3s"></div></div>${D.type === "learn" || D.pr ? "" : `<span style="color:#e5484d;letter-spacing:1px">${"♥".repeat(Math.max(0, D.hearts))}</span>`}</div>`;
   function jLearn() {
     const D = J; app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, 0)}<h1 class="jh1" style="text-align:center;margin:14px 0 4px">Yeni kelimeler</h1><p class="note" style="text-align:center;margin:0 0 14px">Dokunup dinle, sonra devam et.</p>
-<div id="jl">${D.ws.map((w, i) => `<div class="card jlw" data-i="${i}" style="display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer"><div style="flex:1;min-width:0"><div class="wdh" style="font-size:28px;margin:0">${esc(w[1])} <span class="note" style="font:500 12px Inter">(${POS[w[2]] || w[2]})</span></div><div style="font-size:15px;margin:2px 0">${esc(short(w[3]))}</div><div class="note" style="font-style:italic">${esc(w[4] || "")}</div></div><span style="color:var(--acc)">${ic("spk", 22)}</span></div>`).join("")}</div>
+<div id="jl">${D.ws.map((w, i) => `<div class="card jlw" data-i="${i}" style="display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer"><div style="flex:1;min-width:0"><div class="wdh lft" style="font-size:28px;margin:0">${esc(w[1])} <span class="note" style="font:500 12px Inter">(${POS[w[2]] || w[2]})</span></div><div style="font-size:15px;margin:2px 0">${esc(short(w[3]))}</div><div class="note" style="font-style:italic">${esc(w[4] || "")}</div></div><span style="color:var(--acc)">${ic("spk", 22)}</span></div>`).join("")}</div>
 <button class="btn cta" id="jc" style="margin-top:6px">Devam</button></div>`;
     $("#jx").onclick = () => { J = null; journeyHome() }; $("#jl").onclick = e => { const c = e.target.closest("[data-i]"); if (c) spk1(D.ws[+c.dataset.i][1]) }; $("#jc").onclick = () => jEnd(true);
   }
@@ -842,14 +845,14 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     const D = J; if (!D) return; if (D.i >= D.q.length) return jEnd(true); if (D.hearts <= 0) return jEnd(false);
     const q = D.q[D.i]; if (q.t === "match") return jMatch(q);
     const w = q.w, ans = q.a || w[1], ttl = { guess: "Kelimeyi bul", ant: "Zıt anlamlısını bul", listen: "Dinle ve seç", type: "Kelimeyi yaz", gap: "Boşluğu doldur", syn: "Eş anlamlısını bul" }[q.t];
-    const meaning = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:500 19px/1.4 Inter,sans-serif">${esc(sense1(w[3]))}<div class="note" style="margin-top:8px">(${POS[w[2]] || w[2]})</div></div>`;
+    const meaning = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:500 19px/1.4 Inter,sans-serif">${esc(hideAns(sense1(w[3]), w[1]))}<div class="note" style="margin-top:8px">(${POS[w[2]] || w[2]})</div></div>`;
     const opts = () => q.o.map((o, i) => `<button class="ambrow" data-o="${i}" style="justify-content:center;font-size:17px;padding:15px">${esc(o)}</button>`).join("");
     let body = "";
     if (q.t === "guess") body = meaning + opts();
     else if (q.t === "gap") body = `<div class="card" style="text-align:center;padding:26px 16px;margin:16px 0 20px;font:600 23px/1.35 Cormorant,Georgia,serif">${esc(q.s)}<div class="note" style="margin-top:10px;font:500 13px Inter">${esc(short(w[3]))}</div></div>` + opts();
-    else if (q.t === "syn" || q.t === "ant") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div>${w[6] ? `<div class="note" style="margin-top:8px;color:var(--acc)">${esc(w[6])}</div>` : ""}<div class="note" style="margin-top:4px">(${POS[w[2]] || w[2]}) · ${esc(short(w[3]))}</div><button class="rsp" id="qsp" style="margin:12px auto 0" aria-label="Dinle">${ic("spk", 20)}</button></div>` + opts();
+    else if (q.t === "syn" || q.t === "ant") body = `<div class="card" style="text-align:center;padding:28px 16px;margin:16px 0 20px"><div class="wdh" style="font-size:44px;margin:0">${esc(w[1])}</div>${w[6] ? `<div class="note" style="margin-top:8px;color:var(--acc)">${esc(w[6])}</div>` : ""}<div class="note" style="margin-top:4px">${w[2] ? `(${POS[w[2]] || w[2]}) · ` : ""}${esc(short(w[3]))}</div><button class="rsp" id="qsp" style="margin:12px auto 0" aria-label="Dinle">${ic("spk", 20)}</button></div>` + opts();
     else if (q.t === "listen") body = `<div style="text-align:center;margin:26px 0"><button class="wipa" id="jsp" style="height:84px;width:84px;border-radius:50%;justify-content:center;background:var(--grey);color:var(--acc);border-color:var(--line)">${ic("spk", 36)}</button></div>` + opts();
-    else body = meaning + `<div class="jsl" id="jsl">${[...w[1]].map((c, i) => (LX.de ? LX.fixed(w[1], i) : i === 0 || !/[a-z]/i.test(c)) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
+    else body = meaning + `<div class="jsl${[...w[1]].length > 7 ? " long" : ""}" id="jsl">${[...w[1]].map((c, i) => c === " " ? `<span class="js sp"></span>` : (LX.de ? LX.fixed(w[1], i) : i === 0 || !/[a-z]/i.test(c)) ? `<span class="js fx">${esc(c)}</span>` : `<button class="js" data-s="${i}"></button>`).join("")}</div><div class="jbk" id="jbk"></div>`;
     app.innerHTML = `<div class="in jq" style="padding-top:12px">${jHead(D, D.i / D.total)}<div style="text-align:center;margin-top:18px"><span class="pill">${ttl}</span></div>${body}<div id="jfb"></div></div>`;
     $("#jx").onclick = () => { J = null; D.pr ? menu() : journeyHome() };
     const INF = o => { const r = (D.info || {})[String(o).toLowerCase()]; return r };
@@ -896,7 +899,7 @@ ${state === "lock" ? `<g transform="translate(${cx},${cy + 2})" opacity=".4"><re
     const Ls = [...app.querySelectorAll("[data-l]")], Rs = [...app.querySelectorAll("[data-r]")];
     Ls.forEach(b => b.onclick = () => { if (b.disabled) return; Ls.forEach(x => { if (!x.disabled) x.style.borderColor = "" }); sel = +b.dataset.l; b.style.borderColor = "var(--acc)"; spk1(L[sel][1]) });
     Rs.forEach(b => b.onclick = () => {
-      if (b.disabled || sel == null) return; const ok = R[+b.dataset.r] === L[sel], lb = Ls[sel];
+      if (b.disabled || sel == null) return; const ok = R[+b.dataset.r] === L[sel] || short(R[+b.dataset.r][3]) === short(L[sel][3]), lb = Ls[sel];
       if (ok) { [b, lb].forEach(x => { x.disabled = true; x.style.borderColor = "#5ba680"; x.style.background = "rgba(91,166,128,.16)" }); sel = null; got++; if (got === L.length) { D.i++; setTimeout(jQ, 600) } }
       else { b.style.borderColor = "#cf6a58"; D.hearts--; const h = app.querySelector("#jx").parentNode.lastElementChild; if (h && h.tagName === "SPAN") h.textContent = "♥".repeat(Math.max(0, D.hearts)); setTimeout(() => { b.style.borderColor = ""; if (D.hearts <= 0) jQ() }, 450) }
     });

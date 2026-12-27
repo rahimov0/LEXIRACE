@@ -87,7 +87,7 @@
   const say = t => { try { window.SPRATE = .85; speak(t, 2) } catch (e) { } };
   const best = () => { const w = (db.wv = db.wv || { known: {}, seen: 0, day: {} }); return (w.gr = w.gr || {}) };
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
-  const head = back => `<button class="x" id="grb" aria-label="Geri" style="position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)">${back}</button>`;
+  const head = back => `<button class="bk2" id="grb" aria-label="${back === "‹" ? "Geri" : "Kapat"}" style="left:16px;top:10px">${back === "‹" ? BKI : back}</button>`;
 
   const row = (attr, title, note) => `<button class="prow" ${attr}><span class="mi sm">${I("layers", 18)}</span><div class="sx"><b>${title}</b><span class="note">${note}</span></div><span class="chev">›</span></button>`;
   const section = () => `<div class="card plist" style="margin:14px 0 0">${row("data-grhome", "Gramer", `${list().length} başlık · anlatım ve alıştırma`)}</div>`;

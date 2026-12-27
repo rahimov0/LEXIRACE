@@ -157,7 +157,7 @@
   /* Ayarlar: dil seçimi en üstte; Almancada olmayan özelliklerin ayarları gizlenir */
   const tuneSettings = root => {
     const sub = root.querySelector(".sset .npsub"); if (!sub) return;
-    sub.insertAdjacentHTML("afterend", `<h2 class="sh h2">Öğrenme dili</h2>${picker()}<p class="note" style="margin:-6px 0 14px">Her dilin serisi, kartları ve ilerlemesi ayrıdır.</p>`);
+    (sub.closest(".subh") || sub).insertAdjacentHTML("afterend", `<h2 class="sh h2">Öğrenme dili</h2>${picker()}<p class="note" style="margin:-6px 0 14px">Her dilin serisi, kartları ve ilerlemesi ayrıdır.</p>`);
     if (!on) return;
     root.querySelectorAll(".sset h2").forEach(h => { if (/A–Z oyunu|Ses tanıma/.test(h.textContent)) { h.nextElementSibling && h.nextElementSibling.remove(); h.remove() } });
     const acc = root.querySelector("[data-a]"); if (acc) acc.closest(".seg").remove();

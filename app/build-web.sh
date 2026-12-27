@@ -11,4 +11,5 @@ mkdir -p www/fonts && cp ../fonts/*.woff2 www/fonts/
 mkdir -p www/data/w && cp ../data/w/*.json www/data/w/
 mkdir -p www/data/de && cp ../data/de/*.json www/data/de/
 cp ../ambient.js ../words.js ../art.js ../alev.js ../de.js ../gramer.js ../extra.js www/
+mkdir -p www/vendor/firebase && cp ../vendor/firebase/*.js www/vendor/firebase/
 echo "www hazır: $(du -sh www | cut -f1)"
